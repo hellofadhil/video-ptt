@@ -72,6 +72,7 @@ jobs:
           npx --yes hyperframes@0.9.104 render \
             --fps "${{ inputs.fps }}" \
             --quality "${{ inputs.quality }}" \
+            --sdr \
             --browser-timeout 180 \
             --workers auto \
             --output "renders/${{ inputs.output_name }}"

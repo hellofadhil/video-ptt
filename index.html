@@ -1,0 +1,81 @@
+<!doctype html>
+<html
+  lang="id"
+  data-resolution="landscape"
+  data-composition-variables='[
+    {"id":"color-paper","type":"color","label":"Kertas Hangat","default":"#F5F1EA"},
+    {"id":"color-slate","type":"color","label":"Slate Gelap","default":"#141923"},
+    {"id":"color-ink","type":"color","label":"Teks Gelap","default":"#171C24"},
+    {"id":"color-transit","type":"color","label":"Hijau Zamrud","default":"#1F7A63"},
+    {"id":"color-traffic","type":"color","label":"Merah Telkom","default":"#C83232"},
+    {"id":"color-gold","type":"color","label":"Emas Hangat","default":"#D99B26"},
+    {"id":"font-display","type":"string","label":"Display Font","default":"Outfit"},
+    {"id":"font-serif","type":"string","label":"Editorial Serif","default":"Playfair Display"},
+    {"id":"font-body","type":"string","label":"Body Font","default":"Open Sans"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Model Telekomunikasi — Kelompok 7 PTT</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      :root {
+        --color-paper: #f5f1ea;
+        --color-slate: #141923;
+        --color-ink: #171c24;
+        --color-transit: #1f7a63;
+        --color-traffic: #c83232;
+        --color-gold: #d99b26;
+        --font-display: "Outfit", sans-serif;
+        --font-serif: "Playfair Display", Georgia, serif;
+        --font-body: "Open Sans", sans-serif;
+        --font-mono: "IBM Plex Mono", monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--color-slate);
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="34.37"
+      data-fps="30"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- Lane 0: Scenes -->
+      <div
+        id="scene-0-intro"
+        data-composition-id="scene-0-intro"
+        data-composition-src="compositions/scene-0-intro.html"
+        data-start="0"
+        data-duration="34.37"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 1"
+      ></div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

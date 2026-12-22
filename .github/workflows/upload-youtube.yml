@@ -1,0 +1,67 @@
+name: Upload Kora to YouTube
+
+on:
+  workflow_dispatch:
+    inputs:
+      kora_file_id:
+        description: "Link Kora Drive (/files/.../view) atau File ID"
+        required: true
+        type: string
+      title:
+        description: "Judul video YouTube (maks 100 karakter)"
+        required: true
+        type: string
+      description:
+        description: "Deskripsi video YouTube"
+        required: false
+        type: string
+        default: ""
+      tags:
+        description: "Tag dipisah koma"
+        required: false
+        type: string
+        default: ""
+      privacy_status:
+        description: "Status privasi YouTube"
+        required: true
+        type: choice
+        default: "unlisted"
+        options:
+          - unlisted
+          - private
+          - public
+      category_id:
+        description: "Kategori YouTube (27 = Education)"
+        required: false
+        type: string
+        default: "27"
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Download from Kora Drive & Upload to YouTube
+        env:
+          KORA_API_KEY: ${{ secrets.KORA_API_KEY }}
+          KORA_FILE_ID: ${{ inputs.kora_file_id }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YT_TITLE: ${{ inputs.title }}
+          YT_DESCRIPTION: ${{ inputs.description }}
+          YT_TAGS: ${{ inputs.tags }}
+          YT_PRIVACY_STATUS: ${{ inputs.privacy_status }}
+          YT_CATEGORY_ID: ${{ inputs.category_id }}
+        run: |
+          node scripts/upload-youtube.mjs

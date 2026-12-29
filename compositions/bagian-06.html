@@ -1,0 +1,1081 @@
+<template>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #b6-root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #000000;
+      font-family: "Roboto", "Segoe UI", sans-serif;
+      color: #ffffff;
+    }
+
+    .b6-topbar {
+      position: absolute;
+      top: 14px;
+      left: 110px;
+      right: 110px;
+      height: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 40;
+      pointer-events: none;
+    }
+    .b6-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #e5e7eb;
+    }
+    .b6-chip-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #dc2626;
+      display: inline-block;
+    }
+    .b6-chip-right {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #9ca3af;
+      text-transform: uppercase;
+    }
+
+    .b6-stage {
+      position: absolute;
+      left: 110px;
+      top: 52px;
+      width: 1700px;
+      height: 786px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #24304e;
+      border: 18px solid #7c4d2b;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      z-index: 2;
+    }
+    .b6-scene {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .b6-display {
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      line-height: 1.06;
+    }
+    .b6-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 24px;
+      border-radius: 12px;
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #ffffff;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.18);
+      text-align: center;
+      white-space: nowrap;
+    }
+    .b6-badge.red { background: #dc2626; }
+    .b6-badge.blue { background: #2563eb; }
+    .b6-badge.green { background: #16a34a; }
+    .b6-badge.dark { background: #111827; }
+    .b6-badge.amber { background: #f59e0b; color: #111827; }
+    .b6-badge.purple { background: #7c3aed; }
+    .b6-badge.slate { background: #334155; }
+
+    /* Shared Shannon-Weaver mini rail */
+    .b6-rail {
+      position: absolute;
+      top: 126px;
+      left: 58px;
+      right: 58px;
+      height: 138px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .b6-node {
+      width: 248px;
+      height: 126px;
+      border-radius: 18px;
+      border: 5px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #64748b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-weight: 900;
+      text-align: center;
+      box-shadow: 0 7px 0 #cbd5e1;
+    }
+    .b6-node-title { font-size: 27px; letter-spacing: 0.03em; text-transform: uppercase; }
+    .b6-node-sub { font-size: 21px; font-weight: 700; font-family: "Roboto", "Segoe UI", sans-serif; text-transform: none; }
+    .b6-node.done {
+      border-color: #16a34a;
+      background: #f0fdf4;
+      color: #15803d;
+      box-shadow: 0 7px 0 #16a34a;
+    }
+    .b6-node.active-blue {
+      border-color: #2563eb;
+      background: #eff6ff;
+      color: #1d4ed8;
+      box-shadow: 0 9px 0 #2563eb;
+    }
+    .b6-node.active-amber {
+      border-color: #d97706;
+      background: #fffbeb;
+      color: #92400e;
+      box-shadow: 0 9px 0 #d97706;
+    }
+    .b6-node.active-red {
+      border-color: #dc2626;
+      background: #fef2f2;
+      color: #b91c1c;
+      box-shadow: 0 9px 0 #dc2626;
+    }
+    .b6-node.active-purple {
+      border-color: #7c3aed;
+      background: #f5f3ff;
+      color: #5b21b6;
+      box-shadow: 0 9px 0 #7c3aed;
+    }
+    .b6-node.active-green {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+      box-shadow: 0 9px 0 #16a34a;
+    }
+    .b6-rail-arrow {
+      font-size: 38px;
+      font-weight: 900;
+      color: #cbd5e1;
+      line-height: 1;
+      user-select: none;
+    }
+    .b6-rail-arrow.lit { color: #dc2626; }
+
+    /* Cards inside lower whiteboard panel */
+    .b6-info-card {
+      background: #f8fafc;
+      border: 5px solid #111827;
+      border-radius: 22px;
+      box-shadow: 0 10px 0 #111827;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 24px;
+      gap: 12px;
+    }
+    .b6-unit-card {
+      width: 280px;
+      height: 185px;
+      border-radius: 20px;
+      background: #ffffff;
+      border: 5px solid #2563eb;
+      box-shadow: 0 9px 0 #2563eb;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      opacity: 0;
+    }
+    .b6-mod-card {
+      width: 344px;
+      height: 215px;
+      border-radius: 20px;
+      background: #ffffff;
+      border: 5px solid #d97706;
+      box-shadow: 0 9px 0 #d97706;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      opacity: 0;
+    }
+    .b6-media-card {
+      width: 480px;
+      height: 260px;
+      border-radius: 22px;
+      background: #f8fafc;
+      border: 5px solid #111827;
+      box-shadow: 0 10px 0 #111827;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      opacity: 0;
+    }
+    .b6-scope-pill {
+      position: absolute;
+      min-width: 320px;
+      padding: 18px 26px;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 5px solid #111827;
+      box-shadow: 0 8px 0 #111827;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-size: 23px;
+      font-weight: 900;
+      color: #111827;
+      text-align: center;
+      opacity: 0;
+    }
+
+    /* Meme layout */
+    .b6-meme-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #09090b;
+      padding: 20px;
+      gap: 16px;
+    }
+    .b6-meme-caption {
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-size: 38px;
+      font-weight: 900;
+      color: #111827;
+      background: #ffffff;
+      padding: 10px 34px;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .b6-meme-caption.accent {
+      background: #dc2626;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+    .b6-meme-img {
+      height: 500px;
+      width: auto;
+      max-width: 1400px;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 5px solid #ffffff;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      display: block;
+    }
+    .b6-meme-crop {
+      position: relative;
+      width: 960px;
+      height: 410px;
+      overflow: hidden;
+      border-radius: 14px;
+      border: 5px solid #ffffff;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      background: #000000;
+    }
+
+    /* Host mannequin */
+    #b6-host-wrap {
+      position: absolute;
+      left: 70px;
+      bottom: 120px;
+      width: 360px;
+      height: 420px;
+      z-index: 25;
+      pointer-events: none;
+      opacity: 0;
+      transform-origin: center bottom;
+    }
+    .b6-pose {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      object-fit: contain;
+      object-position: center bottom;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
+    }
+
+    /* Subtitle zone */
+    #b6-subtitle-zone {
+      position: absolute;
+      left: 110px;
+      right: 110px;
+      top: 864px;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 35;
+      pointer-events: none;
+    }
+    .b6-sub-chunk {
+      position: absolute;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      opacity: 0;
+      text-align: center;
+    }
+    .b6-word {
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-size: 56px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #ffffff;
+      -webkit-text-stroke: 3.5px #000000;
+      paint-order: stroke fill;
+      text-shadow: 0 6px 14px rgba(0, 0, 0, 0.9);
+      line-height: 1.08;
+      display: inline-block;
+      transform-origin: center bottom;
+    }
+
+    .b6-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 10px;
+      background: #1f2937;
+      z-index: 50;
+    }
+    #b6-progress-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 54.75%;
+      background: #dc2626;
+    }
+  </style>
+
+  <div id="b6-root" data-composition-id="bagian-06" data-start="0" data-duration="163.51" data-width="1920" data-height="1080">
+    <div class="b6-topbar" data-layout-ignore="true">
+      <div class="b6-chip" data-layout-ignore="true"><span class="b6-chip-dot"></span>BAGIAN 06 &middot; MODEL KOMUNIKASI SHANNON-WEAVER</div>
+      <div class="b6-chip-right" data-layout-ignore="true">ARTHUR DA ANGGI SILALAHI</div>
+    </div>
+
+    <div id="b6-stage" class="b6-stage">
+
+      <!-- B06-01: Intro & Peta Utama (0.00 - 16.06, chalkboard) -->
+      <div id="b6-s01" class="b6-scene clip" data-start="0" data-duration="16.06">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-left:180px;gap:22px;">
+          <div style="font-size:28px;font-weight:800;color:#93c5fd;letter-spacing:0.16em;text-transform:uppercase;">BAGIAN 06 &middot; INTI PEMBAHASAN</div>
+          <div class="b6-display" style="font-size:76px;color:#ffffff;text-align:center;">
+            MODEL KOMUNIKASI<br /><span style="color:#facc15;">SHANNON-WEAVER</span>
+          </div>
+          <svg width="760" height="30" viewBox="0 0 760 30">
+            <path id="b6-intro-line" d="M24 16 Q380 4 736 16" fill="none" stroke="#dc2626" stroke-width="11" stroke-linecap="round" stroke-dasharray="730" stroke-dashoffset="730" />
+          </svg>
+          <div id="b6-intro-map" style="display:flex;align-items:center;gap:14px;background:rgba(15,23,42,0.72);border:3px solid #60a5fa;border-radius:18px;padding:16px 28px;margin-top:8px;opacity:0;">
+            <span style="font-size:26px;">&#128506;&#65039;</span>
+            <span style="font-family:'Montserrat',sans-serif;font-size:24px;font-weight:800;color:#e2e8f0;letter-spacing:0.04em;">PETA UTAMA:</span>
+            <span style="font-size:23px;font-weight:800;color:#93c5fd;">Source</span>
+            <span style="color:#facc15;font-weight:900;">&rarr;</span>
+            <span style="font-size:23px;font-weight:800;color:#fde047;">Encoder</span>
+            <span style="color:#facc15;font-weight:900;">&rarr;</span>
+            <span style="font-size:23px;font-weight:800;color:#fca5a5;">Kanal</span>
+            <span style="color:#facc15;font-weight:900;">&rarr;</span>
+            <span style="font-size:23px;font-weight:800;color:#d8b4fe;">Decoder</span>
+            <span style="color:#facc15;font-weight:900;">&rarr;</span>
+            <span style="font-size:23px;font-weight:800;color:#86efac;">Sink</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- B06-02: Contoh Sederhana Pesan Suara (16.06 - 25.69, whiteboard) -->
+      <div id="b6-s02" class="b6-scene clip" data-start="16.06" data-duration="9.63">
+        <div style="position:absolute;top:52px;left:0;right:0;text-align:center;">
+          <div class="b6-display" style="font-size:52px;color:#111827;">CONTOH: <span style="color:#2563eb;">KIRIM PESAN SUARA</span></div>
+        </div>
+        <!-- Left phone -->
+        <div id="b6-vn-left" style="position:absolute;left:180px;top:175px;width:300px;height:515px;border-radius:38px;background:#0f172a;border:8px solid #1e293b;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;box-shadow:0 16px 0 #cbd5e1;opacity:0;">
+          <div style="width:90px;height:12px;border-radius:8px;background:#334155;"></div>
+          <div style="width:100%;flex:1;background:#eff6ff;border-radius:22px;margin:16px 0;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;">
+            <div style="font-size:76px;">&#127908;</div>
+            <div style="display:flex;align-items:center;gap:6px;height:44px;">
+              <div style="width:8px;height:20px;border-radius:4px;background:#2563eb;"></div>
+              <div style="width:8px;height:36px;border-radius:4px;background:#2563eb;"></div>
+              <div style="width:8px;height:26px;border-radius:4px;background:#2563eb;"></div>
+              <div style="width:8px;height:42px;border-radius:4px;background:#2563eb;"></div>
+              <div style="width:8px;height:22px;border-radius:4px;background:#2563eb;"></div>
+              <div style="width:8px;height:34px;border-radius:4px;background:#2563eb;"></div>
+              <div style="width:8px;height:18px;border-radius:4px;background:#2563eb;"></div>
+            </div>
+            <div class="b6-badge blue" style="font-size:22px;padding:7px 18px;">PESAN SUARA</div>
+          </div>
+          <div style="font-family:'Montserrat',sans-serif;font-size:21px;font-weight:900;color:#ffffff;text-align:center;white-space:nowrap;">KAMU (PENGIRIM)</div>
+        </div>
+
+        <!-- Curved path + traveling voice bubble -->
+        <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 1700 786">
+          <path id="b6-vn-path" d="M510 420 Q850 220 1190 420" fill="none" stroke="#dc2626" stroke-width="10" stroke-dasharray="22 14" stroke-linecap="round" />
+          <polygon points="1182,400 1212,430 1170,438" fill="#dc2626" />
+        </svg>
+        <div id="b6-vn-pill" style="position:absolute;left:530px;top:330px;background:#2563eb;color:#ffffff;border:5px solid #111827;border-radius:999px;padding:14px 28px;font-family:'Montserrat',sans-serif;font-size:24px;font-weight:900;box-shadow:0 8px 0 #111827;display:flex;align-items:center;gap:10px;opacity:0;">
+          <span>&#9654;&#65039;</span><span>0:07</span><span>&#128266;</span>
+        </div>
+
+        <!-- Right phone -->
+        <div id="b6-vn-right" style="position:absolute;right:180px;top:175px;width:300px;height:515px;border-radius:38px;background:#0f172a;border:8px solid #1e293b;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;box-shadow:0 16px 0 #cbd5e1;opacity:0;">
+          <div style="width:90px;height:12px;border-radius:8px;background:#334155;"></div>
+          <div style="width:100%;flex:1;background:#f0fdf4;border-radius:22px;margin:16px 0;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;">
+            <div style="font-size:76px;">&#128241;</div>
+            <div style="font-size:22px;font-weight:800;color:#166534;text-align:center;">1 Pesan Suara<br />Diterima!</div>
+            <div class="b6-badge green" style="font-size:22px;padding:7px 18px;">MASUK &#10003;</div>
+          </div>
+          <div style="font-family:'Montserrat',sans-serif;font-size:21px;font-weight:900;color:#ffffff;text-align:center;white-space:nowrap;">TEMAN (PENERIMA)</div>
+        </div>
+      </div>
+
+      <!-- B06-03: Blok 1 - SOURCE (25.69 - 45.99, whiteboard) -->
+      <div id="b6-s03" class="b6-scene clip" data-start="25.69" data-duration="20.30">
+        <div style="position:absolute;top:40px;left:0;right:0;text-align:center;">
+          <div class="b6-display" style="font-size:48px;color:#111827;">BLOK 1: <span style="color:#2563eb;">SOURCE (SUMBER INFORMASI)</span></div>
+        </div>
+        <div class="b6-rail">
+          <div id="b6-r1-src" class="b6-node active-blue"><div class="b6-node-title">SOURCE</div><div class="b6-node-sub">Suara Kita</div></div>
+          <div class="b6-rail-arrow">&rarr;</div>
+          <div class="b6-node"><div class="b6-node-title">ENCODER</div><div class="b6-node-sub">Pengode</div></div>
+          <div class="b6-rail-arrow">&rarr;</div>
+          <div class="b6-node"><div class="b6-node-title">KANAL</div><div class="b6-node-sub">Transmisi</div></div>
+          <div class="b6-rail-arrow">&rarr;</div>
+          <div class="b6-node"><div class="b6-node-title">DECODER</div><div class="b6-node-sub">Pengurai</div></div>
+          <div class="b6-rail-arrow">&rarr;</div>
+          <div class="b6-node"><div class="b6-node-title">SINK</div><div class="b6-node-sub">Destinasi</div></div>
+        </div>
+
+        <div style="position:absolute;top:304px;left:58px;right:58px;height:426px;background:#eff6ff;border:6px solid #2563eb;border-radius:26px;padding:30px 44px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;box-shadow:0 12px 0 #2563eb;">
+          <div style="display:flex;align-items:center;gap:24px;">
+            <div style="font-size:66px;">&#128483;&#65039;</div>
+            <div>
+              <div class="b6-display" style="font-size:36px;color:#1e3a8a;">YANG DIPELAJARI DI TEKNIK TELEKOMUNIKASI</div>
+              <div style="font-size:23px;font-weight:700;color:#475569;margin-top:4px;">Berbagai satuan besaran &amp; pengolahan sinyal informasi</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:36px;width:100%;">
+            <div id="b6-u1" class="b6-unit-card">
+              <div style="font-family:'Montserrat',sans-serif;font-size:52px;font-weight:900;color:#2563eb;">Hz</div>
+              <div class="b6-badge blue" style="font-size:23px;">FREKUENSI</div>
+            </div>
+            <div id="b6-u2" class="b6-unit-card" style="border-color:#7c3aed;box-shadow:0 9px 0 #7c3aed;">
+              <div style="font-family:'Montserrat',sans-serif;font-size:52px;font-weight:900;color:#7c3aed;">bit/s</div>
+              <div class="b6-badge purple" style="font-size:23px;">DATA</div>
+            </div>
+            <div id="b6-u3" class="b6-unit-card" style="border-color:#d97706;box-shadow:0 9px 0 #d97706;">
+              <div style="font-family:'Montserrat',sans-serif;font-size:52px;font-weight:900;color:#d97706;">V</div>
+              <div class="b6-badge amber" style="font-size:23px;">TEGANGAN</div>
+            </div>
+          </div>
+          <div id="b6-u-footer" class="b6-badge dark" style="font-size:24px;padding:12px 36px;opacity:0;">+ PRINSIP PENGOLAHAN SINYAL INFORMASI</div>
+        </div>
+      </div>
+
+      <!-- B06-04: Meme 1 - Screaming Cowboy (45.99 - 50.10, dark) -->
+      <div id="b6-s04" class="b6-scene clip" data-start="45.99" data-duration="4.11">
+        <div class="b6-meme-wrap">
+          <div class="b6-meme-caption accent">TANPA ENCODER: TERIAK SAMPAI KOTA SEBELAH?</div>
+          <div style="background:#1e293b;padding:16px 24px;border-radius:18px;border:4px solid #334155;">
+            <img id="b6-s04-img" class="b6-meme-img" style="height:455px;" src="assets/memes/meme_screaming_cowboy.jpg" alt="Screaming cowboy meme" />
+          </div>
+        </div>
+      </div>
+
+      <!-- B06-05: Blok 2 - ENCODER & Modulasi (50.10 - 67.36, whiteboard) -->
+      <div id="b6-s05" class="b6-scene clip" data-start="50.10" data-duration="17.26">
+        <div style="position:absolute;top:40px;left:0;right:0;text-align:center;">
+          <div class="b6-display" style="font-size:48px;color:#111827;">BLOK 2: <span style="color:#d97706;">ENCODER &amp; MODULASI</span></div>
+        </div>
+        <div class="b6-rail">
+          <div class="b6-node done"><div class="b6-node-title">SOURCE &#10003;</div><div class="b6-node-sub">Suara Kita</div></div>
+          <div class="b6-rail-arrow lit">&rarr;</div>
+          <div id="b6-r2-enc" class="b6-node active-amber"><div class="b6-node-title">ENCODER</div><div class="b6-node-sub">Modulasi</div></div>
+          <div class="b6-rail-arrow">&rarr;</div>
+          <div class="b6-node"><div class="b6-node-title">KANAL</div><div class="b6-node-sub">Transmisi</div></div>
+          <div class="b6-rail-arrow">&rarr;</div>
+          <div class="b6-node"><div class="b6-node-title">DECODER</div><div class="b6-node-sub">Pengurai</div></div>
+          <div class="b6-rail-arrow">&rarr;</div>
+          <div class="b6-node"><div class="b6-node-title">SINK</div><div class="b6-node-sub">Destinasi</div></div>
+        </div>
+
+        <div style="position:absolute;top:304px;left:58px;right:58px;height:426px;background:#fffbeb;border:6px solid #d97706;border-radius:26px;padding:28px 40px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;box-shadow:0 12px 0 #d97706;">
+          <div style="display:flex;align-items:center;gap:24px;">
+            <div class="b6-badge dark" style="font-size:24px;">SUARA ASLI</div>
+            <div style="font-size:40px;font-weight:900;color:#d97706;">&rarr;</div>
+            <div id="b6-mod-analog" class="b6-badge blue" style="font-size:24px;opacity:0;">MODULASI ANALOG</div>
+            <div style="font-size:26px;font-weight:900;color:#92400e;">/</div>
+            <div id="b6-mod-digital" class="b6-badge purple" style="font-size:24px;opacity:0;">MODULASI DIGITAL</div>
+            <div style="font-size:40px;font-weight:900;color:#d97706;">&rarr;</div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:center;gap:40px;width:100%;">
+            <div id="b6-m1" class="b6-mod-card">
+              <div style="font-size:68px;">&#9889;</div>
+              <div class="b6-badge amber" style="font-size:22px;">SINYAL LISTRIK</div>
+              <div style="font-size:22px;font-weight:700;color:#475569;">Kabel tembaga</div>
+            </div>
+            <div id="b6-m2" class="b6-mod-card" style="border-color:#2563eb;box-shadow:0 9px 0 #2563eb;">
+              <div style="font-size:68px;">&#128161;</div>
+              <div class="b6-badge blue" style="font-size:23px;">CAHAYA</div>
+              <div style="font-size:22px;font-weight:700;color:#475569;">Serat optik</div>
+            </div>
+            <div id="b6-m3" class="b6-mod-card" style="border-color:#dc2626;box-shadow:0 9px 0 #dc2626;">
+              <div style="font-size:68px;">&#128225;</div>
+              <div class="b6-badge red" style="font-size:22px;">GELOMBANG RADIO</div>
+              <div style="font-size:22px;font-weight:700;color:#475569;">Nirkabel jarak jauh</div>
+            </div>
+          </div>
+
+          <div style="font-size:24px;font-weight:800;color:#92400e;">Siap menempuh jarak jauh!</div>
+        </div>
+      </div>
+
+      <!-- B06-06: Blok 3 - KANAL TRANSMISI (67.36 - 76.14, whiteboard) -->
+      <div id="b6-s06" class="b6-scene clip" data-start="67.36" data-duration="8.78">
+        <div style="position:absolute;top:40px;left:0;right:0;text-align:center;">
+          <div class="b6-display" style="font-size:48px;color:#111827;">BLOK 3: <span style="color:#dc2626;">KANAL TRANSMISI</span></div>
+        </div>
+        <div class="b6-rail">
+          <div class="b6-node done"><div class="b6-node-title">SOURCE &#10003;</div><div class="b6-node-sub">Suara Kita</div></div>
+          <div class="b6-rail-arrow lit">&rarr;</div>
+          <div class="b6-node done"><div class="b6-node-title">ENCODER &#10003;</div><div class="b6-node-sub">Modulasi</div></div>
+          <div class="b6-rail-arrow lit">&rarr;</div>
+          <div id="b6-r3-ch" class="b6-node active-red"><div class="b6-node-title">KANAL</div><div class="b6-node-sub">Bagian Tengah</div></div>
+          <div class="b6-rail-arrow">&rarr;</div>
+          <div class="b6-node"><div class="b6-node-title">DECODER</div><div class="b6-node-sub">Pengurai</div></div>
+          <div class="b6-rail-arrow">&rarr;</div>
+          <div class="b6-node"><div class="b6-node-title">SINK</div><div class="b6-node-sub">Destinasi</div></div>
+        </div>
+
+        <!-- Clean sine channel bar -->
+        <svg style="position:absolute;left:58px;top:300px;width:1584px;height:110px;" viewBox="0 0 1584 110">
+          <rect x="0" y="10" width="1584" height="90" rx="18" fill="#fef2f2" stroke="#dc2626" stroke-width="5" />
+          <path d="M40 55 Q110 12 180 55 T320 55 T460 55 T600 55 T740 55 T880 55 T1020 55 T1160 55 T1300 55 T1440 55 T1544 55" fill="none" stroke="#2563eb" stroke-width="7" stroke-linecap="round" />
+          <circle id="b6-ch-dot" cx="80" cy="55" r="16" fill="#dc2626" stroke="#111827" stroke-width="4" />
+        </svg>
+
+        <div style="position:absolute;left:58px;right:58px;top:444px;display:flex;justify-content:center;gap:90px;">
+          <div id="b6-mc-wired" class="b6-media-card" style="border-color:#2563eb;box-shadow:0 10px 0 #2563eb;">
+            <div style="font-size:74px;">&#128268;</div>
+            <div class="b6-badge blue" style="font-size:26px;">BERKABEL (WIRED)</div>
+            <div style="font-size:22px;font-weight:700;color:#475569;">Kabel tembaga &middot; Fiber optik</div>
+          </div>
+          <div id="b6-mc-wireless" class="b6-media-card" style="border-color:#16a34a;box-shadow:0 10px 0 #16a34a;">
+            <div style="font-size:74px;">&#128246;</div>
+            <div class="b6-badge green" style="font-size:26px;">TANPA KABEL (WIRELESS)</div>
+            <div style="font-size:22px;font-weight:700;color:#475569;">Udara &middot; Gelombang radio &middot; Satelit</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B06-07: Noise / Sambaran Petir (76.14 - 92.28, whiteboard) -->
+      <div id="b6-s07" class="b6-scene clip" data-start="76.14" data-duration="16.14">
+        <div style="position:absolute;top:40px;left:0;right:0;text-align:center;">
+          <div class="b6-display" style="font-size:48px;color:#111827;">HAMBATAN: <span style="color:#dc2626;">GANGGUAN / NOISE</span></div>
+        </div>
+
+        <!-- Channel wave disrupted by lightning -->
+        <svg style="position:absolute;left:58px;top:140px;width:1584px;height:460px;" viewBox="0 0 1584 460">
+          <!-- Left clean wave -->
+          <path d="M40 310 Q95 245 150 310 T260 310 T370 310 T480 310 T590 310 T700 310" fill="none" stroke="#16a34a" stroke-width="10" stroke-linecap="round" />
+          <rect x="60" y="370" width="320" height="54" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="4" />
+          <text x="220" y="406" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="22" fill="#166534">SINYAL BERSIH</text>
+
+          <!-- Right noisy jagged wave -->
+          <path id="b6-noisy-wave" d="M720 310 L758 220 L792 388 L826 248 L858 372 L898 205 L936 398 L972 256 L1012 365 L1050 218 L1088 386 L1128 240 L1164 374 L1206 212 L1246 392 L1288 260 L1326 368 L1366 226 L1406 382 L1452 268 L1510 310" fill="none" stroke="#dc2626" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1800" stroke-dashoffset="1800" />
+          <rect id="b6-noisy-label" x="1150" y="370" width="360" height="54" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="4" opacity="0" />
+          <text id="b6-noisy-text" x="1330" y="406" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="900" font-size="22" fill="#991b1b" opacity="0">TERGANGGU NOISE!</text>
+
+          <!-- Vertical strike bolt -->
+          <g id="b6-bolt" transform="translate(650, -10)" opacity="0">
+            <polygon points="88,0 18,165 78,165 44,315 162,130 98,130 132,0" fill="#facc15" stroke="#dc2626" stroke-width="10" stroke-linejoin="round" />
+          </g>
+          <circle id="b6-impact" cx="716" cy="310" r="24" fill="#fef08a" stroke="#dc2626" stroke-width="6" opacity="0" />
+        </svg>
+
+        <div id="b6-noise-badge" class="b6-badge red" style="position:absolute;left:50%;transform:translateX(-50%);bottom:130px;font-size:34px;padding:14px 44px;opacity:0;">&#9889; SIMBOL PETIR = NOISE / GANGGUAN</div>
+        <div id="b6-noise-sub" style="position:absolute;left:0;right:0;bottom:56px;text-align:center;font-size:28px;font-weight:800;color:#334155;opacity:0;">Memengaruhi perjalanan sinyal &amp; kualitas kinerja telekomunikasi</div>
+      </div>
+
+      <!-- B06-08: Meme 2 - Buffering Cat (92.28 - 100.81, dark) -->
+      <div id="b6-s08" class="b6-scene clip" data-start="92.28" data-duration="8.53">
+        <div class="b6-meme-wrap">
+          <div class="b6-meme-caption">SAAT NOISE MENYERANG PANGGILAN / DATA:</div>
+          <div style="display:flex;align-items:center;gap:40px;">
+            <img id="b6-s08-img" class="b6-meme-img" style="height:495px;" src="assets/memes/meme_buffering_cat.jpg" alt="Buffering cat meme" />
+            <div style="display:flex;flex-direction:column;gap:22px;width:480px;">
+              <div id="b6-n-call" class="b6-badge red" style="font-size:28px;padding:16px 26px;white-space:normal;line-height:1.25;opacity:0;">&#128222; "HALO? SUARAMU KRESEK-KRESEK!"</div>
+              <div id="b6-n-data" class="b6-badge amber" style="font-size:28px;padding:16px 26px;white-space:normal;line-height:1.25;opacity:0;">&#128012; ALIRAN DATA MELAMBAT...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B06-09: Blok 4 DECODER & Blok 5 SINK (100.81 - 122.27, whiteboard) -->
+      <div id="b6-s09" class="b6-scene clip" data-start="100.81" data-duration="21.46">
+        <div style="position:absolute;top:40px;left:0;right:0;text-align:center;">
+          <div id="b6-s09-title" class="b6-display" style="font-size:48px;color:#111827;">BLOK 4 &amp; 5: <span style="color:#7c3aed;">DECODER</span> &rarr; <span style="color:#16a34a;">SINK</span></div>
+        </div>
+        <div class="b6-rail">
+          <div class="b6-node done"><div class="b6-node-title">SOURCE &#10003;</div><div class="b6-node-sub">Suara Kita</div></div>
+          <div class="b6-rail-arrow lit">&rarr;</div>
+          <div class="b6-node done"><div class="b6-node-title">ENCODER &#10003;</div><div class="b6-node-sub">Modulasi</div></div>
+          <div class="b6-rail-arrow lit">&rarr;</div>
+          <div class="b6-node done"><div class="b6-node-title">KANAL &#10003;</div><div class="b6-node-sub">+ Noise</div></div>
+          <div class="b6-rail-arrow lit">&rarr;</div>
+          <div id="b6-r4-dec" class="b6-node active-purple"><div class="b6-node-title">DECODER</div><div class="b6-node-sub">Kebalikan Encoder</div></div>
+          <div class="b6-rail-arrow lit">&rarr;</div>
+          <div id="b6-r5-sink" class="b6-node"><div class="b6-node-title">SINK</div><div class="b6-node-sub">Destinasi</div></div>
+        </div>
+
+        <div style="position:absolute;top:304px;left:58px;right:58px;height:426px;background:#f5f3ff;border:6px solid #7c3aed;border-radius:26px;padding:34px 44px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 12px 0 #7c3aed;">
+          <div class="b6-info-card" style="width:360px;height:290px;border-color:#d97706;box-shadow:0 9px 0 #d97706;">
+            <div style="font-size:66px;">&#128225;</div>
+            <div class="b6-badge amber" style="font-size:21px;">SINYAL DITERIMA</div>
+            <div style="font-size:23px;font-weight:700;color:#475569;text-align:center;">Listrik / Cahaya / Radio</div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;align-items:center;gap:14px;">
+            <div class="b6-badge purple" style="font-size:26px;padding:12px 30px;">&#128260; DECODER</div>
+            <div style="font-size:48px;font-weight:900;color:#7c3aed;">&rarr;</div>
+            <div id="b6-inv-pill" style="font-size:23px;font-weight:800;color:#5b21b6;background:#ede9fe;padding:8px 20px;border-radius:10px;opacity:0;">Kebalikan dari Encoder!</div>
+          </div>
+
+          <div id="b6-dec-speaker" class="b6-info-card" style="width:340px;height:290px;border-color:#7c3aed;box-shadow:0 9px 0 #7c3aed;opacity:0;">
+            <div style="font-size:74px;">&#128266;</div>
+            <div class="b6-badge purple" style="font-size:21px;">PENGERAS SUARA</div>
+            <div style="font-size:23px;font-weight:700;color:#475569;text-align:center;">Kembali jadi suara</div>
+          </div>
+
+          <div style="font-size:44px;font-weight:900;color:#16a34a;">&rarr;</div>
+
+          <div id="b6-sink-card" class="b6-info-card" style="width:340px;height:290px;border-color:#16a34a;background:#dcfce7;box-shadow:0 9px 0 #16a34a;opacity:0;">
+            <div style="font-size:74px;">&#128066;</div>
+            <div class="b6-badge green" style="font-size:23px;">SINK &#10003;</div>
+            <div style="font-size:23px;font-weight:800;color:#14532d;text-align:center;">Destinasi / Tujuan Informasi</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B06-10: Diagram Lengkap + Jalur Feedback Dua Arah (122.27 - 136.20, whiteboard) -->
+      <div id="b6-s10" class="b6-scene clip" data-start="122.27" data-duration="13.93">
+        <div style="position:absolute;top:40px;left:0;right:0;text-align:center;">
+          <div class="b6-display" style="font-size:48px;color:#111827;">JALUR BAWAH: <span style="color:#dc2626;">KOMUNIKASI DUA ARAH</span></div>
+        </div>
+
+        <!-- Lightning badge above Channel -->
+        <div style="position:absolute;left:50%;transform:translateX(-50%);top:128px;display:flex;flex-direction:column;align-items:center;gap:4px;">
+          <div class="b6-badge red" style="font-size:23px;padding:7px 22px;">&#9889; NOISE / GANGGUAN</div>
+          <div style="font-size:32px;color:#dc2626;font-weight:900;line-height:0.9;">&darr;</div>
+        </div>
+
+        <!-- Full 5-block row centered -->
+        <div class="b6-rail" style="top:218px;">
+          <div id="b6-fb-src" class="b6-node active-blue"><div class="b6-node-title">SOURCE</div><div class="b6-node-sub">Pengirim Awal</div></div>
+          <div class="b6-rail-arrow lit">&rarr;</div>
+          <div class="b6-node active-amber"><div class="b6-node-title">ENCODER</div><div class="b6-node-sub">Modulasi</div></div>
+          <div class="b6-rail-arrow lit">&rarr;</div>
+          <div class="b6-node active-red"><div class="b6-node-title">KANAL</div><div class="b6-node-sub">Transmisi</div></div>
+          <div class="b6-rail-arrow lit">&rarr;</div>
+          <div class="b6-node active-purple"><div class="b6-node-title">DECODER</div><div class="b6-node-sub">Demodulasi</div></div>
+          <div class="b6-rail-arrow lit">&rarr;</div>
+          <div id="b6-fb-sink" class="b6-node active-green"><div class="b6-node-title">SINK</div><div class="b6-node-sub">Penerima Awal</div></div>
+        </div>
+
+        <!-- Curved bottom feedback arrow (Sink -> Source) -->
+        <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 1700 786">
+          <path id="b6-fb-path" d="M1516 368 L1516 540 Q1516 590 1466 590 L234 590 Q184 590 184 540 L184 388" fill="none" stroke="#dc2626" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1780" stroke-dashoffset="1780" />
+          <polygon id="b6-fb-head" points="160,404 184,358 208,404" fill="#dc2626" opacity="0" />
+        </svg>
+
+        <div id="b6-fb-pill" class="b6-badge red" style="position:absolute;left:50%;transform:translateX(-50%);top:548px;font-size:28px;padding:14px 40px;opacity:0;">&#8644; BALASAN PESAN (KOMUNIKASI DUA ARAH)</div>
+        <div id="b6-fb-swap" style="position:absolute;left:0;right:0;bottom:76px;text-align:center;font-family:'Montserrat',sans-serif;font-size:28px;font-weight:900;color:#111827;opacity:0;">
+          Saat membalas: <span style="color:#16a34a;">Penerima</span> &rarr; jadi <span style="color:#2563eb;">SOURCE</span> &nbsp;|&nbsp; <span style="color:#2563eb;">Pengirim</span> &rarr; jadi <span style="color:#16a34a;">SINK</span>
+        </div>
+      </div>
+
+      <!-- B06-11: Meme 3 - Uno Reverse Card (136.20 - 143.27, dark) -->
+      <div id="b6-s11" class="b6-scene clip" data-start="136.20" data-duration="7.07">
+        <div class="b6-meme-wrap">
+          <div class="b6-meme-caption accent" style="background:#f59e0b;color:#111827;">PENERIMA MEMBALAS PESAN &rarr; AUTO TUKAR POSISI!</div>
+          <div style="display:flex;align-items:center;gap:40px;">
+            <img id="b6-s11-img" class="b6-meme-img" style="height:495px;" src="assets/memes/meme_uno_reverse.jpg" alt="Uno reverse card Leonardo DiCaprio meme" />
+            <div style="display:flex;flex-direction:column;align-items:center;gap:18px;background:#1e293b;border:5px solid #f59e0b;border-radius:20px;padding:28px 34px;">
+              <div class="b6-badge green" style="font-size:26px;">SINK</div>
+              <div style="font-size:52px;font-weight:900;color:#facc15;line-height:1;">&#8645;</div>
+              <div class="b6-badge blue" style="font-size:26px;">SOURCE</div>
+              <div style="font-size:23px;font-weight:700;color:#cbd5e1;text-align:center;">Kembali ke Sink awal!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B06-12: Ruang Lingkup Teknik Telekomunikasi (143.27 - 159.08, whiteboard) -->
+      <div id="b6-s12" class="b6-scene clip" data-start="143.27" data-duration="15.81">
+        <div style="position:absolute;top:40px;left:0;right:0;text-align:center;">
+          <div class="b6-display" style="font-size:46px;color:#111827;">SEMUA MATERI <span style="color:#dc2626;">TEKNIK TELEKOMUNIKASI</span></div>
+        </div>
+
+        <!-- Hub-and-spoke connector lines -->
+        <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 1700 786">
+          <line x1="850" y1="420" x2="310" y2="215" stroke="#2563eb" stroke-width="6" stroke-dasharray="14 10" />
+          <line x1="850" y1="420" x2="290" y2="420" stroke="#d97706" stroke-width="6" stroke-dasharray="14 10" />
+          <line x1="850" y1="420" x2="310" y2="625" stroke="#16a34a" stroke-width="6" stroke-dasharray="14 10" />
+          <line x1="850" y1="420" x2="1390" y2="215" stroke="#7c3aed" stroke-width="6" stroke-dasharray="14 10" />
+          <line x1="850" y1="420" x2="1410" y2="420" stroke="#dc2626" stroke-width="6" stroke-dasharray="14 10" />
+          <line x1="850" y1="420" x2="1390" y2="625" stroke="#0f172a" stroke-width="6" stroke-dasharray="14 10" />
+        </svg>
+
+        <!-- Center hub -->
+        <div id="b6-hub" style="position:absolute;left:50%;top:420px;transform:translate(-50%,-50%);width:430px;height:210px;border-radius:30px;background:#24304e;border:8px solid #facc15;box-shadow:0 14px 0 #111827;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:18px;">
+          <div style="font-size:23px;font-weight:800;color:#93c5fd;letter-spacing:0.12em;">BERMUARA PADA</div>
+          <div class="b6-display" style="font-size:34px;color:#facc15;line-height:1.12;">MODEL<br />SHANNON-WEAVER</div>
+        </div>
+
+        <!-- Left 3 topics -->
+        <div id="b6-sp1" class="b6-scope-pill" style="left:82px;top:174px;border-color:#2563eb;box-shadow:0 8px 0 #2563eb;">
+          <span>&#127911;</span><span>Pengolahan Sinyal</span>
+        </div>
+        <div id="b6-sp2" class="b6-scope-pill" style="left:62px;top:379px;border-color:#d97706;box-shadow:0 8px 0 #d97706;">
+          <span>&#128225;</span><span>Modulasi</span>
+        </div>
+        <div id="b6-sp3" class="b6-scope-pill" style="left:82px;top:584px;border-color:#16a34a;box-shadow:0 8px 0 #16a34a;">
+          <span>&#128187;</span><span>Dasar Jaringan Komputer</span>
+        </div>
+
+        <!-- Right 3 topics -->
+        <div id="b6-sp4" class="b6-scope-pill" style="right:82px;top:174px;border-color:#7c3aed;box-shadow:0 8px 0 #7c3aed;">
+          <span>&#128752;&#65039;</span><span>Satelit</span>
+        </div>
+        <div id="b6-sp5" class="b6-scope-pill" style="right:62px;top:379px;border-color:#dc2626;box-shadow:0 8px 0 #dc2626;">
+          <span>&#128274;</span><span>Keamanan Jaringan</span>
+        </div>
+        <div id="b6-sp6" class="b6-scope-pill" style="right:82px;top:584px;border-color:#111827;box-shadow:0 8px 0 #111827;">
+          <span>&#128640;</span><span>Tren Teknologi Masa Depan</span>
+        </div>
+      </div>
+
+      <!-- B06-13: Meme 4 - Always Has Been (159.08 - 163.51, dark) -->
+      <div id="b6-s13" class="b6-scene clip" data-start="159.08" data-duration="4.43">
+        <div class="b6-meme-wrap" style="background:#030712;">
+          <div class="b6-meme-caption" style="font-size:32px;">"WAIT, SEMUA MATERI TELKOM BERMUARA KE MODEL INI?"</div>
+          <div class="b6-meme-crop">
+            <img id="b6-s13-img" src="assets/memes/meme_always_has_been.jpg" alt="Always has been astronaut meme" style="position:absolute;left:0;top:-68px;width:960px;height:477px;object-fit:cover;display:block;transform-origin:center bottom;" />
+          </div>
+          <div id="b6-always-tag" class="b6-badge red" style="font-size:34px;padding:10px 38px;opacity:0;">ALWAYS HAS BEEN.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Mannequin Host -->
+    <div id="b6-host-wrap">
+      <img id="b6-pose-palm_present" class="b6-pose" src="assets/poses/pose-palm_present.png" alt="Host palm_present" />
+      <img id="b6-pose-shock" class="b6-pose" src="assets/poses/pose-shock.png" alt="Host shock" />
+      <img id="b6-pose-thumbs_up" class="b6-pose" src="assets/poses/pose-thumbs_up.png" alt="Host thumbs_up" />
+    </div>
+
+    <div id="b6-subtitle-zone"></div>
+    <div class="b6-progress-track"><div id="b6-progress-fill"></div></div>
+  </div>
+
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var stage = document.getElementById("b6-stage");
+      var hostWrap = document.getElementById("b6-host-wrap");
+      var subZone = document.getElementById("b6-subtitle-zone");
+
+      // Progress bar (54.05% -> 78.58% over real VO 163.51s)
+      tl.fromTo("#b6-progress-fill", { width: "55.23%" }, { width: "76.86%", duration: 163.51, ease: "none" }, 0);
+
+      var stageStyles = {
+        whiteboard: { backgroundColor: "#ffffff", borderWidth: "0px", borderStyle: "solid", borderColor: "transparent" },
+        chalkboard: { backgroundColor: "#24304e", borderWidth: "18px", borderStyle: "solid", borderColor: "#7c4d2b" },
+        dark: { backgroundColor: "#0a0a0c", borderWidth: "3px", borderStyle: "solid", borderColor: "#27272a" }
+      };
+      function setStage(t, mode) { tl.set(stage, stageStyles[mode], t); }
+      function showScene(id, s, e) { gsap.set(id, { opacity: 0 }); tl.set(id, { opacity: 1 }, s); tl.set(id, { opacity: 0 }, e); }
+
+      var poseIds = ["palm_present", "shock", "thumbs_up"];
+      function setHost(t, pose, opts) {
+        opts = opts || {};
+        if (!pose) { tl.set(hostWrap, { opacity: 0 }, t); return; }
+        tl.set(hostWrap, {
+          opacity: 1,
+          left: opts.left !== undefined ? opts.left : 85,
+          bottom: opts.bottom !== undefined ? opts.bottom : 140,
+          scale: opts.scale !== undefined ? opts.scale : 0.92
+        }, t);
+        poseIds.forEach(function (p) { tl.set("#b6-pose-" + p, { opacity: p === pose ? 1 : 0 }, t); });
+        tl.fromTo(hostWrap, { y: 16 }, { y: 0, duration: 0.16, ease: "back.out(2)" }, t);
+      }
+
+      // Verbatim chunks synced to assets/audio/bagian_06_real_vo.wav
+      var chunks = [
+        { s: 1.67, e: 2.85, w: ["SEKARANG", "KITA", "MASUK"] },
+        { s: 2.85, e: 4.04, w: ["KE", "INTI", "PEMBAHASAN,"] },
+        { s: 4.28, e: 5.85, w: ["YAITU", "MODEL", "KOMUNIKASI"] },
+        { s: 5.85, e: 6.53, w: ["SHANNON-WEAVER."] },
+        { s: 7.16, e: 8.32, w: ["MODEL", "INI", "DAPAT"] },
+        { s: 8.32, e: 9.27, w: ["KITA", "BAYANGKAN"] },
+        { s: 9.50, e: 10.78, w: ["SEBAGAI", "PETA", "UTAMA"] },
+        { s: 10.78, e: 12.35, w: ["UNTUK", "MEMAHAMI", "BAGAIMANA"] },
+        { s: 12.35, e: 14.07, w: ["SEBUAH", "SISTEM", "TELEKOMUNIKASI"] },
+        { s: 14.07, e: 14.54, w: ["BEKERJA."] },
+        { s: 16.06, e: 17.62, w: ["AGAR", "LEBIH", "MUDAH", "DIPAHAMI,"] },
+        { s: 17.79, e: 18.77, w: ["MARI", "KITA", "GUNAKAN"] },
+        { s: 18.77, e: 19.71, w: ["CONTOH", "SEDERHANA."] },
+        { s: 20.39, e: 21.68, w: ["KETIKA", "KITA", "MENGIRIM"] },
+        { s: 21.68, e: 22.82, w: ["PESAN", "SUARA", "MELALUI"] },
+        { s: 22.82, e: 24.29, w: ["PONSEL", "KEPADA", "SEORANG", "TEMAN."] },
+        { s: 25.69, e: 27.46, w: ["PERJALANAN", "INFORMASI", "DIMULAI"] },
+        { s: 27.46, e: 28.25, w: ["DARI", "BLOK", "SOURCE"] },
+        { s: 28.38, e: 29.64, w: ["ATAU", "SUMBER", "INFORMASI,"] },
+        { s: 30.01, e: 31.64, w: ["YAITU", "SUARA", "KITA", "SENDIRI."] },
+        { s: 32.45, e: 34.55, w: ["DALAM", "KAJIAN", "TEKNIK", "TELEKOMUNIKASI,"] },
+        { s: 34.77, e: 35.97, w: ["PADA", "BAGIAN", "INI"] },
+        { s: 35.97, e: 37.79, w: ["KITA", "MEMPELAJARI", "BERBAGAI"] },
+        { s: 37.79, e: 38.55, w: ["SATUAN", "BESARAN"] },
+        { s: 38.70, e: 39.83, w: ["SEPERTI", "FREKUENSI,"] },
+        { s: 40.16, e: 41.35, w: ["DATA", "DAN", "TEGANGAN,"] },
+        { s: 41.77, e: 43.53, w: ["SERTA", "PRINSIP", "PENGOLAHAN"] },
+        { s: 43.72, e: 44.75, w: ["SINYAL", "INFORMASI."] },
+        { s: 45.99, e: 47.46, w: ["KARENA", "SUARA", "ASLI", "MANUSIA"] },
+        { s: 47.46, e: 48.49, w: ["TIDAK", "MUNGKIN", "TERDENGAR"] },
+        { s: 48.49, e: 49.40, w: ["HINGGA", "KE", "LOKASI"] },
+        { s: 49.40, e: 49.73, w: ["YANG", "JAUH,"] },
+        { s: 50.10, e: 51.26, w: ["SINYAL", "TERSEBUT", "MASUK"] },
+        { s: 51.26, e: 51.64, w: ["KE", "BLOK"] },
+        { s: 51.88, e: 52.42, w: ["ENCODER."] },
+        { s: 53.32, e: 54.69, w: ["DI", "SINI,", "INFORMASI"] },
+        { s: 54.69, e: 55.66, w: ["DIOLAH", "MELALUI"] },
+        { s: 55.66, e: 56.99, w: ["MODULASI", "ANALOG"] },
+        { s: 57.35, e: 58.64, w: ["MAUPUN", "DIGITAL"] },
+        { s: 59.06, e: 60.31, w: ["AGAR", "BERUBAH", "MENJADI"] },
+        { s: 60.31, e: 60.95, w: ["SINYAL", "LISTRIK,"] },
+        { s: 61.47, e: 63.37, w: ["CAHAYA,", "ATAU", "GELOMBANG"] },
+        { s: 63.95, e: 65.02, w: ["RADIO", "YANG", "SIAP"] },
+        { s: 65.15, e: 66.21, w: ["MENEMPUH", "JARAK", "JAUH."] },
+        { s: 67.36, e: 68.19, w: ["SETELAH", "ITU,"] },
+        { s: 68.42, e: 69.97, w: ["SINYAL", "MELINTASI", "KANAL"] },
+        { s: 69.97, e: 71.57, w: ["TRANSMISI", "DI", "BAGIAN", "TENGAH,"] },
+        { s: 72.07, e: 73.38, w: ["BAIK", "MELALUI", "MEDIA"] },
+        { s: 73.38, e: 75.33, w: ["BERKABEL", "MAUPUN", "TANPA", "KABEL."] },
+        { s: 76.14, e: 77.58, w: ["NAMUN,", "PERJALANAN", "INI"] },
+        { s: 77.58, e: 78.85, w: ["UMUMNYA", "TIDAK", "BEBAS"] },
+        { s: 78.85, e: 79.75, w: ["DARI", "HAMBATAN."] },
+        { s: 80.97, e: 82.38, w: ["SIMBOL", "SAMBARAN", "PETIR"] },
+        { s: 82.38, e: 83.97, w: ["PADA", "BAGAN", "MENGGAMBARKAN"] },
+        { s: 83.97, e: 85.78, w: ["ADANYA", "GANGGUAN", "ATAU", "NOISE"] },
+        { s: 85.78, e: 87.37, w: ["YANG", "DAPAT", "MEMPENGARUHI"] },
+        { s: 87.92, e: 89.10, w: ["PERJALANAN", "SINYAL", "DAN"] },
+        { s: 89.10, e: 91.18, w: ["KUALITAS", "KINERJA", "TELEKOMUNIKASI."] },
+        { s: 92.28, e: 93.74, w: ["PADA", "PENGGUNAAN", "SEHARI-HARI,"] },
+        { s: 93.93, e: 95.10, w: ["GANGGUAN", "INILAH", "YANG"] },
+        { s: 95.10, e: 96.19, w: ["KERAP", "MEMBUAT", "SUARA"] },
+        { s: 96.19, e: 97.97, w: ["PANGGILAN", "MENJADI", "TIDAK", "JERNIH"] },
+        { s: 97.97, e: 99.74, w: ["ATAU", "ALIRAN", "DATA", "MELAMBAT."] },
+        { s: 100.81, e: 102.04, w: ["SESAMPAINYA", "DI", "PERANGKAT"] },
+        { s: 102.04, e: 102.68, w: ["TEMAN", "KITA,"] },
+        { s: 103.16, e: 104.48, w: ["SINYAL", "DITANGKAP", "OLEH"] },
+        { s: 104.48, e: 105.24, w: ["BLOK", "DECODER."] },
+        { s: 106.22, e: 107.79, w: ["FUNGSINYA", "ADALAH", "KEBALIKAN"] },
+        { s: 107.79, e: 108.59, w: ["DARI", "ENCODER,"] },
+        { s: 108.98, e: 110.39, w: ["YAITU", "MENGUBAH", "KEMBALI"] },
+        { s: 110.39, e: 111.63, w: ["SINYAL", "YANG", "DITERIMA"] },
+        { s: 111.63, e: 112.88, w: ["MENJADI", "BENTUK", "SUARA"] },
+        { s: 112.88, e: 113.44, w: ["YANG", "KELUAR"] },
+        { s: 113.89, e: 114.55, w: ["MELALUI"] },
+        { s: 114.82, e: 115.61, w: ["PENGERAS", "SUARA,"] },
+        { s: 116.11, e: 117.42, w: ["HINGGA", "AKHIRNYA", "SAMPAI"] },
+        { s: 117.42, e: 118.73, w: ["KEPADA", "SINK", "SEBAGAI"] },
+        { s: 118.73, e: 120.20, w: ["DESTINASI", "ATAU", "TUJUAN"] },
+        { s: 120.20, e: 120.92, w: ["INFORMASI."] },
+        { s: 122.27, e: 123.87, w: ["PERHATIKAN", "JUGA", "JALUR"] },
+        { s: 123.87, e: 125.10, w: ["PANAH", "PADA", "BAGIAN"] },
+        { s: 125.10, e: 126.15, w: ["BAWAH", "DIAGRAM", "YANG"] },
+        { s: 126.15, e: 127.98, w: ["MENGARAH", "KEMBALI", "KE", "KIRI."] },
+        { s: 128.62, e: 130.01, w: ["HAL", "TERSEBUT", "MENUNJUKKAN"] },
+        { s: 130.13, e: 132.24, w: ["SIFAT", "KOMUNIKASI", "DUA", "ARAH."] },
+        { s: 133.23, e: 134.80, w: ["KETIKA", "PENERIMA", "MEMBALAS"] },
+        { s: 134.80, e: 135.78, w: ["PESAN", "SUARA", "TADI,"] },
+        { s: 136.20, e: 137.91, w: ["POSISINYA", "OTOMATIS", "BERGANTI"] },
+        { s: 137.91, e: 138.71, w: ["MENJADI", "SOURCE"] },
+        { s: 139.20, e: 140.86, w: ["DAN", "MENGIRIMKAN", "INFORMASI"] },
+        { s: 140.86, e: 142.22, w: ["KEMBALI", "KE", "SINK", "AWAL."] },
+        { s: 143.27, e: 144.93, w: ["DARI", "BAGAN", "INI", "TERLIHAT"] },
+        { s: 144.93, e: 146.42, w: ["BAHWA", "SELURUH", "RUANG", "LINGKUP"] },
+        { s: 146.42, e: 147.87, w: ["YANG", "DIPELAJARI", "DALAM"] },
+        { s: 147.87, e: 149.44, w: ["TEKNIK", "TELEKOMUNIKASI,"] },
+        { s: 149.78, e: 151.24, w: ["MULAI", "DARI", "PENGOLAHAN", "SINYAL,"] },
+        { s: 151.58, e: 152.35, w: ["MODULASI,"] },
+        { s: 152.62, e: 154.11, w: ["DASAR", "JARINGAN", "KOMPUTER,"] },
+        { s: 154.45, e: 155.04, w: ["SATELIT,"] },
+        { s: 155.51, e: 156.57, w: ["KEAMANAN", "JARINGAN,"] },
+        { s: 156.94, e: 158.10, w: ["HINGGA", "TREN", "TEKNOLOGI"] },
+        { s: 158.10, e: 158.78, w: ["MASA", "DEPAN,"] },
+        { s: 159.08, e: 160.80, w: ["SELURUHNYA", "SALING", "BERKAITAN"] },
+        { s: 160.96, e: 161.95, w: ["DAN", "BERMUARA", "PADA"] },
+        { s: 162.09, e: 162.58, w: ["MODEL", "INI."] }
+      ];
+
+      chunks.forEach(function (c) {
+        var div = document.createElement("div");
+        div.className = "b6-sub-chunk";
+        var wordEls = [];
+        c.w.forEach(function (word) {
+          var sp = document.createElement("span");
+          sp.className = "b6-word";
+          sp.textContent = word;
+          div.appendChild(sp);
+          wordEls.push(sp);
+        });
+        subZone.appendChild(div);
+        tl.set(div, { opacity: 1 }, c.s);
+        tl.set(div, { opacity: 0 }, c.e);
+        var step = (c.e - c.s) / wordEls.length;
+        wordEls.forEach(function (el, wi) {
+          var ws = c.s + wi * step;
+          tl.set(el, { color: "#facc15", scale: 1.04 }, ws);
+          tl.set(el, { color: "#ffffff", scale: 1.0 }, ws + step);
+        });
+      });
+
+      // B06-01: Intro & Peta Utama (0.00 - 16.06)
+      setStage(0, "chalkboard"); showScene("#b6-s01", 0, 16.06);
+      setHost(0, "palm_present", { left: 95, bottom: 150, scale: 0.94 });
+      tl.fromTo("#b6-intro-line", { strokeDashoffset: 730 }, { strokeDashoffset: 0, duration: 0.7, ease: "power2.out" }, 4.28);
+      tl.fromTo("#b6-intro-map", { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "back.out(2)" }, 9.50);
+
+      // B06-02: Contoh Pesan Suara (16.06 - 25.69)
+      setStage(16.06, "whiteboard"); showScene("#b6-s02", 16.06, 25.69); setHost(16.06, null);
+      tl.fromTo("#b6-vn-left", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "back.out(2)" }, 16.25);
+      tl.fromTo("#b6-vn-right", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "back.out(2)" }, 17.20);
+      tl.set("#b6-vn-pill", { opacity: 1 }, 20.39);
+      tl.fromTo("#b6-vn-pill", { x: 0, y: 0 }, { x: 255, y: -92, duration: 1.50, ease: "power1.inOut" }, 20.39);
+      tl.to("#b6-vn-pill", { x: 470, y: -6, duration: 1.25, ease: "power1.in" }, 21.89);
+      tl.to("#b6-vn-pill", { opacity: 0, duration: 0.25 }, 23.40);
+
+      // B06-03: Blok 1 - SOURCE (25.69 - 45.99)
+      setStage(25.69, "whiteboard"); showScene("#b6-s03", 25.69, 45.99); setHost(25.69, null);
+      tl.fromTo("#b6-r1-src", { scale: 0.9 }, { scale: 1.04, duration: 0.35, ease: "back.out(2.2)" }, 25.80);
+      tl.fromTo("#b6-u1", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: "back.out(2.2)" }, 38.70);
+      tl.fromTo("#b6-u2", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: "back.out(2.2)" }, 40.16);
+      tl.fromTo("#b6-u3", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: "back.out(2.2)" }, 40.78);
+      tl.fromTo("#b6-u-footer", { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2)" }, 41.77);
+
+      // B06-04: Meme 1 - Screaming Cowboy (45.99 - 50.10)
+      setStage(45.99, "dark"); showScene("#b6-s04", 45.99, 50.10);
+      setHost(45.99, "shock", { left: 1580, bottom: 155, scale: 0.72 });
+      tl.fromTo("#b6-s04-img", { scale: 0.94 }, { scale: 1.05, duration: 3.8, ease: "power1.out" }, 45.99);
+
+      // B06-05: Blok 2 - ENCODER (50.10 - 67.36)
+      setStage(50.10, "whiteboard"); showScene("#b6-s05", 50.10, 67.36); setHost(50.10, null);
+      tl.fromTo("#b6-r2-enc", { scale: 0.9 }, { scale: 1.04, duration: 0.35, ease: "back.out(2.2)" }, 50.20);
+      tl.fromTo("#b6-mod-analog", { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 55.66);
+      tl.fromTo("#b6-mod-digital", { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 57.35);
+      tl.fromTo("#b6-m1", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: "back.out(2.2)" }, 60.31);
+      tl.fromTo("#b6-m2", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: "back.out(2.2)" }, 61.47);
+      tl.fromTo("#b6-m3", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: "back.out(2.2)" }, 63.95);
+
+      // B06-06: Blok 3 - KANAL TRANSMISI (67.36 - 76.14)
+      setStage(67.36, "whiteboard"); showScene("#b6-s06", 67.36, 76.14); setHost(67.36, null);
+      tl.fromTo("#b6-r3-ch", { scale: 0.9 }, { scale: 1.04, duration: 0.35, ease: "back.out(2.2)" }, 67.45);
+      tl.fromTo("#b6-ch-dot", { attr: { cx: 80 } }, { attr: { cx: 1500 }, duration: 7.5, ease: "none" }, 67.60);
+      tl.fromTo("#b6-mc-wired", { y: 32, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: "back.out(2.2)" }, 72.07);
+      tl.fromTo("#b6-mc-wireless", { y: 32, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: "back.out(2.2)" }, 73.95);
+
+      // B06-07: Noise / Sambaran Petir (76.14 - 92.28)
+      setStage(76.14, "whiteboard"); showScene("#b6-s07", 76.14, 92.28); setHost(76.14, null);
+      tl.fromTo("#b6-bolt", { y: -80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.22, ease: "power4.in" }, 80.97);
+      tl.fromTo("#b6-impact", { scale: 0.3, opacity: 0 }, { scale: 1.8, opacity: 0.9, duration: 0.28, ease: "power2.out" }, 81.19);
+      tl.to("#b6-impact", { opacity: 0, duration: 0.5 }, 81.47);
+      tl.fromTo("#b6-noisy-wave", { strokeDashoffset: 1800 }, { strokeDashoffset: 0, duration: 1.4, ease: "power2.out" }, 81.26);
+      tl.set("#b6-noisy-label", { opacity: 1 }, 82.38);
+      tl.set("#b6-noisy-text", { opacity: 1 }, 82.38);
+      tl.fromTo("#b6-noise-badge", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.32, ease: "back.out(2.4)" }, 83.97);
+      tl.fromTo("#b6-noise-sub", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35 }, 85.78);
+
+      // B06-08: Meme 2 - Buffering Cat (92.28 - 100.81)
+      setStage(92.28, "dark"); showScene("#b6-s08", 92.28, 100.81);
+      setHost(92.28, "shock", { left: 1580, bottom: 155, scale: 0.72 });
+      tl.fromTo("#b6-s08-img", { scale: 0.94 }, { scale: 1.05, duration: 7.8, ease: "power1.out" }, 92.28);
+      tl.fromTo("#b6-n-call", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 95.60);
+      tl.fromTo("#b6-n-data", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 97.97);
+
+      // B06-09: Blok 4 DECODER & Blok 5 SINK (100.81 - 122.27)
+      setStage(100.81, "whiteboard"); showScene("#b6-s09", 100.81, 122.27); setHost(100.81, null);
+      tl.fromTo("#b6-r4-dec", { scale: 0.9 }, { scale: 1.04, duration: 0.35, ease: "back.out(2.2)" }, 100.90);
+      tl.fromTo("#b6-inv-pill", { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 106.22);
+      tl.fromTo("#b6-dec-speaker", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "back.out(2.2)" }, 111.63);
+      tl.call(function () {}, [], 116.11);
+      tl.set("#b6-r5-sink", { borderColor: "#16a34a", backgroundColor: "#dcfce7", color: "#14532d", boxShadow: "0 9px 0 #16a34a" }, 116.11);
+      tl.fromTo("#b6-r5-sink", { scale: 0.95 }, { scale: 1.06, duration: 0.35, ease: "back.out(2.4)" }, 116.11);
+      tl.fromTo("#b6-sink-card", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "back.out(2.2)" }, 116.35);
+
+      // B06-10: Diagram Lengkap + Feedback Dua Arah (122.27 - 136.20)
+      setStage(122.27, "whiteboard"); showScene("#b6-s10", 122.27, 136.20); setHost(122.27, null);
+      tl.fromTo("#b6-fb-path", { strokeDashoffset: 1780 }, { strokeDashoffset: 0, duration: 1.8, ease: "power2.inOut" }, 122.45);
+      tl.set("#b6-fb-head", { opacity: 1 }, 124.20);
+      tl.fromTo("#b6-fb-pill", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2.4)" }, 128.62);
+      tl.fromTo("#b6-fb-swap", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35 }, 133.23);
+
+      // B06-11: Meme 3 - Uno Reverse Card (136.20 - 143.27)
+      setStage(136.20, "dark"); showScene("#b6-s11", 136.20, 143.27);
+      setHost(136.20, "thumbs_up", { left: 1580, bottom: 155, scale: 0.72 });
+      tl.fromTo("#b6-s11-img", { scale: 0.94 }, { scale: 1.04, duration: 6.5, ease: "power1.out" }, 136.20);
+
+      // B06-12: Ruang Lingkup Teknik Telekomunikasi (143.27 - 159.08)
+      setStage(143.27, "whiteboard"); showScene("#b6-s12", 143.27, 159.08); setHost(143.27, null);
+      tl.fromTo("#b6-hub", { scale: 0.8 }, { scale: 1, duration: 0.45, ease: "back.out(2)" }, 143.40);
+      tl.fromTo("#b6-sp1", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "back.out(2.2)" }, 149.78);
+      tl.fromTo("#b6-sp2", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "back.out(2.2)" }, 151.58);
+      tl.fromTo("#b6-sp3", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "back.out(2.2)" }, 152.62);
+      tl.fromTo("#b6-sp4", { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "back.out(2.2)" }, 154.45);
+      tl.fromTo("#b6-sp5", { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "back.out(2.2)" }, 155.51);
+      tl.fromTo("#b6-sp6", { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "back.out(2.2)" }, 156.94);
+
+      // B06-13: Meme 4 - Always Has Been (159.08 - 163.51)
+      setStage(159.08, "dark"); showScene("#b6-s13", 159.08, 163.51);
+      setHost(159.08, "thumbs_up", { left: 1580, bottom: 155, scale: 0.72 });
+      tl.fromTo("#b6-s13-img", { scale: 1.0 }, { scale: 1.03, duration: 3.9, ease: "power1.out" }, 159.08);
+      tl.fromTo("#b6-always-tag", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.6)" }, 160.96);
+
+      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["bagian-06"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,1085 @@
+<template>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #b2-root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #000000;
+      font-family: "Roboto", "Segoe UI", sans-serif;
+      color: #ffffff;
+    }
+
+    .b2-topbar {
+      position: absolute;
+      top: 14px;
+      left: 110px;
+      right: 110px;
+      height: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 40;
+      pointer-events: none;
+    }
+    .b2-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #e5e7eb;
+    }
+    .b2-chip-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #dc2626;
+      display: inline-block;
+    }
+    .b2-chip-right {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #9ca3af;
+      text-transform: uppercase;
+    }
+
+    .b2-stage {
+      position: absolute;
+      left: 110px;
+      top: 52px;
+      width: 1700px;
+      height: 786px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      z-index: 2;
+    }
+    .b2-stage.chalkboard {
+      background: #24304e;
+      border: 18px solid #7c4d2b;
+      box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.4), 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+    .b2-stage.dark {
+      background: #0a0a0c;
+      border: 3px solid #27272a;
+    }
+
+    .b2-scene {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .b2-display {
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      line-height: 1.06;
+    }
+    .b2-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 26px;
+      border-radius: 12px;
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #ffffff;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.18);
+    }
+    .b2-badge.red { background: #dc2626; }
+    .b2-badge.blue { background: #2563eb; }
+    .b2-badge.green { background: #16a34a; }
+    .b2-badge.dark { background: #111827; }
+    .b2-badge.amber { background: #f59e0b; color: #111827; }
+
+    .b2-meme-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #09090b;
+      padding: 20px;
+      gap: 16px;
+    }
+    .b2-meme-caption {
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-size: 42px;
+      font-weight: 900;
+      color: #111827;
+      background: #ffffff;
+      padding: 10px 36px;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .b2-meme-caption.accent {
+      background: #dc2626;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+    .b2-meme-img {
+      max-height: 580px;
+      height: 550px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 5px solid #ffffff;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      display: block;
+    }
+
+    /* Scientist portrait cards */
+    .b2-sci-card {
+      position: absolute;
+      top: 170px;
+      width: 340px;
+      height: 490px;
+      background: #f8fafc;
+      border: 6px solid #111827;
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 20px;
+      gap: 18px;
+      box-shadow: 0 12px 0 #111827;
+      opacity: 0;
+    }
+    .b2-sci-avatar {
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 6px solid #111827;
+      background: #ffffff;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .b2-sci-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+    }
+
+    /* Device showcase cards */
+    .b2-dev-card {
+      position: absolute;
+      top: 290px;
+      width: 280px;
+      height: 360px;
+      background: #f8fafc;
+      border: 5px solid #111827;
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      gap: 20px;
+      box-shadow: 0 10px 0 #111827;
+      opacity: 0;
+    }
+
+    .b2-dev-card .b2-badge {
+      text-align: center;
+      padding: 10px 18px;
+      line-height: 1.15;
+    }
+    #b2-host-wrap {
+      position: absolute;
+      left: 70px;
+      bottom: 120px;
+      width: 360px;
+      height: 420px;
+      z-index: 25;
+      pointer-events: none;
+      opacity: 0;
+      transform-origin: center bottom;
+    }
+    .b2-pose {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      object-fit: contain;
+      object-position: center bottom;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
+    }
+
+    /* Subtitle Zone */
+    #b2-subtitle-zone {
+      position: absolute;
+      left: 110px;
+      right: 110px;
+      top: 864px;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 35;
+      pointer-events: none;
+    }
+    .b2-sub-chunk {
+      position: absolute;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      opacity: 0;
+      text-align: center;
+    }
+    .b2-word {
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-size: 56px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #ffffff;
+      -webkit-text-stroke: 3.5px #000000;
+      paint-order: stroke fill;
+      text-shadow: 0 6px 14px rgba(0, 0, 0, 0.9);
+      line-height: 1.08;
+      display: inline-block;
+      transform-origin: center bottom;
+    }
+    .b2-sub-chunk.hook .b2-word {
+      font-size: 88px;
+      color: #facc15;
+    }
+
+    .b2-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 10px;
+      background: #1f2937;
+      z-index: 50;
+    }
+    #b2-progress-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 15.47%;
+      background: #dc2626;
+    }
+  </style>
+
+  <div id="b2-root" data-composition-id="bagian-02" data-start="0" data-duration="116.65" data-width="1920" data-height="1080">
+    <!-- Top Bar -->
+    <div class="b2-topbar" data-layout-ignore="true">
+      <div class="b2-chip" data-layout-ignore="true"><span class="b2-chip-dot"></span>BAGIAN 02 &middot; SEJARAH &amp; LAHIRNYA TEKNIK TELEKOMUNIKASI</div>
+      <div class="b2-chip-right" data-layout-ignore="true">DHIKA PRATION</div>
+    </div>
+
+    <!-- Main Stage -->
+    <div id="b2-stage" class="b2-stage">
+
+      <!-- B02-00: Title Card (0.00 - 5.45, chalkboard) -->
+      <div id="b2-s00" class="b2-scene clip" data-start="0" data-duration="5.45">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-left:200px;padding-right:80px;text-align:center;gap:22px;">
+          <div class="b2-badge red" style="font-size:28px;letter-spacing:0.12em;">BAGIAN 02</div>
+          <div class="b2-display" style="font-size:74px;color:#ffffff;line-height:1.12;">SEJARAH SINGKAT &amp; LAHIRNYA<br /><span style="color:#facc15;">TEKNIK TELEKOMUNIKASI</span></div>
+          <svg width="780" height="30" viewBox="0 0 780 30">
+            <path id="b2-s00-line" d="M20 18 Q390 4 760 16" fill="none" stroke="#dc2626" stroke-width="11" stroke-linecap="round" stroke-dasharray="760" stroke-dashoffset="760" />
+          </svg>
+          <div style="font-size:30px;font-weight:800;color:#cbd5e1;letter-spacing:0.08em;text-transform:uppercase;">DHIKA PRATION</div>
+        </div>
+      </div>
+
+      <!-- B02-01: Menjangkau jarak jauh (5.45 - 8.40) -->
+      <div id="b2-s01" class="b2-scene clip" data-start="5.45" data-duration="2.95">
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:20px;padding-left:180px;">
+          <svg width="160" height="200" viewBox="0 0 160 200">
+            <circle cx="80" cy="58" r="34" fill="#2563eb" stroke="#111827" stroke-width="7" />
+            <path d="M24 180 c0 -44 24 -70 56 -70 s56 26 56 70 z" fill="#2563eb" stroke="#111827" stroke-width="7" />
+          </svg>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:14px;">
+            <div class="b2-badge red" style="font-size:36px;">JAUH BANGET!</div>
+            <svg width="780" height="44" viewBox="0 0 780 44">
+              <line id="b2-s01-line" x1="18" y1="22" x2="762" y2="22" stroke="#dc2626" stroke-width="10" stroke-dasharray="22 14" stroke-linecap="round" />
+            </svg>
+            <div style="font-size:28px;font-weight:800;color:#475569;">Antar kota &bull; Antar pulau &bull; Antar negara</div>
+          </div>
+          <svg width="160" height="200" viewBox="0 0 160 200">
+            <circle cx="80" cy="58" r="34" fill="#16a34a" stroke="#111827" stroke-width="7" />
+            <path d="M24 180 c0 -44 24 -70 56 -70 s56 26 56 70 z" fill="#16a34a" stroke="#111827" stroke-width="7" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- B02-02: Evolusi peralatan & metode (8.40 - 13.15) -->
+      <div id="b2-s02" class="b2-scene clip" data-start="8.40" data-duration="4.75">
+        <div style="position:absolute;top:64px;left:0;right:0;text-align:center;">
+          <div class="b2-display" style="font-size:58px;color:#111827;">EVOLUSI KOMUNIKASI JARAK JAUH</div>
+        </div>
+        <svg style="position:absolute;left:220px;top:400px;" width="1260" height="60" viewBox="0 0 1260 60">
+          <line x1="10" y1="30" x2="1220" y2="30" stroke="#dc2626" stroke-width="10" stroke-dasharray="22 14" stroke-linecap="round" />
+          <polygon points="1250,30 1208,10 1208,50" fill="#dc2626" />
+        </svg>
+        <!-- Step 1: Smoke Signal -->
+        <div id="b2-t1" style="position:absolute;left:180px;top:210px;width:300px;height:380px;background:#fff7ed;border:5px solid #111827;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;box-shadow:0 10px 0 #111827;">
+          <svg width="160" height="160" viewBox="0 0 160 160">
+            <path d="M56 122 L104 122 L80 86 Z" fill="#f97316" stroke="#111827" stroke-width="5" />
+            <circle cx="80" cy="64" r="18" fill="#cbd5e1" stroke="#111827" stroke-width="5" />
+            <circle cx="96" cy="40" r="16" fill="#e2e8f0" stroke="#111827" stroke-width="5" />
+            <circle cx="68" cy="28" r="14" fill="#f1f5f9" stroke="#111827" stroke-width="4" />
+          </svg>
+          <div class="b2-badge amber" style="font-size:24px;">SINYAL ASAP</div>
+        </div>
+        <!-- Step 2: Surat -->
+        <div id="b2-t2" style="position:absolute;left:700px;top:210px;width:300px;height:380px;background:#fef2f2;border:5px solid #111827;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;box-shadow:0 10px 0 #111827;">
+          <svg width="180" height="140" viewBox="0 0 180 140">
+            <rect x="14" y="24" width="152" height="96" rx="12" fill="#fee2e2" stroke="#111827" stroke-width="6" />
+            <path d="M18 30 L90 86 L162 30" fill="none" stroke="#dc2626" stroke-width="7" stroke-linejoin="round" />
+          </svg>
+          <div class="b2-badge red" style="font-size:24px;">SURAT / POS</div>
+        </div>
+        <!-- Step 3: Telekomunikasi -->
+        <div id="b2-t3" style="position:absolute;left:1220px;top:210px;width:300px;height:380px;background:#eff6ff;border:5px solid #111827;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;box-shadow:0 10px 0 #111827;">
+          <svg width="160" height="160" viewBox="0 0 160 160">
+            <path d="M48 144 L80 44 L112 144" fill="none" stroke="#111827" stroke-width="6" />
+            <line x1="60" y1="110" x2="100" y2="110" stroke="#111827" stroke-width="6" />
+            <circle cx="80" cy="40" r="10" fill="#dc2626" stroke="#111827" stroke-width="4" />
+            <path d="M56 26 A 32 32 0 0 0 56 56" fill="none" stroke="#2563eb" stroke-width="6" stroke-linecap="round" />
+            <path d="M104 26 A 32 32 0 0 1 104 56" fill="none" stroke="#2563eb" stroke-width="6" stroke-linecap="round" />
+          </svg>
+          <div class="b2-badge blue" style="font-size:24px;">MENARA SINYAL</div>
+        </div>
+      </div>
+
+      <!-- B02-03: Surat melalui jasa pengiriman pos (13.15 - 18.65) -->
+      <div id="b2-s03" class="b2-scene clip" data-start="13.15" data-duration="5.50">
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:48px;padding-left:200px;">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:20px;">
+            <svg width="240" height="180" viewBox="0 0 240 180">
+              <rect x="16" y="26" width="208" height="128" rx="16" fill="#fef3c7" stroke="#111827" stroke-width="8" />
+              <path d="M22 34 L120 108 L218 34" fill="none" stroke="#dc2626" stroke-width="9" stroke-linejoin="round" />
+            </svg>
+            <div class="b2-badge amber" style="font-size:32px;">SURAT</div>
+          </div>
+          <svg width="160" height="60" viewBox="0 0 160 60">
+            <line x1="10" y1="30" x2="122" y2="30" stroke="#dc2626" stroke-width="10" stroke-dasharray="16 12" stroke-linecap="round" />
+            <polygon points="150,30 116,12 116,48" fill="#dc2626" />
+          </svg>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:20px;">
+            <!-- Red Mailbox SVG -->
+            <svg width="220" height="220" viewBox="0 0 220 220">
+              <rect x="56" y="34" width="108" height="156" rx="34" fill="#dc2626" stroke="#111827" stroke-width="8" />
+              <rect x="74" y="88" width="72" height="18" rx="6" fill="#111827" />
+              <rect x="76" y="132" width="68" height="42" rx="8" fill="#ffffff" stroke="#111827" stroke-width="5" />
+              <line x1="88" y1="153" x2="132" y2="153" stroke="#dc2626" stroke-width="6" />
+              <rect x="44" y="190" width="132" height="16" rx="6" fill="#111827" />
+            </svg>
+            <div class="b2-badge red" style="font-size:32px;">JASA POS</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B02-04: Lambat! (18.65 - 23.60) -->
+      <div id="b2-s04" class="b2-scene clip" data-start="18.65" data-duration="4.95">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-left:200px;gap:22px;">
+          <div class="b2-badge red" style="font-size:58px;padding:14px 56px;">LAMBAT!</div>
+          <div style="display:flex;align-items:center;gap:48px;margin-top:16px;">
+            <!-- Snail SVG -->
+            <svg id="b2-s04-snail" width="320" height="200" viewBox="0 0 320 200">
+              <path d="M24 156 h220 c20 0 30 -18 18 -34 l-22 -24 c-6 -8 -18 -2 -14 8 l10 22 h-186 c-24 0 -38 28 -26 28 z" fill="#fde68a" stroke="#111827" stroke-width="7" stroke-linejoin="round" />
+              <circle cx="136" cy="96" r="56" fill="#f97316" stroke="#111827" stroke-width="7" />
+              <path d="M136 96 m-34 0 a34 34 0 1 1 68 0 a22 22 0 1 1 -44 0 a10 10 0 1 1 20 0" fill="none" stroke="#111827" stroke-width="6" stroke-linecap="round" />
+              <line x1="256" y1="100" x2="278" y2="66" stroke="#111827" stroke-width="6" stroke-linecap="round" />
+              <line x1="240" y1="98" x2="250" y2="60" stroke="#111827" stroke-width="6" stroke-linecap="round" />
+              <circle cx="280" cy="64" r="6" fill="#111827" />
+              <circle cx="250" cy="58" r="6" fill="#111827" />
+            </svg>
+            <!-- Clock SVG -->
+            <svg width="210" height="210" viewBox="0 0 210 210">
+              <circle cx="105" cy="105" r="88" fill="#ffffff" stroke="#111827" stroke-width="9" />
+              <line x1="105" y1="105" x2="105" y2="48" stroke="#111827" stroke-width="9" stroke-linecap="round" />
+              <line id="b2-s04-hand" x1="105" y1="105" x2="152" y2="105" stroke="#dc2626" stroke-width="8" stroke-linecap="round" />
+              <circle cx="105" cy="105" r="10" fill="#dc2626" />
+            </svg>
+          </div>
+          <div style="font-size:32px;font-weight:800;color:#475569;">Waktu tempuh lama &bull; Kurang pas untuk info mendesak</div>
+        </div>
+      </div>
+
+      <!-- B02-05: Meme Skeleton Waiting (23.60 - 27.90) -->
+      <div id="b2-s05" class="b2-scene clip" data-start="23.60" data-duration="4.30">
+        <div class="b2-meme-wrap">
+          <div class="b2-meme-caption">POV: Nunggu balesan surat darurat</div>
+          <!-- Skeleton image is portrait 298x403 so frame cleanly without over-stretching -->
+          <div style="background:#18181b;padding:18px 28px;border-radius:18px;border:4px solid #3f3f46;">
+            <img id="b2-s05-img" class="b2-meme-img" style="height:520px;border:5px solid #ffffff;" src="assets/memes/meme_skeleton_waiting.jpg" alt="Skeleton waiting meme" />
+          </div>
+        </div>
+      </div>
+
+      <!-- B02-06: Masih diperlukan? (27.90 - 34.15, chalkboard) -->
+      <div id="b2-s06" class="b2-scene clip" data-start="27.90" data-duration="6.25">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-left:200px;gap:28px;">
+          <div class="b2-display" style="font-size:86px;color:#ffffff;">TAPI <span style="color:#facc15;">MASIH PERLU?</span></div>
+          <svg width="640" height="30" viewBox="0 0 640 30">
+            <path id="b2-s06-line" d="M20 18 Q320 4 620 16" fill="none" stroke="#dc2626" stroke-width="10" stroke-linecap="round" stroke-dasharray="620" stroke-dashoffset="620" />
+          </svg>
+          <div id="b2-s06-yes" class="b2-badge green" style="font-size:48px;padding:16px 56px;opacity:0;">YA, MASIH! &#10003;</div>
+          <div style="font-size:32px;font-weight:700;color:#cbd5e1;">Dalam kondisi tertentu di era sekarang</div>
+        </div>
+      </div>
+
+      <!-- B02-07: Dokumen Fisik vs Berkas Resmi (34.15 - 40.00) -->
+      <div id="b2-s07" class="b2-scene clip" data-start="34.15" data-duration="5.85">
+        <svg style="position:absolute;inset:0;width:100%;height:100%;">
+          <line x1="850" y1="100" x2="850" y2="690" stroke="#dc2626" stroke-width="7" stroke-dasharray="18 14" stroke-linecap="round" />
+        </svg>
+        <div id="b2-s07-l" style="position:absolute;left:160px;top:140px;width:580px;height:510px;background:#eff6ff;border:6px solid #2563eb;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;box-shadow:0 12px 0 #2563eb;">
+          <svg width="190" height="220" viewBox="0 0 190 220">
+            <rect x="24" y="16" width="142" height="188" rx="14" fill="#ffffff" stroke="#111827" stroke-width="7" />
+            <line x1="48" y1="62" x2="142" y2="62" stroke="#111827" stroke-width="8" stroke-linecap="round" />
+            <line x1="48" y1="96" x2="142" y2="96" stroke="#64748b" stroke-width="7" stroke-linecap="round" />
+            <line x1="48" y1="126" x2="118" y2="126" stroke="#64748b" stroke-width="7" stroke-linecap="round" />
+            <circle cx="132" cy="162" r="24" fill="#dc2626" stroke="#111827" stroke-width="5" />
+          </svg>
+          <div class="b2-badge blue" style="font-size:36px;">DOKUMEN FISIK</div>
+        </div>
+        <div id="b2-s07-r" style="position:absolute;left:960px;top:140px;width:580px;height:510px;background:#fff7ed;border:6px solid #f59e0b;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;box-shadow:0 12px 0 #d97706;">
+          <svg width="210" height="200" viewBox="0 0 210 200">
+            <polygon points="105,20 190,62 105,104 20,62" fill="#fbbf24" stroke="#111827" stroke-width="7" stroke-linejoin="round" />
+            <polygon points="20,62 105,104 105,184 20,142" fill="#f59e0b" stroke="#111827" stroke-width="7" stroke-linejoin="round" />
+            <polygon points="190,62 105,104 105,184 190,142" fill="#d97706" stroke="#111827" stroke-width="7" stroke-linejoin="round" />
+          </svg>
+          <div class="b2-badge amber" style="font-size:36px;">BERKAS RESMI</div>
+        </div>
+      </div>
+
+      <!-- B02-08: Titik Balik Sains (40.00 - 46.90, chalkboard) -->
+      <div id="b2-s08" class="b2-scene clip" data-start="40.00" data-duration="6.90">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-left:200px;gap:22px;">
+          <div style="font-size:28px;font-weight:800;color:#facc15;letter-spacing:0.16em;text-transform:uppercase;">ABAD KE-19</div>
+          <div class="b2-display" style="font-size:94px;color:#ffffff;">TITIK BALIK <span style="color:#facc15;">SAINS</span></div>
+          <svg width="220" height="120" viewBox="0 0 220 120">
+            <polygon points="124,8 68,66 112,66 96,112 154,54 110,54" fill="#facc15" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" />
+          </svg>
+          <div style="font-size:34px;font-weight:700;color:#cbd5e1;">Kemajuan listrik &amp; magnet mengubah dunia</div>
+        </div>
+      </div>
+
+      <!-- B02-09..12: 4 Ilmuwan Grid (46.90 - 51.80) -->
+      <div id="b2-s09" class="b2-scene clip" data-start="46.90" data-duration="4.90">
+        <div style="position:absolute;top:58px;left:0;right:0;text-align:center;">
+          <div class="b2-display" style="font-size:58px;color:#111827;">4 ILMUWAN <span style="color:#dc2626;">ELEKTROMAGNETIKA</span></div>
+        </div>
+        <!-- Ampère -->
+        <div id="b2-sci1" class="b2-sci-card" style="left:90px;">
+          <div class="b2-sci-avatar" style="border-color:#2563eb;">
+            <img class="b2-sci-photo" src="assets/images/ampere.jpg" alt="André-Marie Ampère" />
+          </div>
+          <div class="b2-display" style="font-size:36px;color:#111827;">AMP&Egrave;RE</div>
+          <div style="font-size:22px;font-weight:700;color:#64748b;">1775 &ndash; 1836</div>
+          <div class="b2-badge blue" style="font-size:20px;margin-top:auto;">ARUS LISTRIK</div>
+        </div>
+        <!-- Faraday -->
+        <div id="b2-sci2" class="b2-sci-card" style="left:482px;">
+          <div class="b2-sci-avatar" style="border-color:#16a34a;">
+            <img class="b2-sci-photo" src="assets/images/faraday.png" alt="Michael Faraday" />
+          </div>
+          <div class="b2-display" style="font-size:36px;color:#111827;">FARADAY</div>
+          <div style="font-size:22px;font-weight:700;color:#64748b;">1791 &ndash; 1867</div>
+          <div class="b2-badge green" style="font-size:20px;margin-top:auto;">INDUKSI</div>
+        </div>
+        <!-- Maxwell -->
+        <div id="b2-sci3" class="b2-sci-card" style="left:874px;">
+          <div class="b2-sci-avatar" style="border-color:#7c3aed;">
+            <img class="b2-sci-photo" src="assets/images/maxwell.png" alt="James Clerk Maxwell" />
+          </div>
+          <div class="b2-display" style="font-size:36px;color:#111827;">MAXWELL</div>
+          <div style="font-size:22px;font-weight:700;color:#64748b;">1831 &ndash; 1879</div>
+          <div class="b2-badge dark" style="font-size:20px;margin-top:auto;">TEORI EM</div>
+        </div>
+        <!-- Heinrich Hertz -->
+        <div id="b2-sci4" class="b2-sci-card" style="left:1266px;border-color:#dc2626;box-shadow:0 12px 0 #dc2626;background:#fef2f2;">
+          <div class="b2-sci-avatar" style="border-color:#dc2626;">
+            <img class="b2-sci-photo" src="assets/images/heinrich.png" alt="Heinrich Hertz" />
+          </div>
+          <div class="b2-display" style="font-size:32px;color:#991b1b;text-align:center;">HEINRICH<br />HERTZ</div>
+          <div style="font-size:22px;font-weight:700;color:#991b1b;">1857 &ndash; 1894</div>
+          <div class="b2-badge red" style="font-size:20px;margin-top:auto;">GELOMBANG &#9889;</div>
+        </div>
+      </div>
+
+      <!-- B02-13: Listrik + Magnet = Elektromagnetika (51.80 - 57.80) -->
+      <div id="b2-s13" class="b2-scene clip" data-start="51.80" data-duration="6.00">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-left:200px;gap:36px;">
+          <div style="display:flex;align-items:center;gap:40px;">
+            <!-- Lightning / Listrik -->
+            <div style="display:flex;flex-direction:column;align-items:center;gap:14px;">
+              <svg width="160" height="160" viewBox="0 0 160 160">
+                <polygon points="94,10 38,88 82,88 64,150 122,72 78,72" fill="#facc15" stroke="#111827" stroke-width="7" stroke-linejoin="round" />
+              </svg>
+              <div class="b2-badge amber" style="font-size:30px;">LISTRIK</div>
+            </div>
+            <div class="b2-display" style="font-size:90px;color:#111827;">+</div>
+            <!-- Magnet U -->
+            <div style="display:flex;flex-direction:column;align-items:center;gap:14px;">
+              <svg width="160" height="160" viewBox="0 0 160 160">
+                <path d="M36 30 v56 a44 44 0 0 0 88 0 v-56 h-28 v56 a16 16 0 0 1 -32 0 v-56 z" fill="#dc2626" stroke="#111827" stroke-width="7" stroke-linejoin="round" />
+                <rect x="36" y="30" width="28" height="24" fill="#cbd5e1" stroke="#111827" stroke-width="6" />
+                <rect x="96" y="30" width="28" height="24" fill="#cbd5e1" stroke="#111827" stroke-width="6" />
+              </svg>
+              <div class="b2-badge red" style="font-size:30px;">MAGNET</div>
+            </div>
+            <div class="b2-display" style="font-size:90px;color:#dc2626;">=</div>
+          </div>
+          <div id="b2-s13-eq" class="b2-badge dark" style="font-size:62px;padding:24px 64px;border:6px solid #dc2626;">ELEKTROMAGNETIKA</div>
+        </div>
+      </div>
+
+      <!-- B02-14: Meme Big Brain (57.80 - 61.95) -->
+      <div id="b2-s14" class="b2-scene clip" data-start="57.80" data-duration="4.15">
+        <div class="b2-meme-wrap" style="background:#0f172a;">
+          <div class="b2-meme-caption accent" style="background:#2563eb;">Sains + Magnet = Sinyal!</div>
+          <img id="b2-s14-img" class="b2-meme-img" style="height:560px;" src="assets/memes/meme_big_brain_mind.jpg" alt="Big brain meme" />
+        </div>
+      </div>
+
+      <!-- B02-15..17: Sequence Eksperimen Hertz (61.95 - 76.60) -->
+      <div id="b2-s15" class="b2-scene clip" data-start="61.95" data-duration="14.65">
+        <div style="position:absolute;top:40px;left:0;right:0;text-align:center;">
+          <div class="b2-display" style="font-size:50px;color:#111827;">EKSPERIMEN <span style="color:#dc2626;">HEINRICH HERTZ</span></div>
+        </div>
+        <!-- TX Box (Left) -->
+        <div id="b2-hz-tx" style="position:absolute;left:70px;top:175px;width:470px;height:490px;background:#eff6ff;border:6px solid #2563eb;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;gap:20px;box-shadow:0 12px 0 #2563eb;opacity:0;">
+          <div class="b2-badge blue" style="font-size:22px;padding:10px 20px;text-align:center;">PEMANCAR (TRANSMITTER)</div>
+          <svg width="390" height="260" viewBox="0 0 390 260">
+            <!-- Battery -->
+            <rect x="28" y="88" width="94" height="114" rx="10" fill="#1e293b" stroke="#111827" stroke-width="6" />
+            <rect x="54" y="72" width="42" height="18" rx="4" fill="#facc15" stroke="#111827" stroke-width="5" />
+            <text x="75" y="156" text-anchor="middle" fill="#facc15" font-size="38" font-weight="900">&#9889;</text>
+            <!-- Wires to coil -->
+            <path d="M122 110 h44 v-20" fill="none" stroke="#111827" stroke-width="6" />
+            <path d="M122 180 h44 v-16" fill="none" stroke="#111827" stroke-width="6" />
+            <!-- Induction coil -->
+            <rect x="166" y="76" width="102" height="104" rx="14" fill="#f97316" stroke="#111827" stroke-width="6" />
+            <path d="M180 76 v104 M200 76 v104 M220 76 v104 M240 76 v104 M258 76 v104" stroke="#7c2d12" stroke-width="5" />
+            <!-- Spark gap electrodes -->
+            <line x1="268" y1="100" x2="332" y2="100" stroke="#111827" stroke-width="7" />
+            <line x1="268" y1="156" x2="332" y2="156" stroke="#111827" stroke-width="7" />
+            <circle cx="332" cy="100" r="10" fill="#475569" stroke="#111827" stroke-width="4" />
+            <circle cx="332" cy="156" r="10" fill="#475569" stroke="#111827" stroke-width="4" />
+            <!-- Spark burst -->
+            <polygon id="b2-hz-spark1" points="332,110 318,128 334,126 324,148 350,126 334,128 344,108" fill="#facc15" stroke="#dc2626" stroke-width="3" />
+          </svg>
+          <div style="font-size:22px;font-weight:800;color:#1e3a8a;">Baterai + Kumparan Induksi</div>
+        </div>
+        <!-- Free Space Wave Zone (Center) -->
+        <div id="b2-hz-wave-box" style="position:absolute;left:576px;top:210px;width:548px;height:420px;background:#ffffff;border:4px dashed #dc2626;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;opacity:0;">
+          <div class="b2-badge red" style="font-size:24px;">RUANG BEBAS</div>
+          <svg width="490" height="200" viewBox="0 0 490 200">
+            <path id="b2-hz-w1" d="M10 100 Q50 16 90 100 T170 100 T250 100 T330 100 T410 100 T480 100" fill="none" stroke="#dc2626" stroke-width="10" stroke-linecap="round" />
+            <path id="b2-hz-w2" d="M10 100 Q50 184 90 100 T170 100 T250 100 T330 100 T410 100 T480 100" fill="none" stroke="#2563eb" stroke-width="7" stroke-linecap="round" opacity="0.8" />
+          </svg>
+          <div style="font-size:24px;font-weight:800;color:#475569;">Gelombang Elektromagnetik Merambat</div>
+        </div>
+        <!-- RX Split Ring (Right) -->
+        <div id="b2-hz-rx" style="position:absolute;left:1160px;top:175px;width:470px;height:490px;background:#f0fdf4;border:6px solid #16a34a;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;gap:20px;box-shadow:0 12px 0 #16a34a;opacity:0;">
+          <div class="b2-badge green" style="font-size:22px;padding:10px 20px;text-align:center;">CINCIN PENERIMA (RECEIVER)</div>
+          <svg width="260" height="240" viewBox="0 0 260 240">
+            <!-- Split metallic ring -->
+            <path d="M98 44 A 86 86 0 1 0 162 44" fill="none" stroke="#d97706" stroke-width="24" stroke-linecap="round" />
+            <path d="M98 44 A 86 86 0 1 0 162 44" fill="none" stroke="#fbbf24" stroke-width="12" stroke-linecap="round" />
+            <circle cx="98" cy="44" r="14" fill="#475569" stroke="#111827" stroke-width="5" />
+            <circle cx="162" cy="44" r="14" fill="#475569" stroke="#111827" stroke-width="5" />
+            <!-- Received spark -->
+            <polygon id="b2-hz-spark2" points="130,18 118,44 134,42 122,68 148,40 132,42" fill="#facc15" stroke="#16a34a" stroke-width="4" opacity="0" />
+          </svg>
+          <div style="font-size:22px;font-weight:800;color:#14532d;text-align:center;">Menyala otomatis saat gelombang tiba!</div>
+        </div>
+        <div id="b2-hz-sticker" class="b2-badge red" style="position:absolute;left:1252px;top:118px;font-size:28px;padding:8px 24px;transform:rotate(3deg);opacity:0;">TANPA KABEL! &#9889;</div>
+      </div>
+
+      <!-- B02-18..23: Showcase 5 Perangkat (76.60 - 88.25) -->
+      <div id="b2-s18" class="b2-scene clip" data-start="76.60" data-duration="11.65">
+        <div style="position:absolute;top:52px;left:0;right:0;text-align:center;">
+          <div class="b2-display" style="font-size:58px;color:#111827;">HASILNYA: <span style="color:#dc2626;">PERANGKAT TELEKOMUNIKASI</span></div>
+        </div>
+        <svg style="position:absolute;left:0;top:140px;" width="1700" height="150" viewBox="0 0 1700 150">
+          <path d="M850 10 v50 M190 60 H1510 M190 60 v76 M520 60 v76 M850 60 v76 M1180 60 v76 M1510 60 v76" fill="none" stroke="#dc2626" stroke-width="8" stroke-linecap="round" />
+        </svg>
+        <!-- 1: PSTN -->
+        <div id="b2-d1" class="b2-dev-card" style="left:50px;">
+          <svg width="160" height="160" viewBox="0 0 160 160">
+            <rect x="30" y="70" width="100" height="62" rx="14" fill="#2563eb" stroke="#111827" stroke-width="6" />
+            <path d="M22 66 c0 -32 116 -32 116 0 h-26 c0 -12 -64 -12 -64 0 z" fill="#1e293b" stroke="#111827" stroke-width="6" />
+            <circle cx="80" cy="101" r="20" fill="#ffffff" stroke="#111827" stroke-width="5" />
+          </svg>
+          <div class="b2-badge blue" style="font-size:22px;">PSTN / ANALOG</div>
+        </div>
+        <!-- 2: HT -->
+        <div id="b2-d2" class="b2-dev-card" style="left:380px;">
+          <svg width="160" height="160" viewBox="0 0 160 160">
+            <line x1="60" y1="16" x2="60" y2="54" stroke="#111827" stroke-width="10" stroke-linecap="round" />
+            <rect x="44" y="54" width="72" height="94" rx="12" fill="#334155" stroke="#111827" stroke-width="6" />
+            <rect x="56" y="68" width="48" height="32" rx="4" fill="#4ade80" stroke="#111827" stroke-width="4" />
+            <line x1="58" y1="114" x2="102" y2="114" stroke="#94a3b8" stroke-width="5" />
+            <line x1="58" y1="128" x2="102" y2="128" stroke="#94a3b8" stroke-width="5" />
+          </svg>
+          <div class="b2-badge dark" style="font-size:22px;">HANDY TALKIE</div>
+        </div>
+        <!-- 3: Radio FM -->
+        <div id="b2-d3" class="b2-dev-card" style="left:710px;">
+          <svg width="160" height="160" viewBox="0 0 160 160">
+            <line x1="42" y1="54" x2="128" y2="24" stroke="#111827" stroke-width="7" stroke-linecap="round" />
+            <rect x="20" y="58" width="120" height="80" rx="14" fill="#f59e0b" stroke="#111827" stroke-width="6" />
+            <circle cx="56" cy="98" r="24" fill="#1e293b" stroke="#111827" stroke-width="5" />
+            <rect x="92" y="78" width="34" height="18" rx="4" fill="#fef3c7" stroke="#111827" stroke-width="4" />
+            <circle cx="109" cy="116" r="10" fill="#dc2626" stroke="#111827" stroke-width="4" />
+          </svg>
+          <div class="b2-badge amber" style="font-size:22px;">RADIO FM</div>
+        </div>
+        <!-- 4: TV -->
+        <div id="b2-d4" class="b2-dev-card" style="left:1040px;">
+          <svg width="160" height="160" viewBox="0 0 160 160">
+            <rect x="18" y="34" width="124" height="86" rx="10" fill="#1e293b" stroke="#111827" stroke-width="6" />
+            <rect x="28" y="44" width="104" height="66" rx="4" fill="#60a5fa" />
+            <rect x="64" y="120" width="32" height="16" fill="#475569" stroke="#111827" stroke-width="5" />
+            <line x1="46" y1="136" x2="114" y2="136" stroke="#111827" stroke-width="8" stroke-linecap="round" />
+          </svg>
+          <div class="b2-badge red" style="font-size:22px;">TELEVISI</div>
+        </div>
+        <!-- 5: Seluler -->
+        <div id="b2-d5" class="b2-dev-card" style="left:1370px;border-color:#16a34a;box-shadow:0 10px 0 #16a34a;">
+          <svg width="160" height="160" viewBox="0 0 160 160">
+            <rect x="44" y="24" width="72" height="120" rx="14" fill="#111827" stroke="#111827" stroke-width="6" />
+            <rect x="52" y="38" width="56" height="86" rx="6" fill="#4ade80" />
+            <path d="M80 62 a20 20 0 0 1 16 12 M64 74 a20 20 0 0 1 16 -12" fill="none" stroke="#111827" stroke-width="5" stroke-linecap="round" />
+            <circle cx="80" cy="86" r="6" fill="#111827" />
+          </svg>
+          <div class="b2-badge green" style="font-size:22px;">SELULER</div>
+        </div>
+      </div>
+
+      <!-- B02-24: Sumber/Pemancar -> Penerima (88.25 - 98.60) -->
+      <div id="b2-s24" class="b2-scene clip" data-start="88.25" data-duration="10.35">
+        <div style="position:absolute;top:96px;left:0;right:0;text-align:center;">
+          <div class="b2-badge dark" style="font-size:28px;">INTI TEKNIK TELEKOMUNIKASI</div>
+        </div>
+        <div style="position:absolute;left:140px;top:290px;width:400px;height:260px;background:#2563eb;border:6px solid #111827;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;box-shadow:0 12px 0 #111827;">
+          <div class="b2-display" style="font-size:44px;color:#ffffff;text-align:center;">SUMBER /<br />PEMANCAR</div>
+          <div style="font-size:22px;font-weight:700;color:#dbeafe;">Titik Asal</div>
+        </div>
+        <div style="position:absolute;left:1160px;top:290px;width:400px;height:260px;background:#16a34a;border:6px solid #111827;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;box-shadow:0 12px 0 #111827;">
+          <div class="b2-display" style="font-size:48px;color:#ffffff;">PENERIMA</div>
+          <div style="font-size:22px;font-weight:700;color:#dcfce7;">Titik Tujuan</div>
+        </div>
+        <svg style="position:absolute;left:540px;top:370px;" width="620" height="100" viewBox="0 0 620 100">
+          <path d="M20 50 Q80 10 140 50 T260 50 T380 50 T500 50 L560 50" fill="none" stroke="#dc2626" stroke-width="11" stroke-linecap="round" />
+          <polygon points="602,50 558,24 558,76" fill="#dc2626" />
+        </svg>
+      </div>
+
+      <!-- B02-25: Definisi Teknik Telekomunikasi (98.60 - 105.60, chalkboard) -->
+      <div id="b2-s25" class="b2-scene clip" data-start="98.60" data-duration="7.00">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-left:200px;padding-right:80px;text-align:center;gap:22px;">
+          <div style="font-size:28px;font-weight:800;color:#93c5fd;letter-spacing:0.12em;text-transform:uppercase;">CABANG KETEKNIKAN</div>
+          <div class="b2-display" style="font-size:88px;color:#ffffff;">TEKNIK<br /><span style="color:#facc15;">TELEKOMUNIKASI</span></div>
+          <svg width="780" height="32" viewBox="0 0 780 32">
+            <path id="b2-s25-line" d="M20 18 Q390 4 760 16" fill="none" stroke="#dc2626" stroke-width="11" stroke-linecap="round" stroke-dasharray="760" stroke-dashoffset="760" />
+          </svg>
+          <div style="font-size:34px;font-weight:700;color:#e2e8f0;">Elektromagnetika &rarr; Informasi jarak jauh</div>
+        </div>
+      </div>
+
+      <!-- B02-26: Satu rumpun dengan Teknik Elektro (105.60 - 111.45) -->
+      <div id="b2-s26" class="b2-scene clip" data-start="105.60" data-duration="5.85">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-left:180px;gap:24px;">
+          <div style="background:#111827;color:#ffffff;border:6px solid #f59e0b;border-radius:24px;padding:24px 64px;box-shadow:0 12px 0 #d97706;text-align:center;">
+            <div class="b2-display" style="font-size:56px;color:#facc15;">TEKNIK ELEKTRO</div>
+            <div style="font-size:26px;font-weight:700;color:#e5e7eb;margin-top:6px;">&#9889; Listrik &amp; Magnet</div>
+          </div>
+          <svg width="80" height="100" viewBox="0 0 80 100">
+            <line x1="40" y1="6" x2="40" y2="72" stroke="#dc2626" stroke-width="10" stroke-linecap="round" />
+            <polygon points="40,94 18,62 62,62" fill="#dc2626" />
+          </svg>
+          <div style="background:#eff6ff;border:6px solid #2563eb;border-radius:24px;padding:26px 64px;box-shadow:0 12px 0 #2563eb;text-align:center;">
+            <div class="b2-display" style="font-size:54px;color:#1e3a8a;">TEKNIK TELEKOMUNIKASI</div>
+          </div>
+          <div class="b2-badge green" style="font-size:32px;margin-top:6px;">SATU RUMPUN &#10003;</div>
+        </div>
+      </div>
+
+      <!-- B02-27: Wired vs Wireless (111.45 - 116.65) -->
+      <div id="b2-s27" class="b2-scene clip" data-start="111.45" data-duration="5.20">
+        <svg style="position:absolute;inset:0;width:100%;height:100%;">
+          <line x1="850" y1="90" x2="850" y2="700" stroke="#dc2626" stroke-width="7" stroke-dasharray="18 14" stroke-linecap="round" />
+        </svg>
+        <div id="b2-w-left" style="position:absolute;left:180px;top:150px;width:560px;height:500px;background:#f8fafc;border:6px solid #111827;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;box-shadow:0 12px 0 #111827;">
+          <svg width="260" height="190" viewBox="0 0 260 190">
+            <path d="M24 140 C80 40 160 160 236 52" fill="none" stroke="#2563eb" stroke-width="18" stroke-linecap="round" />
+            <rect x="6" y="122" width="38" height="36" rx="6" fill="#475569" stroke="#111827" stroke-width="5" />
+            <rect x="216" y="34" width="38" height="36" rx="6" fill="#475569" stroke="#111827" stroke-width="5" />
+          </svg>
+          <div class="b2-badge dark" style="font-size:38px;">WIRED</div>
+          <div style="font-size:28px;font-weight:800;color:#334155;">Transmisi Berkabel</div>
+        </div>
+        <div id="b2-w-right" style="position:absolute;left:960px;top:150px;width:560px;height:500px;background:#fef2f2;border:6px solid #dc2626;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;box-shadow:0 12px 0 #dc2626;">
+          <svg width="240" height="190" viewBox="0 0 240 190">
+            <path d="M84 170 L120 74 L156 170" fill="none" stroke="#111827" stroke-width="8" stroke-linejoin="round" />
+            <circle cx="120" cy="68" r="12" fill="#dc2626" stroke="#111827" stroke-width="4" />
+            <path d="M84 44 A 46 46 0 0 0 84 96" fill="none" stroke="#dc2626" stroke-width="8" stroke-linecap="round" />
+            <path d="M156 44 A 46 46 0 0 1 156 96" fill="none" stroke="#dc2626" stroke-width="8" stroke-linecap="round" />
+            <path d="M58 24 A 78 78 0 0 0 58 116" fill="none" stroke="#2563eb" stroke-width="8" stroke-linecap="round" />
+            <path d="M182 24 A 78 78 0 0 1 182 116" fill="none" stroke="#2563eb" stroke-width="8" stroke-linecap="round" />
+          </svg>
+          <div class="b2-badge red" style="font-size:38px;">WIRELESS</div>
+          <div style="font-size:28px;font-weight:800;color:#991b1b;">Transmisi Nirkabel</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Consistent Minimal Mannequin Presenter (8 poses including shock) -->
+    <div id="b2-host-wrap">
+      <img id="b2-pose-palm_present" class="b2-pose" src="assets/poses/pose-palm_present.png" alt="Host palm_present" />
+      <img id="b2-pose-think" class="b2-pose" src="assets/poses/pose-think.png" alt="Host think" />
+      <img id="b2-pose-explain_hands" class="b2-pose" src="assets/poses/pose-explain_hands.png" alt="Host explain_hands" />
+      <img id="b2-pose-point_side" class="b2-pose" src="assets/poses/pose-point_side.png" alt="Host point_side" />
+      <img id="b2-pose-point_up" class="b2-pose" src="assets/poses/pose-point_up.png" alt="Host point_up" />
+      <img id="b2-pose-thumbs_up" class="b2-pose" src="assets/poses/pose-thumbs_up.png" alt="Host thumbs_up" />
+      <img id="b2-pose-shock" class="b2-pose" src="assets/poses/pose-shock.png" alt="Host shock" />
+    </div>
+
+    <!-- Subtitle Zone -->
+    <div id="b2-subtitle-zone"></div>
+
+    <!-- Progress Bar -->
+    <div class="b2-progress-track"><div id="b2-progress-fill"></div></div>
+  </div>
+
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var stage = document.getElementById("b2-stage");
+      var hostWrap = document.getElementById("b2-host-wrap");
+      var subZone = document.getElementById("b2-subtitle-zone");
+
+      // Progress bar (9.05% -> 25.61% of combined 704.32s VO)
+      tl.fromTo("#b2-progress-fill", { width: "8.43%" }, { width: "23.86%", duration: 116.65, ease: "none" }, 0);
+
+      var stageStyles = {
+        whiteboard: { backgroundColor: "#ffffff", borderWidth: "0px", borderStyle: "solid", borderColor: "transparent", boxShadow: "0 24px 60px rgba(0, 0, 0, 0.55)" },
+        chalkboard: { backgroundColor: "#24304e", borderWidth: "18px", borderStyle: "solid", borderColor: "#7c4d2b", boxShadow: "inset 0 0 80px rgba(0, 0, 0, 0.4), 0 24px 60px rgba(0, 0, 0, 0.6)" },
+        dark: { backgroundColor: "#0a0a0c", borderWidth: "3px", borderStyle: "solid", borderColor: "#27272a", boxShadow: "0 24px 60px rgba(0, 0, 0, 0.65)" }
+      };
+      function setStage(t, mode) {
+        tl.set(stage, stageStyles[mode], t);
+      }
+
+      function showScene(id, start, end) {
+        gsap.set(id, { opacity: 0 });
+        tl.set(id, { opacity: 1 }, start);
+        tl.set(id, { opacity: 0 }, end);
+      }
+
+      var poseIds = ["palm_present", "think", "explain_hands", "point_side", "point_up", "thumbs_up", "shock"];
+      function setHost(t, pose, opts) {
+        opts = opts || {};
+        if (!pose) {
+          tl.set(hostWrap, { opacity: 0 }, t);
+          return;
+        }
+        tl.set(hostWrap, {
+          opacity: 1,
+          left: opts.left !== undefined ? opts.left : 70,
+          bottom: opts.bottom !== undefined ? opts.bottom : 120,
+          scale: opts.scale !== undefined ? opts.scale : 1,
+          scaleX: opts.mirror ? -(opts.scale || 1) : (opts.scale || 1)
+        }, t);
+        poseIds.forEach(function (p) {
+          tl.set("#b2-pose-" + p, { opacity: p === pose ? 1 : 0 }, t);
+        });
+        tl.fromTo(hostWrap, { y: 18 }, { y: 0, duration: 0.18, ease: "back.out(2)" }, t);
+      }
+
+      // Dynamic chunk karaoke subtitles mapped verbatim to bagian_02_real_vo.wav (0.00 - 116.65s)
+      var chunks = [
+        // Island 0 (1.25 - 4.75): Title intro
+        { s: 1.25, e: 2.30, w: ["SEJARAH", "SINGKAT"] },
+        { s: 2.30, e: 3.18, w: ["DAN", "LAHIRNYA"] },
+        { s: 3.18, e: 4.75, w: ["TEKNIK", "TELEKOMUNIKASI."] },
+        // Island 1 (5.45 - 12.45)
+        { s: 5.45, e: 6.45, w: ["UNTUK", "MENJANGKAU"] },
+        { s: 6.45, e: 7.75, w: ["JARAK", "YANG", "JAUH", "TERSEBUT,"] },
+        { s: 7.75, e: 9.25, w: ["MANUSIA", "SEPANJANG", "SEJARAH"] },
+        { s: 9.25, e: 11.00, w: ["TERUS", "MENGEMBANGKAN", "BERBAGAI"] },
+        { s: 11.00, e: 12.45, w: ["PERALATAN", "DAN", "METODE."] },
+        // Island 2 (13.15 - 17.85)
+        { s: 13.15, e: 14.80, w: ["SALAH", "SATU", "CONTOH", "KLASIKNYA"] },
+        { s: 14.80, e: 16.30, w: ["ADALAH", "SURAT", "YANG", "DIKIRIMKAN"] },
+        { s: 16.30, e: 17.85, w: ["MELALUI", "JASA", "PENGIRIMAN", "POS."] },
+        // Islands 3-6 (18.65 - 27.15)
+        { s: 18.65, e: 19.75, w: ["JIKA", "KITA", "AMATI,"] },
+        { s: 19.75, e: 20.85, w: ["KELEMAHAN", "UTAMA"] },
+        { s: 21.20, e: 21.90, w: ["CARA", "INI", "ADALAH"] },
+        { s: 22.20, e: 23.90, w: ["WAKTU", "TEMPUHNYA", "YANG", "LAMBAT"] },
+        { s: 23.90, e: 25.30, w: ["SEHINGGA", "KURANG", "SESUAI"] },
+        { s: 25.30, e: 27.15, w: ["UNTUK", "INFORMASI", "YANG", "MENDESAK."] },
+        // Islands 7-8 (27.90 - 33.40)
+        { s: 27.90, e: 28.90, w: ["MESKI", "DEMIKIAN,"] },
+        { s: 29.35, e: 30.35, w: ["PADA", "ERA", "SEKARANG,"] },
+        { s: 30.35, e: 31.35, w: ["SURAT", "MELALUI", "POS"] },
+        { s: 31.35, e: 32.25, w: ["TETAP", "DIPERLUKAN"] },
+        { s: 32.25, e: 33.40, w: ["SEBAGAI", "KONDISI", "TERTENTU,"] },
+        // Islands 9-10 (34.15 - 39.50)
+        { s: 34.15, e: 35.25, w: ["MISALNYA,"] },
+        { s: 35.55, e: 37.35, w: ["UNTUK", "MENGIRIMKAN", "DOKUMEN", "FISIK"] },
+        { s: 37.35, e: 38.65, w: ["ATAU", "BERKAS", "PENTING"] },
+        { s: 38.65, e: 39.50, w: ["YANG", "RESMI."] },
+        // Islands 11-12 (40.00 - 45.80)
+        { s: 40.00, e: 41.50, w: ["PERKEMBANGAN", "YANG", "BESAR"] },
+        { s: 41.50, e: 42.55, w: ["BARU", "TERJADI"] },
+        { s: 43.00, e: 44.55, w: ["KEMAJUAN", "ILMU", "PENGETAHUAN"] },
+        { s: 44.55, e: 45.80, w: ["BERKAT", "TEMUANNYA", "DARI"] },
+        // Islands 13-14 (46.90 - 50.95): 4 Scientists
+        { s: 46.90, e: 47.80, w: ["AMPÈRE,"] },
+        { s: 47.80, e: 48.60, w: ["FARADAY,"] },
+        { s: 48.60, e: 49.45, w: ["MAXWELL,"] },
+        { s: 49.45, e: 50.95, w: ["DAN", "HEINRICH", "HERTZ."] },
+        // Island 15 (51.80 - 57.30)
+        { s: 51.80, e: 53.00, w: ["DARI", "PENEMUAN", "TERSEBUT,"] },
+        { s: 53.00, e: 54.15, w: ["MANUSIA", "MELIHAT", "BAHWA"] },
+        { s: 54.15, e: 55.85, w: ["HUKUM", "PADA", "LISTRIK", "DAN", "MAGNET,"] },
+        { s: 55.85, e: 57.30, w: ["ATAU", "ELEKTROMAGNETIKA,"] },
+        // Islands 16-17 (57.80 - 61.10)
+        { s: 57.80, e: 59.10, w: ["DAPAT", "MEMANFAATKAN"] },
+        { s: 59.40, e: 61.10, w: ["UNTUK", "KEPERLUAN", "TELEKOMUNIKASI."] },
+        // Island 19 (61.95 - 67.30): Hertz experiment part 1
+        { s: 61.95, e: 63.45, w: ["MELALUI", "EKSPERIMEN", "HERTZ,"] },
+        { s: 63.45, e: 65.05, w: ["TERLIHAT", "BAGAIMANA", "BATERAI"] },
+        { s: 65.05, e: 66.25, w: ["DAN", "KUMPARAN", "INDUKSI"] },
+        { s: 66.25, e: 67.30, w: ["TEGANGAN", "TINGGI"] },
+        // Islands 20-22 (67.85 - 76.25): Hertz experiment part 2
+        { s: 67.85, e: 68.90, w: ["DI", "SISI", "PEMANCAR"] },
+        { s: 68.90, e: 70.15, w: ["MENGHASILKAN", "GELOMBANG"] },
+        { s: 70.15, e: 71.85, w: ["YANG", "MERAMBAT", "MELINTASI", "RUANG"] },
+        { s: 71.85, e: 73.50, w: ["HINGGA", "DITERIMA", "OLEH", "CINCIN"] },
+        { s: 73.95, e: 74.40, w: ["PENERIMA,"] },
+        { s: 75.05, e: 76.25, w: ["TANPA", "SAMBUNG", "KABEL."] },
+        // Islands 23-24 (76.60 - 81.50): Devices intro
+        { s: 76.60, e: 78.10, w: ["DARI", "PRINSIP", "ELEKTROMAGNETIKA"] },
+        { s: 78.45, e: 79.85, w: ["INI", "BERKEMBANG", "BERBAGAI"] },
+        { s: 79.85, e: 81.50, w: ["PERANGKAT", "TELEKOMUNIKASI,"] },
+        // Island 25 (81.80 - 87.40): Devices list
+        { s: 81.80, e: 82.65, w: ["SEPERTI", "ANALOG,"] },
+        { s: 82.65, e: 83.40, w: ["PSTN,"] },
+        { s: 83.40, e: 84.35, w: ["HANDY", "TALKIE,"] },
+        { s: 84.35, e: 85.15, w: ["RADIO", "FM,"] },
+        { s: 85.15, e: 85.95, w: ["TELEVISI,"] },
+        { s: 85.95, e: 87.40, w: ["HINGGA", "JARINGAN", "SELULER."] },
+        // Islands 27-29 (88.25 - 101.75): Definition
+        { s: 88.25, e: 89.80, w: ["ADAPUN", "CABANG", "KETEKNIKAN"] },
+        { s: 89.80, e: 91.35, w: ["YANG", "MEMPELAJARI", "CARA"] },
+        { s: 91.35, e: 92.95, w: ["MENYAMPAIKAN", "INFORMASI"] },
+        { s: 92.95, e: 94.35, w: ["DARI", "SATU", "TITIK,"] },
+        { s: 94.35, e: 95.85, w: ["YAKNI", "SUMBER"] },
+        { s: 96.25, e: 97.10, w: ["ATAU", "PEMANCAR"] },
+        { s: 97.10, e: 98.20, w: ["KE", "TITIK", "YANG", "LAIN,"] },
+        { s: 98.60, e: 99.90, w: ["SEBAGAI", "PENERIMA", "DENGAN"] },
+        { s: 99.90, e: 101.75, w: ["MENGGUNAKAN", "PRINSIP", "ELEKTROMAGNETIKA."] },
+        // Island 30 (102.85 - 105.20)
+        { s: 102.85, e: 103.85, w: ["DIKENAL", "SEBAGAI"] },
+        { s: 103.85, e: 105.20, w: ["TEKNIK", "TELEKOMUNIKASI."] },
+        // Islands 31-32 (105.60 - 110.95)
+        { s: 105.60, e: 106.75, w: ["KARENA", "BERTUMPU", "PADA"] },
+        { s: 106.75, e: 107.80, w: ["LISTRIK", "DAN", "MAGNET,"] },
+        { s: 108.30, e: 109.75, w: ["BIDANG", "INI", "BERADA", "SATU", "RUMPUN"] },
+        { s: 109.75, e: 110.95, w: ["DENGAN", "TEKNIK", "ELEKTRO,"] },
+        // Island 33 (111.45 - 115.45)
+        { s: 111.45, e: 113.15, w: ["BAIK", "UNTUK", "TRANSMISI"] },
+        { s: 113.15, e: 115.45, w: ["BERKABEL", "MAUPUN", "NIRKABEL."] }
+      ];
+
+      chunks.forEach(function (c, idx) {
+        var div = document.createElement("div");
+        div.className = "b2-sub-chunk" + (c.hook ? " hook" : "");
+        div.id = "b2-sub-" + idx;
+        var wordEls = [];
+        c.w.forEach(function (word) {
+          var sp = document.createElement("span");
+          sp.className = "b2-word";
+          sp.textContent = word;
+          div.appendChild(sp);
+          wordEls.push(sp);
+        });
+        subZone.appendChild(div);
+
+        tl.set(div, { opacity: 1 }, c.s);
+        tl.set(div, { opacity: 0 }, c.e);
+        if (!c.hook) {
+          var step = (c.e - c.s) / wordEls.length;
+          wordEls.forEach(function (el, wi) {
+            var ws = c.s + wi * step;
+            var we = ws + step;
+            tl.set(el, { color: "#facc15", scale: 1.04 }, ws);
+            tl.set(el, { color: "#ffffff", scale: 1.0 }, we);
+          });
+        } else {
+          tl.fromTo(div, { scale: 0.85 }, { scale: 1, duration: 0.16, ease: "back.out(2.2)" }, c.s);
+        }
+      });
+
+      // === BEAT TIMELINE (synced to bagian_02_real_vo.wav, 0.00 - 116.65s) ===
+      // B02-00 (0.00 - 5.45): Title Card
+      setStage(0, "chalkboard");
+      showScene("#b2-s00", 0, 5.45);
+      setHost(0, "palm_present", { left: 95, bottom: 150, scale: 0.96 });
+      tl.to("#b2-s00-line", { strokeDashoffset: 0, duration: 0.75, ease: "power2.out" }, 1.25);
+
+      // B02-01 (5.45 - 8.40)
+      setStage(5.45, "whiteboard");
+      showScene("#b2-s01", 5.45, 8.40);
+      setHost(5.45, "point_side", { left: 85, bottom: 140, scale: 0.92 });
+      tl.fromTo("#b2-s01-line", { scaleX: 0.15, transformOrigin: "left center" }, { scaleX: 1, duration: 1.1, ease: "power2.out" }, 5.65);
+
+      // B02-02 (8.40 - 13.15)
+      setStage(8.40, "whiteboard");
+      showScene("#b2-s02", 8.40, 13.15);
+      setHost(8.40, null);
+      tl.fromTo(["#b2-t1", "#b2-t2", "#b2-t3"], { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, stagger: 0.65, ease: "back.out(2)" }, 8.60);
+
+      // B02-03 (13.15 - 18.65)
+      setStage(13.15, "whiteboard");
+      showScene("#b2-s03", 13.15, 18.65);
+      setHost(13.15, "palm_present", { left: 90, bottom: 140, scale: 0.94 });
+
+      // B02-04 (18.65 - 23.60)
+      setStage(18.65, "whiteboard");
+      showScene("#b2-s04", 18.65, 23.60);
+      setHost(18.65, "think", { left: 90, bottom: 140, scale: 0.94 });
+      tl.fromTo("#b2-s04-snail", { x: -30 }, { x: 26, duration: 4.4, ease: "none" }, 18.75);
+      tl.fromTo("#b2-s04-hand", { rotation: 0, transformOrigin: "105px 105px" }, { rotation: 480, duration: 4.5, ease: "none" }, 18.75);
+
+      // B02-05 (23.60 - 27.90): Meme Skeleton Waiting (small shock pose bottom-right)
+      setStage(23.60, "dark");
+      showScene("#b2-s05", 23.60, 27.90);
+      setHost(23.60, "shock", { left: 1580, bottom: 155, scale: 0.72 });
+      tl.fromTo("#b2-s05-img", { scale: 0.95 }, { scale: 1.03, duration: 4.0, ease: "power1.out" }, 23.60);
+
+      // B02-06 (27.90 - 34.15): Masih perlu? (chalkboard)
+      setStage(27.90, "chalkboard");
+      showScene("#b2-s06", 27.90, 34.15);
+      setHost(27.90, "point_up", { left: 95, bottom: 150, scale: 0.96 });
+      tl.to("#b2-s06-line", { strokeDashoffset: 0, duration: 0.6, ease: "power2.out" }, 28.40);
+      tl.fromTo("#b2-s06-yes", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2.4)" }, 31.30);
+
+      // B02-07 (34.15 - 40.00): Dokumen Fisik vs Berkas Resmi
+      setStage(34.15, "whiteboard");
+      showScene("#b2-s07", 34.15, 40.00);
+      setHost(34.15, null);
+      tl.fromTo("#b2-s07-l", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "back.out(2)" }, 34.60);
+      tl.fromTo("#b2-s07-r", { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "back.out(2)" }, 37.35);
+
+      // B02-08 (40.00 - 46.90): Titik Balik Sains (chalkboard)
+      setStage(40.00, "chalkboard");
+      showScene("#b2-s08", 40.00, 46.90);
+      setHost(40.00, "palm_present", { left: 95, bottom: 150, scale: 0.96 });
+
+      // B02-09..12 (46.90 - 51.80): 4 Ilmuwan
+      setStage(46.90, "whiteboard");
+      showScene("#b2-s09", 46.90, 51.80);
+      setHost(46.90, null);
+      tl.fromTo("#b2-sci1", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 46.95);
+      tl.fromTo("#b2-sci2", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 47.80);
+      tl.fromTo("#b2-sci3", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 48.60);
+      tl.fromTo("#b2-sci4", { y: 40, scale: 0.9, opacity: 0 }, { y: 0, scale: 1.04, opacity: 1, duration: 0.35, ease: "back.out(2.3)" }, 49.45);
+
+      // B02-13 (51.80 - 57.80): Listrik + Magnet = Elektromagnetika
+      setStage(51.80, "whiteboard");
+      showScene("#b2-s13", 51.80, 57.80);
+      setHost(51.80, "explain_hands", { left: 90, bottom: 140, scale: 0.94 });
+      tl.fromTo("#b2-s13-eq", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2.3)" }, 55.85);
+
+      // B02-14 (57.80 - 61.95): Meme Big Brain (small thumbs_up corner)
+      setStage(57.80, "dark");
+      showScene("#b2-s14", 57.80, 61.95);
+      setHost(57.80, "thumbs_up", { left: 1580, bottom: 155, scale: 0.72 });
+      tl.fromTo("#b2-s14-img", { scale: 0.94 }, { scale: 1.04, duration: 3.8, ease: "power1.out" }, 57.80);
+
+      // B02-15..17 (61.95 - 76.60): Sequence Eksperimen Hertz
+      setStage(61.95, "whiteboard");
+      showScene("#b2-s15", 61.95, 76.60);
+      setHost(61.95, null);
+      // B02-15: TX
+      tl.fromTo("#b2-hz-tx", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)" }, 62.15);
+      tl.fromTo("#b2-hz-spark1", { scale: 0.5, opacity: 0.4, transformOrigin: "center" }, { scale: 1.25, opacity: 1, duration: 0.28, repeat: 24, yoyo: true }, 62.90);
+      // B02-16: Waves
+      tl.fromTo("#b2-hz-wave-box", { scaleX: 0.2, opacity: 0, transformOrigin: "left center" }, { scaleX: 1, opacity: 1, duration: 0.55, ease: "power2.out" }, 68.50);
+      tl.fromTo("#b2-hz-w1", { x: -16 }, { x: 16, duration: 0.4, repeat: 18, yoyo: true, ease: "sine.inOut" }, 68.60);
+      tl.fromTo("#b2-hz-w2", { x: 16 }, { x: -16, duration: 0.4, repeat: 18, yoyo: true, ease: "sine.inOut" }, 68.60);
+      // B02-17: RX + Tanpa Sambung Kabel + Shock host late
+      tl.fromTo("#b2-hz-rx", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)" }, 72.20);
+      tl.fromTo("#b2-hz-spark2", { scale: 0.4, opacity: 0, transformOrigin: "center" }, { scale: 1.2, opacity: 1, duration: 0.28, repeat: 10, yoyo: true }, 73.20);
+      tl.fromTo("#b2-hz-sticker", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2.5)" }, 75.05);
+      setHost(75.20, "shock", { left: 1580, bottom: 135, scale: 0.74 });
+
+      // B02-18..23 (76.60 - 88.25): 5 Devices Showcase
+      setStage(76.60, "whiteboard");
+      showScene("#b2-s18", 76.60, 88.25);
+      setHost(76.60, "point_up", { left: 85, bottom: 140, scale: 0.85 });
+      tl.set(hostWrap, { opacity: 0 }, 81.60);
+      tl.fromTo("#b2-d1", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: "back.out(2)" }, 81.80);
+      tl.fromTo("#b2-d2", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: "back.out(2)" }, 83.40);
+      tl.fromTo("#b2-d3", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: "back.out(2)" }, 84.35);
+      tl.fromTo("#b2-d4", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: "back.out(2)" }, 85.15);
+      tl.fromTo("#b2-d5", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "back.out(2.2)" }, 86.10);
+
+      // B02-24 (88.25 - 98.60): TX -> RX core
+      setStage(88.25, "whiteboard");
+      showScene("#b2-s24", 88.25, 98.60);
+      setHost(88.25, null);
+
+      // B02-25 (98.60 - 105.60): Definisi Teknik Telekomunikasi (chalkboard)
+      setStage(98.60, "chalkboard");
+      showScene("#b2-s25", 98.60, 105.60);
+      setHost(98.60, "palm_present", { left: 95, bottom: 150, scale: 0.96 });
+      tl.to("#b2-s25-line", { strokeDashoffset: 0, duration: 0.7, ease: "power2.out" }, 102.85);
+
+      // B02-26 (105.60 - 111.45): Satu rumpun Teknik Elektro
+      setStage(105.60, "whiteboard");
+      showScene("#b2-s26", 105.60, 111.45);
+      setHost(105.60, "explain_hands", { left: 90, bottom: 140, scale: 0.92 });
+
+      // B02-27 (111.45 - 116.65): Wired vs Wireless
+      setStage(111.45, "whiteboard");
+      showScene("#b2-s27", 111.45, 116.65);
+      setHost(111.45, "point_side", { left: 60, bottom: 135, scale: 0.8 });
+      tl.fromTo("#b2-w-left", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.25, ease: "back.out(2)" }, 111.50);
+      tl.fromTo("#b2-w-right", { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.25, ease: "back.out(2)" }, 113.20);
+
+      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["bagian-02"] = tl;
+    })();
+  </script>
+</template>

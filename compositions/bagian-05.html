@@ -1,0 +1,530 @@
+<template>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #b5-root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #000000;
+      font-family: "Roboto", "Segoe UI", sans-serif;
+      color: #ffffff;
+    }
+
+    .b5-topbar {
+      position: absolute;
+      top: 14px;
+      left: 110px;
+      right: 110px;
+      height: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 40;
+      pointer-events: none;
+    }
+    .b5-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #e5e7eb;
+    }
+    .b5-chip-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #dc2626;
+      display: inline-block;
+    }
+    .b5-chip-right {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #9ca3af;
+      text-transform: uppercase;
+    }
+
+    .b5-stage {
+      position: absolute;
+      left: 110px;
+      top: 52px;
+      width: 1700px;
+      height: 786px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #24304e;
+      border: 18px solid #7c4d2b;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      z-index: 2;
+    }
+    .b5-scene {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .b5-display {
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      line-height: 1.06;
+    }
+    .b5-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 26px;
+      border-radius: 12px;
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #ffffff;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.18);
+      text-align: center;
+    }
+    .b5-badge.red { background: #dc2626; }
+    .b5-badge.blue { background: #2563eb; }
+    .b5-badge.green { background: #16a34a; }
+    .b5-badge.dark { background: #111827; }
+    .b5-badge.amber { background: #f59e0b; color: #111827; }
+    .b5-badge.purple { background: #7c3aed; }
+
+    .b5-comp-card {
+      position: absolute;
+      top: 230px;
+      width: 284px;
+      height: 390px;
+      background: #f8fafc;
+      border: 6px solid #111827;
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+      gap: 16px;
+      box-shadow: 0 11px 0 #111827;
+      opacity: 0;
+    }
+    .b5-comp-num {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #111827;
+      color: #facc15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-size: 32px;
+      font-weight: 900;
+    }
+
+    .b5-meme-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #09090b;
+      padding: 20px;
+      gap: 14px;
+    }
+    .b5-meme-caption {
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-size: 40px;
+      font-weight: 900;
+      color: #111827;
+      background: #ffffff;
+      padding: 10px 36px;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .b5-meme-caption.accent {
+      background: #dc2626;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+    .b5-meme-img {
+      height: 550px;
+      width: auto;
+      max-width: 1400px;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 5px solid #ffffff;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      display: block;
+    }
+
+    #b5-host-wrap {
+      position: absolute;
+      left: 70px;
+      bottom: 120px;
+      width: 360px;
+      height: 420px;
+      z-index: 25;
+      pointer-events: none;
+      opacity: 0;
+      transform-origin: center bottom;
+    }
+    .b5-pose {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      object-fit: contain;
+      object-position: center bottom;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
+    }
+
+    #b5-subtitle-zone {
+      position: absolute;
+      left: 110px;
+      right: 110px;
+      top: 864px;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 35;
+      pointer-events: none;
+    }
+    .b5-sub-chunk {
+      position: absolute;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      opacity: 0;
+      text-align: center;
+    }
+    .b5-word {
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-size: 56px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #ffffff;
+      -webkit-text-stroke: 3.5px #000000;
+      paint-order: stroke fill;
+      text-shadow: 0 6px 14px rgba(0, 0, 0, 0.9);
+      line-height: 1.08;
+      display: inline-block;
+      transform-origin: center bottom;
+    }
+
+    .b5-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 10px;
+      background: #1f2937;
+      z-index: 50;
+    }
+    #b5-progress-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 45.25%;
+      background: #dc2626;
+    }
+  </style>
+
+  <div id="b5-root" data-composition-id="bagian-05" data-start="0" data-duration="64.33" data-width="1920" data-height="1080">
+    <div class="b5-topbar" data-layout-ignore="true">
+      <div class="b5-chip" data-layout-ignore="true"><span class="b5-chip-dot"></span>BAGIAN 05 &middot; LIMA KOMPONEN KOMUNIKASI &amp; PROTOKOL</div>
+      <div class="b5-chip-right" data-layout-ignore="true">YEHEZKIEL CHRISTIAN A. L. T.</div>
+    </div>
+
+    <div id="b5-stage" class="b5-stage">
+
+      <!-- B05-01: Intro 5 Komponen (0.00 - 7.59, chalkboard) -->
+      <div id="b5-s01" class="b5-scene clip" data-start="0" data-duration="7.59">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-left:180px;gap:22px;">
+          <div style="font-size:28px;font-weight:800;color:#93c5fd;letter-spacing:0.16em;text-transform:uppercase;">BAGIAN 05</div>
+          <div class="b5-display" style="font-size:88px;color:#ffffff;text-align:center;">
+            <span style="color:#facc15;">5 KOMPONEN</span><br />KOMUNIKASI
+          </div>
+          <svg width="700" height="32" viewBox="0 0 700 32">
+            <path d="M20 18 Q350 4 680 16" fill="none" stroke="#dc2626" stroke-width="11" stroke-linecap="round" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- B05-02..06: Sequence 5 Komponen Utama (7.59 - 23.86) -->
+      <div id="b5-s02" class="b5-scene clip" data-start="7.59" data-duration="16.27">
+        <div style="position:absolute;top:52px;left:0;right:0;text-align:center;">
+          <div class="b5-display" style="font-size:54px;color:#111827;"><span style="color:#dc2626;">5 KOMPONEN</span> AGAR LANCAR</div>
+        </div>
+        <!-- 1. Sumber -->
+        <div id="b5-k1" class="b5-comp-card" style="left:48px;border-color:#2563eb;box-shadow:0 11px 0 #2563eb;">
+          <div class="b5-comp-num" style="background:#2563eb;color:#ffffff;">1</div>
+          <div style="font-size:74px;">&#128483;&#65039;</div>
+          <div class="b5-badge blue" style="font-size:22px;">SUMBER</div>
+          <div style="font-size:20px;font-weight:700;color:#475569;text-align:center;">Pengirim pesan</div>
+        </div>
+        <!-- 2. Informasi -->
+        <div id="b5-k2" class="b5-comp-card" style="left:378px;border-color:#f59e0b;box-shadow:0 11px 0 #d97706;">
+          <div class="b5-comp-num" style="background:#f59e0b;color:#111827;">2</div>
+          <div style="font-size:74px;">&#128172;</div>
+          <div class="b5-badge amber" style="font-size:22px;">INFORMASI</div>
+          <div style="font-size:20px;font-weight:700;color:#475569;text-align:center;">Isi yang dikirim</div>
+        </div>
+        <!-- 3. Media Transmisi -->
+        <div id="b5-k3" class="b5-comp-card" style="left:708px;border-color:#dc2626;box-shadow:0 11px 0 #dc2626;">
+          <div class="b5-comp-num" style="background:#dc2626;color:#ffffff;">3</div>
+          <div style="font-size:74px;">&#127754;</div>
+          <div class="b5-badge red" style="font-size:20px;">MEDIA TRANSMISI</div>
+          <div style="font-size:20px;font-weight:700;color:#475569;text-align:center;">Contoh: udara</div>
+        </div>
+        <!-- 4. Penerima -->
+        <div id="b5-k4" class="b5-comp-card" style="left:1038px;border-color:#16a34a;box-shadow:0 11px 0 #16a34a;">
+          <div class="b5-comp-num" style="background:#16a34a;color:#ffffff;">4</div>
+          <div style="font-size:74px;">&#128066;</div>
+          <div class="b5-badge green" style="font-size:22px;">PENERIMA</div>
+          <div style="font-size:20px;font-weight:700;color:#475569;text-align:center;">Tujuan pesan</div>
+        </div>
+        <!-- 5. Protokol -->
+        <div id="b5-k5" class="b5-comp-card" style="left:1368px;border-color:#7c3aed;box-shadow:0 11px 0 #7c3aed;background:#f5f3ff;">
+          <div class="b5-comp-num" style="background:#7c3aed;color:#ffffff;">5</div>
+          <div style="font-size:74px;">&#128220;</div>
+          <div class="b5-badge purple" style="font-size:22px;">PROTOKOL</div>
+          <div style="font-size:20px;font-weight:700;color:#5b21b6;text-align:center;">Tata cara penyampaian</div>
+        </div>
+      </div>
+
+      <!-- B05-07: Meme Math Lady — Protokol sering tidak disadari (23.86 - 28.59) -->
+      <div id="b5-s07" class="b5-scene clip" data-start="23.86" data-duration="4.73">
+        <div class="b5-meme-wrap">
+          <div class="b5-meme-caption accent" style="background:#7c3aed;">PROTOKOL: SERING TAK DISADARI, PADAHAL PENTING!</div>
+          <img id="b5-s07-img" class="b5-meme-img" src="assets/memes/meme_confused_math_lady.jpg" alt="Confused math lady meme" />
+        </div>
+      </div>
+
+      <!-- B05-08: Lisan vs Tertulis + Bahasa (28.59 - 39.24) -->
+      <div id="b5-s08" class="b5-scene clip" data-start="28.59" data-duration="10.65">
+        <div style="position:absolute;top:52px;left:0;right:0;text-align:center;">
+          <div class="b5-display" style="font-size:52px;color:#111827;">CONTOH <span style="color:#7c3aed;">PROTOKOL</span></div>
+        </div>
+        <svg style="position:absolute;inset:0;width:100%;height:100%;">
+          <line x1="850" y1="150" x2="850" y2="590" stroke="#dc2626" stroke-width="7" stroke-dasharray="18 14" stroke-linecap="round" />
+        </svg>
+        <div style="position:absolute;left:180px;top:170px;width:540px;height:390px;background:#eff6ff;border:6px solid #2563eb;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;box-shadow:0 12px 0 #2563eb;">
+          <div style="font-size:90px;">&#128483;&#65039;</div>
+          <div class="b5-badge blue" style="font-size:34px;">LISAN</div>
+          <div style="font-size:26px;font-weight:800;color:#1e3a8a;">Intonasi, jeda &amp; pelafalan</div>
+        </div>
+        <div style="position:absolute;left:980px;top:170px;width:540px;height:390px;background:#fff7ed;border:6px solid #f59e0b;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;box-shadow:0 12px 0 #d97706;">
+          <div style="font-size:90px;">&#9997;&#65039;</div>
+          <div class="b5-badge amber" style="font-size:34px;">TERTULIS</div>
+          <div style="font-size:26px;font-weight:800;color:#92400e;">Ejaan, tanda baca &amp; format</div>
+        </div>
+        <div id="b5-bahasa-pill" class="b5-badge purple" style="position:absolute;left:50%;transform:translateX(-50%);bottom:64px;font-size:38px;padding:16px 52px;opacity:0;">CONTOH TERDEKAT: BAHASA!</div>
+      </div>
+
+      <!-- B05-09: Selamat Pagi vs Good Morning (39.24 - 49.67) -->
+      <div id="b5-s09" class="b5-scene clip" data-start="39.24" data-duration="10.43">
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:48px;">
+          <div style="width:560px;height:460px;background:#fef2f2;border:6px solid #dc2626;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:22px;box-shadow:0 12px 0 #dc2626;">
+            <div class="b5-badge red" style="font-size:28px;">BAHASA INDONESIA</div>
+            <div style="background:#ffffff;border:5px solid #111827;border-radius:28px;padding:22px 28px;text-align:center;">
+              <div class="b5-display" style="font-size:40px;color:#111827;white-space:nowrap;">"SELAMAT PAGI!"</div>
+            </div>
+            <div style="font-size:26px;font-weight:800;color:#7f1d1d;">Menyapa ramah</div>
+          </div>
+          <div class="b5-display" style="font-size:66px;color:#dc2626;">VS</div>
+          <div style="width:560px;height:460px;background:#eff6ff;border:6px solid #2563eb;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:22px;box-shadow:0 12px 0 #2563eb;">
+            <div class="b5-badge blue" style="font-size:28px;">BAHASA INGGRIS</div>
+            <div style="background:#ffffff;border:5px solid #111827;border-radius:28px;padding:22px 28px;text-align:center;">
+              <div class="b5-display" style="font-size:40px;color:#111827;white-space:nowrap;">"GOOD MORNING?"</div>
+            </div>
+            <div style="font-size:26px;font-weight:800;color:#1e3a8a;">Hanya paham Inggris</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B05-10: Meme Obi-Wan Visible Confusion (49.67 - 57.18) -->
+      <div id="b5-s10" class="b5-scene clip" data-start="49.67" data-duration="7.51">
+        <div class="b5-meme-wrap">
+          <div class="b5-meme-caption">Suara jelas, tapi bahasanya beda:</div>
+          <img id="b5-s10-img" class="b5-meme-img" src="assets/memes/meme_lost_in_translation.jpg" alt="Visible confusion Obi-Wan meme" />
+        </div>
+      </div>
+
+      <!-- B05-12: Meme Kronk It's All Coming Together (57.18 - 64.33) -->
+      <div id="b5-s12" class="b5-scene clip" data-start="57.18" data-duration="7.15">
+        <div class="b5-meme-wrap" style="background:#0f172a;">
+          <div class="b5-meme-caption accent" style="background:#16a34a;">5 KOMPONEN HARUS TERHUBUNG UTUH!</div>
+          <div style="background:#1e293b;padding:18px 26px;border-radius:18px;border:4px solid #334155;">
+            <!-- Kronk 500x281 so frame comfortably at height 440px to keep it crisp -->
+            <img id="b5-s12-img" class="b5-meme-img" style="height:440px;" src="assets/memes/meme_its_all_coming_together.jpg" alt="Kronk all coming together meme" />
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Mannequin Host -->
+    <div id="b5-host-wrap">
+      <img id="b5-pose-palm_present" class="b5-pose" src="assets/poses/pose-palm_present.png" alt="Host palm_present" />
+      <img id="b5-pose-shock" class="b5-pose" src="assets/poses/pose-shock.png" alt="Host shock" />
+      <img id="b5-pose-thumbs_up" class="b5-pose" src="assets/poses/pose-thumbs_up.png" alt="Host thumbs_up" />
+    </div>
+
+    <div id="b5-subtitle-zone"></div>
+    <div class="b5-progress-track"><div id="b5-progress-fill"></div></div>
+  </div>
+
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var stage = document.getElementById("b5-stage");
+      var hostWrap = document.getElementById("b5-host-wrap");
+      var subZone = document.getElementById("b5-subtitle-zone");
+
+      // Progress bar (44.40% -> 54.05% over 64.33s)
+      tl.fromTo("#b5-progress-fill", { width: "46.72%" }, { width: "55.23%", duration: 64.33, ease: "none" }, 0);
+
+      var stageStyles = {
+        whiteboard: { backgroundColor: "#ffffff", borderWidth: "0px", borderStyle: "solid", borderColor: "transparent" },
+        chalkboard: { backgroundColor: "#24304e", borderWidth: "18px", borderStyle: "solid", borderColor: "#7c4d2b" },
+        dark: { backgroundColor: "#0a0a0c", borderWidth: "3px", borderStyle: "solid", borderColor: "#27272a" }
+      };
+      function setStage(t, mode) { tl.set(stage, stageStyles[mode], t); }
+      function showScene(id, s, e) { gsap.set(id, { opacity: 0 }); tl.set(id, { opacity: 1 }, s); tl.set(id, { opacity: 0 }, e); }
+
+      var poseIds = ["palm_present", "shock", "thumbs_up"];
+      function setHost(t, pose, opts) {
+        opts = opts || {};
+        if (!pose) { tl.set(hostWrap, { opacity: 0 }, t); return; }
+        tl.set(hostWrap, {
+          opacity: 1,
+          left: opts.left !== undefined ? opts.left : 85,
+          bottom: opts.bottom !== undefined ? opts.bottom : 140,
+          scale: opts.scale !== undefined ? opts.scale : 0.92
+        }, t);
+        poseIds.forEach(function (p) { tl.set("#b5-pose-" + p, { opacity: p === pose ? 1 : 0 }, t); });
+        tl.fromTo(hostWrap, { y: 16 }, { y: 0, duration: 0.16, ease: "back.out(2)" }, t);
+      }
+
+      // Verbatim chunks aligned to bagian_05_real_vo.wav (64.33s)
+      var chunks = [
+        { s: 1.70, e: 2.82, w: ["DI", "SINI", "ADA", "LIMA"] },
+        { s: 2.82, e: 3.90, w: ["KOMPONEN", "KOMUNIKASI"] },
+        { s: 3.90, e: 5.33, w: ["AGAR", "PROSES", "KOMUNIKASINYA"] },
+        { s: 5.33, e: 6.84, w: ["DAPAT", "BERJALAN", "DENGAN", "LANCAR."] },
+        { s: 7.59, e: 8.28, w: ["YANG", "PERTAMA,"] },
+        { s: 8.65, e: 9.44, w: ["HARUS", "ADA", "SUMBER."] },
+        { s: 10.13, e: 10.65, w: ["KEDUA,"] },
+        { s: 10.65, e: 11.66, w: ["ADA", "INFORMASI"] },
+        { s: 11.88, e: 12.82, w: ["YANG", "INGIN", "DISAMPAIKAN."] },
+        { s: 13.34, e: 13.82, w: ["KETIGA,"] },
+        { s: 13.82, e: 15.08, w: ["ADA", "MEDIA", "TRANSMISI,"] },
+        { s: 15.08, e: 16.04, w: ["CONTOHNYA", "UDARA"] },
+        { s: 16.04, e: 16.99, w: ["SAAT", "KITA", "MENGOBROL."] },
+        { s: 17.75, e: 18.18, w: ["KEEMPAT,"] },
+        { s: 18.18, e: 19.27, w: ["ADA", "PENERIMA", "PESAN,"] },
+        { s: 19.62, e: 20.42, w: ["DAN", "YANG", "TERAKHIR,"] },
+        { s: 20.42, e: 21.22, w: ["ADA", "PROTOKOL,"] },
+        { s: 21.33, e: 22.80, w: ["YAITU", "TATA", "CARA", "PENYAMPAIAN."] },
+        { s: 23.86, e: 24.56, w: ["PROTOKOL", "INI"] },
+        { s: 24.56, e: 25.95, w: ["SERING", "KALI", "TIDAK", "DISADARI,"] },
+        { s: 26.47, e: 27.94, w: ["PADAHAL", "PERANNYA", "SANGAT", "PENTING."] },
+        { s: 28.59, e: 29.90, w: ["TATA", "CARA", "PENYAMPAIAN"] },
+        { s: 29.90, e: 30.98, w: ["SECARA", "LISAN", "TENTU"] },
+        { s: 30.98, e: 31.86, w: ["BERBEDA", "DENGAN"] },
+        { s: 31.86, e: 33.18, w: ["PENYAMPAIAN", "SECARA", "TERTULIS."] },
+        { s: 33.62, e: 34.56, w: ["SALAH", "SATU", "CONTOH"] },
+        { s: 34.56, e: 35.24, w: ["PROTOKOL", "YANG"] },
+        { s: 35.24, e: 36.00, w: ["PALING", "MUDAH", "DITEMUI"] },
+        { s: 36.00, e: 37.51, w: ["DALAM", "KESEHARIAN", "ADALAH"] },
+        { s: 37.74, e: 38.26, w: ["BAHASA."] },
+        { s: 39.24, e: 40.66, w: ["BAYANGKAN", "SESEORANG", "MENYAPA"] },
+        { s: 40.66, e: 41.62, w: ["DALAM", "BAHASA", "INDONESIA"] },
+        { s: 41.62, e: 42.48, w: ["DENGAN", "MENGUCAPKAN"] },
+        { s: 42.48, e: 43.56, w: ["SELAMAT", "PAGI,"] },
+        { s: 44.10, e: 44.94, w: ["SEMENTARA", "LAWAN,"] },
+        { s: 45.19, e: 46.18, w: ["LAWAN", "BICARANYA"] },
+        { s: 46.46, e: 47.87, w: ["HANYA", "MEMAHAMI", "BAHASA", "INGGRIS,"] },
+        { s: 48.09, e: 48.75, w: ["GOOD", "MORNING."] },
+        { s: 49.67, e: 50.72, w: ["SUARANYA", "MEMANG", "TERDENGAR"] },
+        { s: 50.72, e: 51.72, w: ["JELAS", "MELALUI", "UDARA,"] },
+        { s: 52.17, e: 53.48, w: ["TETAPI", "PESANNYA", "TIDAK", "AKAN"] },
+        { s: 53.48, e: 54.58, w: ["TERSAMPAIKAN", "DENGAN", "BAIK"] },
+        { s: 54.76, e: 55.72, w: ["KARENA", "KESEPAKATAN"] },
+        { s: 55.72, e: 56.71, w: ["BAHASANYA", "BERBEDA."] },
+        { s: 57.18, e: 57.89, w: ["KARENA", "ITULAH,"] },
+        { s: 58.28, e: 59.53, w: ["KELIMA", "KOMPONEN", "INI"] },
+        { s: 59.53, e: 60.77, w: ["HARUS", "SALING", "TERHUBUNG"] },
+        { s: 61.11, e: 62.65, w: ["AGAR", "PESAN", "DAPAT", "DITERIMA"] },
+        { s: 62.65, e: 63.65, w: ["DAN", "DIPAHAMI", "DENGAN", "UTUH."] }
+      ];
+
+      chunks.forEach(function (c) {
+        var div = document.createElement("div");
+        div.className = "b5-sub-chunk";
+        var wordEls = [];
+        c.w.forEach(function (word) {
+          var sp = document.createElement("span");
+          sp.className = "b5-word";
+          sp.textContent = word;
+          div.appendChild(sp);
+          wordEls.push(sp);
+        });
+        subZone.appendChild(div);
+        tl.set(div, { opacity: 1 }, c.s);
+        tl.set(div, { opacity: 0 }, c.e);
+        var step = (c.e - c.s) / wordEls.length;
+        wordEls.forEach(function (el, wi) {
+          var ws = c.s + wi * step;
+          tl.set(el, { color: "#facc15", scale: 1.04 }, ws);
+          tl.set(el, { color: "#ffffff", scale: 1.0 }, ws + step);
+        });
+      });
+
+      // Timeline
+      setStage(0, "chalkboard"); showScene("#b5-s01", 0, 7.59); setHost(0, "palm_present", { left: 95, bottom: 150, scale: 0.94 });
+
+      setStage(7.59, "whiteboard"); showScene("#b5-s02", 7.59, 23.86); setHost(7.59, null);
+      tl.fromTo("#b5-k1", { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 7.65);
+      tl.fromTo("#b5-k2", { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 10.13);
+      tl.fromTo("#b5-k3", { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 13.34);
+      tl.fromTo("#b5-k4", { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 17.75);
+      tl.fromTo("#b5-k5", { y: 36, scale: 0.9, opacity: 0 }, { y: 0, scale: 1.04, opacity: 1, duration: 0.35, ease: "back.out(2.3)" }, 19.62);
+
+      setStage(23.86, "dark"); showScene("#b5-s07", 23.86, 28.59); setHost(23.86, "shock", { left: 1580, bottom: 155, scale: 0.72 });
+      tl.fromTo("#b5-s07-img", { scale: 0.94 }, { scale: 1.04, duration: 4.4, ease: "power1.out" }, 23.86);
+
+      setStage(28.59, "whiteboard"); showScene("#b5-s08", 28.59, 39.24); setHost(28.59, null);
+      tl.fromTo("#b5-bahasa-pill", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2.4)" }, 33.65);
+
+      setStage(39.24, "whiteboard"); showScene("#b5-s09", 39.24, 49.67); setHost(39.24, null);
+
+      setStage(49.67, "dark"); showScene("#b5-s10", 49.67, 57.18); setHost(49.67, "shock", { left: 1580, bottom: 155, scale: 0.72 });
+      tl.fromTo("#b5-s10-img", { scale: 0.94 }, { scale: 1.04, duration: 7.1, ease: "power1.out" }, 49.67);
+
+      setStage(57.18, "dark"); showScene("#b5-s12", 57.18, 64.33); setHost(57.18, "thumbs_up", { left: 1580, bottom: 155, scale: 0.72 });
+      tl.fromTo("#b5-s12-img", { scale: 0.94 }, { scale: 1.04, duration: 6.7, ease: "power1.out" }, 57.18);
+
+      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["bagian-05"] = tl;
+    })();
+  </script>
+</template>

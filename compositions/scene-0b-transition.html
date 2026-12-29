@@ -1,0 +1,119 @@
+<template>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #tr-root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #141923;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      color: #f4f1ec;
+    }
+    .tr-glow {
+      position: absolute;
+      width: 860px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(220, 38, 38, 0.22) 0%, rgba(20, 25, 35, 0) 70%);
+      pointer-events: none;
+    }
+    .tr-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      text-align: center;
+    }
+    .tr-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 26px;
+      border-radius: 999px;
+      background: rgba(250, 204, 21, 0.14);
+      border: 2px solid rgba(250, 204, 21, 0.65);
+      color: #facc15;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0;
+    }
+    .tr-title {
+      font-size: 86px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.04;
+      color: #ffffff;
+      opacity: 0;
+    }
+    .tr-title span { color: #facc15; }
+    .tr-sub {
+      font-family: "Roboto", "Segoe UI", sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #cbd5e1;
+      opacity: 0;
+    }
+    .tr-bar-track {
+      margin-top: 12px;
+      width: 520px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      opacity: 0;
+    }
+    .tr-bar-fill {
+      width: 0%;
+      height: 100%;
+      background: #dc2626;
+      border-radius: 999px;
+    }
+    .tr-fade-black {
+      position: absolute;
+      inset: 0;
+      background: #000000;
+      z-index: 10;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+
+  <div data-hf-id="hf-5d4h" id="tr-root" data-composition-id="scene-0b-transition" data-start="0" data-duration="2.80" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-7w50" class="tr-glow"></div>
+    <div data-hf-id="hf-z8ut" class="tr-inner">
+      <div data-hf-id="hf-83ba" id="tr-pill" class="tr-pill">MATERI MINGGU 1</div>
+      <div data-hf-id="hf-a80j" id="tr-title" class="tr-title">MODEL <span data-hf-id="hf-r03c">TELEKOMUNIKASI</span></div>
+      <div data-hf-id="hf-33d2" id="tr-sub" class="tr-sub">Yuk mulai pembahasannya!</div>
+      <div data-hf-id="hf-d99i" id="tr-bar-track" class="tr-bar-track"><div data-hf-id="hf-38oy" id="tr-bar-fill" class="tr-bar-fill"></div></div>
+    </div>
+    <div data-hf-id="hf-y3bl" id="tr-fade" class="tr-fade-black" data-layout-ignore="true"></div>
+  </div>
+
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+tl.set("#tr-pill", { y: -14, x: 0, data: "hf-hold" }, 0);
+      tl.to("#tr-pill", { keyframes: { "0%": { y: -14, opacity: 0, x: 0 }, "0.951%": { y: 0, opacity: 1, x: 0 }, "100%": { y: 0, opacity: 1, x: 1, ease: "none" }, easeEach: "power3.out" }, duration: 36.817 }, 0.15);
+      tl.fromTo("#tr-title", { y: 20, scale: 0.96, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.8)" }, 0.28);
+      tl.fromTo("#tr-sub", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power2.out" }, 0.55);
+      tl.set("#tr-bar-track", { opacity: 1 }, 0.45);
+      tl.fromTo("#tr-bar-fill", { width: "0%" }, { width: "100%", duration: 1.9, ease: "power2.inOut" }, 0.45);
+      tl.fromTo("#tr-fade", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.in" }, 2.38);
+
+      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-0b-transition"] = tl;
+    })();
+  </script>
+</template>

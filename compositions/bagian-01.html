@@ -1,0 +1,983 @@
+<template>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #b1-root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #000000;
+      font-family: "Roboto", "Segoe UI", sans-serif;
+      color: #ffffff;
+    }
+
+    /* Top mini chapter header (in black safe bar) */
+    .b1-topbar {
+      position: absolute;
+      top: 14px;
+      left: 110px;
+      right: 110px;
+      height: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 40;
+      pointer-events: none;
+    }
+    .b1-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #e5e7eb;
+    }
+    .b1-chip-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #dc2626;
+      display: inline-block;
+    }
+    .b1-chip-right {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #9ca3af;
+      text-transform: uppercase;
+    }
+
+    /* Main Stage Container */
+    .b1-stage {
+      position: absolute;
+      left: 110px;
+      top: 52px;
+      width: 1700px;
+      height: 786px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      z-index: 2;
+    }
+    .b1-stage.chalkboard {
+      background: #24304e;
+      border: 18px solid #7c4d2b;
+      box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.4), 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+    .b1-stage.dark {
+      background: #0a0a0c;
+      border: 3px solid #27272a;
+    }
+
+    /* Individual beat scene layers inside stage */
+    .b1-scene {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Typography helpers */
+    .b1-display {
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      line-height: 1.06;
+    }
+    .b1-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 26px;
+      border-radius: 12px;
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #ffffff;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.18);
+    }
+    .b1-badge.red { background: #dc2626; }
+    .b1-badge.blue { background: #2563eb; }
+    .b1-badge.green { background: #16a34a; }
+    .b1-badge.dark { background: #111827; }
+    .b1-badge.amber { background: #f59e0b; color: #111827; }
+
+    .b1-tag-note {
+      position: absolute;
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: #dc2626;
+      background: #fef2f2;
+      border: 3px solid #dc2626;
+      border-radius: 10px;
+      padding: 6px 16px;
+      transform: rotate(-4deg);
+    }
+
+    /* Meme Stage Layouts */
+    .b1-meme-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #09090b;
+      padding: 20px;
+      gap: 14px;
+    }
+    .b1-meme-caption {
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-size: 46px;
+      font-weight: 900;
+      color: #ffffff;
+      text-align: center;
+      background: #ffffff;
+      color: #111827;
+      padding: 10px 36px;
+      border-radius: 10px;
+      letter-spacing: 0.01em;
+    }
+    .b1-meme-caption.dark-bar {
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 44px;
+      text-transform: uppercase;
+    }
+    .b1-meme-img {
+      max-width: 1400px;
+      max-height: 620px;
+      width: auto;
+      height: 590px;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 5px solid #ffffff;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      display: block;
+    }
+
+    /* Presenter Cutout Layer (overlaps bottom edge of stage) */
+    #b1-host-wrap {
+      position: absolute;
+      left: 70px;
+      bottom: 120px;
+      width: 360px;
+      height: 420px;
+      z-index: 25;
+      pointer-events: none;
+      opacity: 0;
+      transform-origin: center bottom;
+    }
+    .b1-pose {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      object-fit: contain;
+      object-position: center bottom;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
+    }
+
+    /* Subtitle Zone (bottom black area, dynamic 2-4 word chunk karaoke) */
+    #b1-subtitle-zone {
+      position: absolute;
+      left: 110px;
+      right: 110px;
+      top: 864px;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 35;
+      pointer-events: none;
+    }
+    .b1-sub-chunk {
+      position: absolute;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      opacity: 0;
+      text-align: center;
+    }
+    .b1-word {
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-size: 56px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #ffffff;
+      -webkit-text-stroke: 3.5px #000000;
+      paint-order: stroke fill;
+      text-shadow: 0 6px 14px rgba(0, 0, 0, 0.9);
+      line-height: 1.08;
+      display: inline-block;
+      transform-origin: center bottom;
+    }
+    .b1-sub-chunk.hook .b1-word {
+      font-size: 88px;
+      color: #facc15;
+    }
+
+    /* Subtle bottom progress bar */
+    .b1-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 10px;
+      background: #1f2937;
+      z-index: 50;
+    }
+    #b1-progress-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background: #dc2626;
+    }
+
+    /* Compare / Card blocks */
+    .b1-col-card {
+      position: absolute;
+      top: 160px;
+      width: 470px;
+      height: 500px;
+      background: #f8fafc;
+      border: 5px solid #111827;
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 30px 24px;
+      gap: 20px;
+      box-shadow: 0 12px 0 #111827;
+      opacity: 0;
+    }
+    .b1-flow-node {
+      position: absolute;
+      top: 250px;
+      width: 240px;
+      height: 270px;
+      background: #ffffff;
+      border: 5px solid #111827;
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      box-shadow: 0 10px 0 #111827;
+      opacity: 0;
+    }
+    .b1-flow-label {
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-size: 24px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #111827;
+      text-align: center;
+      line-height: 1.1;
+    }
+    .b1-flow-sub {
+      font-size: 18px;
+      font-weight: 700;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+  </style>
+
+  <div id="b1-root" data-composition-id="bagian-01" data-start="0" data-duration="63.72" data-width="1920" data-height="1080">
+    <!-- Top Bar -->
+    <div class="b1-topbar" data-layout-ignore="true">
+      <div class="b1-chip" data-layout-ignore="true"><span class="b1-chip-dot"></span>BAGIAN 01 &middot; KOMUNIKASI DASAR</div>
+      <div class="b1-chip-right" data-layout-ignore="true">MODEL TELEKOMUNIKASI</div>
+    </div>
+
+    <!-- Main Stage -->
+    <div id="b1-stage" class="b1-stage chalkboard">
+
+      <!-- B01-01: Halo semuanya! (0.00 - 1.48) -->
+      <div id="b1-s01" class="b1-scene clip" data-start="0" data-duration="1.23">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-left:180px;">
+          <div id="b1-halo-pill" style="background:#facc15;color:#111827;border:7px solid #111827;border-radius:36px;padding:34px 92px;box-shadow:0 16px 0 #111827;transform:rotate(-3deg);">
+            <div class="b1-display" style="font-size:128px;color:#111827;">HALO!</div>
+          </div>
+          <div style="margin-top:34px;font-size:38px;font-weight:800;color:#e2e8f0;letter-spacing:0.06em;text-transform:uppercase;">Materi Hari Ini</div>
+        </div>
+      </div>
+
+      <!-- B01-02: Hari ini kami akan menjelaskan sebuah topik mengenai Model Telekomunikasi. (1.48 - 6.16) -->
+      <div id="b1-s02" class="b1-scene clip" data-start="1.23" data-duration="5.63">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-left:200px;padding-right:80px;text-align:center;">
+          <div style="font-size:28px;font-weight:800;color:#facc15;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:18px;">PENGENALAN TEKNIK TELEKOMUNIKASI</div>
+          <div class="b1-display" style="font-size:92px;color:#ffffff;text-shadow:0 6px 0 rgba(0,0,0,0.35);">
+            MODEL<br /><span style="color:#facc15;">TELEKOMUNIKASI</span>
+          </div>
+          <svg width="780" height="36" viewBox="0 0 780 36" style="margin-top:14px;">
+            <path id="b1-s02-underline" d="M 18 22 Q 390 4 762 20" fill="none" stroke="#dc2626" stroke-width="11" stroke-linecap="round" stroke-dasharray="760" stroke-dashoffset="760" />
+          </svg>
+          <!-- Telecom Tower SVG (transparent vector on navy chalkboard) -->
+          <svg id="b1-s02-tower" width="170" height="170" viewBox="0 0 170 170" style="margin-top:12px;">
+            <g stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <path d="M55 155 L85 45 L115 155" />
+              <line x1="66" y1="118" x2="104" y2="118" />
+              <line x1="72" y1="90" x2="98" y2="90" />
+              <line x1="59" y1="145" x2="101" y2="118" />
+              <line x1="111" y1="145" x2="69" y2="118" />
+              <circle cx="85" cy="40" r="8" fill="#dc2626" stroke="#ffffff" />
+            </g>
+            <g id="b1-s02-waves" stroke="#facc15" stroke-width="5" stroke-linecap="round" fill="none">
+              <path d="M62 24 A 30 30 0 0 0 62 58" />
+              <path d="M108 24 A 30 30 0 0 1 108 58" />
+              <path d="M44 10 A 52 52 0 0 0 44 72" />
+              <path d="M126 10 A 52 52 0 0 1 126 72" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- B01-03: Meme Hold Up (6.16 - 8.99) -->
+      <div id="b1-s03" class="b1-scene clip" data-start="6.86" data-duration="3.50">
+        <div class="b1-meme-wrap">
+          <div class="b1-meme-caption dark-bar">TUNGGU DULU...</div>
+          <img id="b1-s03-img" class="b1-meme-img" src="assets/memes/meme_hold_up_wait.jpg" alt="Hold up meme" />
+        </div>
+      </div>
+
+      <!-- B01-04: Mengenal komunikasi (8.99 - 12.82) -->
+      <div id="b1-s04" class="b1-scene clip" data-start="10.36" data-duration="3.53">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-left:180px;">
+          <div class="b1-badge blue" style="margin-bottom:22px;">KENALAN DULU</div>
+          <div class="b1-display" style="font-size:108px;color:#111827;">KOMUNIKASI</div>
+          <svg width="640" height="220" viewBox="0 0 640 220" style="margin-top:26px;">
+            <!-- Left bubble -->
+            <g id="b1-s04-bub1">
+              <path d="M40 40 h175 a28 28 0 0 1 28 28 v68 a28 28 0 0 1 -28 28 h-105 l-38 36 v-36 h-32 a28 28 0 0 1 -28 -28 v-68 a28 28 0 0 1 28 -28 z" fill="#2563eb" stroke="#111827" stroke-width="6" />
+              <line x1="78" y1="88" x2="178" y2="88" stroke="#ffffff" stroke-width="9" stroke-linecap="round" />
+              <line x1="78" y1="118" x2="148" y2="118" stroke="#ffffff" stroke-width="9" stroke-linecap="round" />
+            </g>
+            <!-- Dashed red connector -->
+            <line id="b1-s04-line" x1="258" y1="102" x2="382" y2="102" stroke="#dc2626" stroke-width="8" stroke-linecap="round" stroke-dasharray="16 12" />
+            <polygon points="384,102 362,88 362,116" fill="#dc2626" />
+            <!-- Right bubble -->
+            <g id="b1-s04-bub2">
+              <path d="M425 50 h175 a28 28 0 0 1 28 28 v68 a28 28 0 0 1 -28 28 h-32 v36 l-38 -36 h-105 a28 28 0 0 1 -28 -28 v-68 a28 28 0 0 1 28 -28 z" fill="#16a34a" stroke="#111827" stroke-width="6" />
+              <circle cx="480" cy="112" r="9" fill="#ffffff" />
+              <circle cx="513" cy="112" r="9" fill="#ffffff" />
+              <circle cx="546" cy="112" r="9" fill="#ffffff" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- B01-05: Apa itu komunikasi? / Sederhananya, (12.82 - 14.30) -->
+      <div id="b1-s05" class="b1-scene clip" data-start="13.89" data-duration="2.34">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-left:180px;">
+          <div style="display:flex;gap:48px;margin-bottom:20px;">
+            <span id="b1-q1" class="b1-display" style="font-size:126px;color:#dc2626;display:inline-block;">?</span>
+            <span id="b1-q2" class="b1-display" style="font-size:150px;color:#2563eb;display:inline-block;margin-top:-24px;">?</span>
+            <span id="b1-q3" class="b1-display" style="font-size:126px;color:#dc2626;display:inline-block;">?</span>
+          </div>
+          <div class="b1-display" style="font-size:74px;color:#111827;text-align:center;">APA ITU<br />KOMUNIKASI?</div>
+        </div>
+      </div>
+
+      <!-- B01-06: menyampaikan ide (14.30 - 16.33) -->
+      <div id="b1-s06" class="b1-scene clip" data-start="16.23" data-duration="3.73">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-left:180px;">
+          <svg id="b1-s06-bulb" width="260" height="260" viewBox="0 0 260 260">
+            <g id="b1-s06-rays" stroke="#f59e0b" stroke-width="10" stroke-linecap="round">
+              <line x1="130" y1="16" x2="130" y2="42" />
+              <line x1="48" y1="54" x2="68" y2="74" />
+              <line x1="212" y1="54" x2="192" y2="74" />
+              <line x1="22" y1="130" x2="48" y2="130" />
+              <line x1="238" y1="130" x2="212" y2="130" />
+            </g>
+            <path d="M130 58 C84 58 58 92 58 128 C58 156 76 176 92 192 L92 208 L168 208 L168 192 C184 176 202 156 202 128 C202 92 176 58 130 58 Z" fill="#facc15" stroke="#111827" stroke-width="8" />
+            <rect x="96" y="208" width="68" height="22" rx="6" fill="#94a3b8" stroke="#111827" stroke-width="6" />
+            <rect x="106" y="230" width="48" height="16" rx="6" fill="#64748b" stroke="#111827" stroke-width="6" />
+            <path d="M110 132 Q130 105 150 132" fill="none" stroke="#111827" stroke-width="6" stroke-linecap="round" />
+          </svg>
+          <div class="b1-badge amber" style="margin-top:20px;font-size:48px;padding:14px 48px;">IDE</div>
+          <div style="margin-top:16px;font-size:34px;font-weight:700;color:#374151;">Disampaikan dari pikiran seseorang</div>
+        </div>
+      </div>
+
+      <!-- B01-07: pesan, atau informasi yang ada di pikiran seseorang (16.33 - 18.80) -->
+      <div id="b1-s07" class="b1-scene clip" data-start="19.96" data-duration="2.67">
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:54px;padding-left:200px;">
+          <!-- Head + Brain -->
+          <div style="display:flex;flex-direction:column;align-items:center;gap:14px;">
+            <svg width="220" height="220" viewBox="0 0 220 220">
+              <path d="M72 190 v-28 c-24 -16 -38 -42 -38 -72 c0 -46 36 -76 80 -76 c48 0 76 30 76 74 c0 14 -2 24 10 34 c6 6 2 14 -8 18 l-6 26 c-2 14 -14 22 -30 22 z" fill="#e2e8f0" stroke="#111827" stroke-width="7" />
+              <path d="M84 78 c-12 -18 8 -36 28 -26 c14 -14 44 -4 44 18 c14 10 10 36 -10 38 c-8 14 -36 16 -46 2 c-18 4 -30 -16 -16 -32 z" fill="#f87171" stroke="#111827" stroke-width="5" />
+            </svg>
+            <div class="b1-badge dark" style="font-size:24px;">PIKIRAN</div>
+          </div>
+          <svg width="110" height="60" viewBox="0 0 110 60">
+            <line x1="8" y1="30" x2="88" y2="30" stroke="#dc2626" stroke-width="8" stroke-dasharray="14 10" stroke-linecap="round" />
+            <polygon points="104,30 78,14 78,46" fill="#dc2626" />
+          </svg>
+          <!-- 3 pills: Ide, Pesan, Informasi -->
+          <div style="display:flex;flex-direction:column;gap:22px;">
+            <div id="b1-s07-p1" class="b1-badge amber" style="font-size:34px;padding:16px 38px;justify-content:flex-start;gap:16px;">💡 IDE</div>
+            <div id="b1-s07-p2" class="b1-badge red" style="font-size:34px;padding:16px 38px;justify-content:flex-start;gap:16px;">✉️ PESAN</div>
+            <div id="b1-s07-p3" class="b1-badge blue" style="font-size:34px;padding:16px 38px;justify-content:flex-start;gap:16px;">📄 INFORMASI</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B01-08: kepada orang lain (18.80 - 20.50) -->
+      <div id="b1-s08" class="b1-scene clip" data-start="22.63" data-duration="2.26">
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:26px;padding-left:180px;">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:14px;">
+            <svg width="170" height="200" viewBox="0 0 170 200">
+              <circle cx="85" cy="58" r="38" fill="#2563eb" stroke="#111827" stroke-width="7" />
+              <path d="M25 182 c0 -48 26 -76 60 -76 s60 28 60 76 z" fill="#2563eb" stroke="#111827" stroke-width="7" />
+            </svg>
+            <div class="b1-badge blue" style="font-size:24px;">ORANG A</div>
+          </div>
+          <svg width="420" height="140" viewBox="0 0 420 140">
+            <path id="b1-s08-arc" d="M20 96 Q210 10 392 96" fill="none" stroke="#dc2626" stroke-width="9" stroke-linecap="round" stroke-dasharray="430" stroke-dashoffset="430" />
+            <polygon points="408,104 378,106 392,78" fill="#dc2626" />
+            <rect id="b1-s08-msg" x="172" y="24" width="76" height="52" rx="8" fill="#facc15" stroke="#111827" stroke-width="5" />
+            <path d="M174 28 L210 56 L246 28" fill="none" stroke="#111827" stroke-width="5" />
+          </svg>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:14px;">
+            <svg width="170" height="200" viewBox="0 0 170 200">
+              <circle cx="85" cy="58" r="38" fill="#16a34a" stroke="#111827" stroke-width="7" />
+              <path d="M25 182 c0 -48 26 -76 60 -76 s60 28 60 76 z" fill="#16a34a" stroke="#111827" stroke-width="7" />
+            </svg>
+            <div class="b1-badge green" style="font-size:24px;">ORANG B</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B01-09 & B01-10: Split SUMBER vs PENERIMA (20.50 - 25.38) -->
+      <div id="b1-s09" class="b1-scene clip" data-start="24.89" data-duration="5.17">
+        <!-- Dashed red divider -->
+        <svg style="position:absolute;inset:0;width:100%;height:100%;">
+          <line x1="850" y1="90" x2="850" y2="700" stroke="#dc2626" stroke-width="7" stroke-dasharray="18 14" stroke-linecap="round" />
+        </svg>
+        <!-- Left: SUMBER -->
+        <div id="b1-s09-left" style="position:absolute;left:220px;top:110px;width:540px;height:560px;background:#eff6ff;border:6px solid #2563eb;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;box-shadow:0 14px 0 #2563eb;">
+          <svg width="210" height="210" viewBox="0 0 210 210">
+            <circle cx="72" cy="70" r="32" fill="#2563eb" stroke="#111827" stroke-width="7" />
+            <path d="M22 180 c0 -42 22 -66 50 -66 s50 24 50 66 z" fill="#2563eb" stroke="#111827" stroke-width="7" />
+            <!-- Megaphone -->
+            <polygon points="106,86 178,52 178,128 106,102" fill="#dc2626" stroke="#111827" stroke-width="6" stroke-linejoin="round" />
+            <line x1="186" y1="74" x2="202" y2="62" stroke="#dc2626" stroke-width="6" stroke-linecap="round" />
+            <line x1="188" y1="90" x2="206" y2="90" stroke="#dc2626" stroke-width="6" stroke-linecap="round" />
+            <line x1="186" y1="106" x2="202" y2="118" stroke="#dc2626" stroke-width="6" stroke-linecap="round" />
+          </svg>
+          <div class="b1-badge blue" style="font-size:44px;padding:14px 48px;">SUMBER</div>
+          <div style="font-size:28px;font-weight:800;color:#1e3a8a;">Pihak yang menyampaikan</div>
+        </div>
+        <!-- Right: PENERIMA -->
+        <div id="b1-s10-right" style="position:absolute;left:940px;top:110px;width:540px;height:560px;background:#f0fdf4;border:6px solid #16a34a;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;box-shadow:0 14px 0 #16a34a;opacity:0.22;">
+          <svg width="210" height="210" viewBox="0 0 210 210">
+            <circle cx="132" cy="70" r="32" fill="#16a34a" stroke="#111827" stroke-width="7" />
+            <path d="M82 180 c0 -42 22 -66 50 -66 s50 24 50 66 z" fill="#16a34a" stroke="#111827" stroke-width="7" />
+            <!-- Sound waves entering ear -->
+            <path d="M86 58 A 28 28 0 0 0 86 92" fill="none" stroke="#dc2626" stroke-width="6" stroke-linecap="round" />
+            <path d="M68 44 A 46 46 0 0 0 68 106" fill="none" stroke="#dc2626" stroke-width="6" stroke-linecap="round" />
+            <path d="M50 32 A 64 64 0 0 0 50 118" fill="none" stroke="#dc2626" stroke-width="6" stroke-linecap="round" />
+          </svg>
+          <div class="b1-badge green" style="font-size:44px;padding:14px 48px;">PENERIMA</div>
+          <div style="font-size:28px;font-weight:800;color:#14532d;">Pihak yang menerima</div>
+        </div>
+      </div>
+
+      <!-- B01-11: Intinya memindahkan ide dari sumber ke penerima (30.06 - 35.20) -->
+      <div id="b1-s11" class="b1-scene clip" data-start="30.06" data-duration="5.14">
+        <div style="position:absolute;top:92px;left:0;right:0;text-align:center;">
+          <div class="b1-badge dark" style="font-size:28px;">INTI KOMUNIKASI</div>
+        </div>
+        <!-- Source Box -->
+        <div style="position:absolute;left:180px;top:290px;width:360px;height:260px;background:#2563eb;border:6px solid #111827;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:0 12px 0 #111827;">
+          <div class="b1-display" style="font-size:50px;color:#ffffff;">SUMBER</div>
+          <div style="font-size:24px;font-weight:700;color:#dbeafe;">Pengirim Ide / Pesan</div>
+        </div>
+        <!-- Receiver Box -->
+        <div id="b1-s11-rx" style="position:absolute;left:1160px;top:290px;width:360px;height:260px;background:#16a34a;border:6px solid #111827;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:0 12px 0 #111827;">
+          <div class="b1-display" style="font-size:48px;color:#ffffff;">PENERIMA</div>
+          <div style="font-size:24px;font-weight:700;color:#dcfce7;">Tujuan Pesan</div>
+        </div>
+        <!-- Red dashed arrow path -->
+        <svg style="position:absolute;left:540px;top:370px;" width="620" height="100" viewBox="0 0 620 100">
+          <line x1="20" y1="50" x2="574" y2="50" stroke="#dc2626" stroke-width="11" stroke-dasharray="22 14" stroke-linecap="round" />
+          <polygon points="604,50 562,24 562,76" fill="#dc2626" />
+        </svg>
+        <!-- Moving Envelope -->
+        <div id="b1-s11-env" style="position:absolute;left:560px;top:358px;width:116px;height:82px;background:#facc15;border:5px solid #111827;border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 0 rgba(0,0,0,0.2);">
+          <svg width="96" height="60" viewBox="0 0 96 60">
+            <path d="M6 6 L48 38 L90 6" fill="none" stroke="#111827" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div style="position:absolute;bottom:108px;left:0;right:0;text-align:center;font-size:32px;font-weight:800;color:#374151;">
+          Memindahkan <span style="color:#dc2626;">ide / pesan</span> dari sumber ke penerima
+        </div>
+      </div>
+
+      <!-- B01-12: Dan itulah tujuan utamanya — Meme Roll Safe (35.20 - 38.63) -->
+      <div id="b1-s12" class="b1-scene clip" data-start="35.20" data-duration="3.43">
+        <div class="b1-meme-wrap" style="background:#0f172a;">
+          <img id="b1-s12-img" class="b1-meme-img" style="height:560px;" src="assets/memes/meme_think_about_it_logic.jpg" alt="Think about it meme" />
+          <div style="display:flex;align-items:center;gap:18px;">
+            <div class="b1-meme-caption dark-bar" style="background:#16a34a;font-size:48px;">SESIMPEL ITU! &#10003;</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B01-13: Beberapa cara untuk melakukannya (38.63 - 41.93) -->
+      <div id="b1-s13" class="b1-scene clip" data-start="38.63" data-duration="3.30">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-left:200px;">
+          <div class="b1-display" style="font-size:74px;color:#ffffff;margin-bottom:36px;">
+            <span style="color:#facc15;">3 CARA</span> KOMUNIKASI MANUSIA
+          </div>
+          <!-- 3 teaser numbered boxes on chalkboard (no white-multiply box!) -->
+          <div style="display:flex;gap:38px;">
+            <div id="b1-s13-b1" style="width:270px;height:210px;background:#1e293b;border:6px solid #facc15;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;">
+              <div class="b1-display" style="font-size:80px;color:#facc15;">1</div>
+              <div style="font-size:26px;font-weight:800;color:#cbd5e1;">? ? ?</div>
+            </div>
+            <div id="b1-s13-b2" style="width:270px;height:210px;background:#1e293b;border:6px solid #60a5fa;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;">
+              <div class="b1-display" style="font-size:80px;color:#60a5fa;">2</div>
+              <div style="font-size:26px;font-weight:800;color:#cbd5e1;">? ? ?</div>
+            </div>
+            <div id="b1-s13-b3" style="width:270px;height:210px;background:#1e293b;border:6px solid #f87171;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;">
+              <div class="b1-display" style="font-size:80px;color:#f87171;">3</div>
+              <div style="font-size:26px;font-weight:800;color:#cbd5e1;">? ? ?</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B01-14, B01-15, B01-16: 3 Columns Suara | Visual | Tulisan (41.93 - 51.26) -->
+      <div id="b1-s14" class="b1-scene clip" data-start="41.93" data-duration="9.33">
+        <div style="position:absolute;top:52px;left:0;right:0;text-align:center;">
+          <div class="b1-display" style="font-size:58px;color:#111827;">3 CARA MANUSIA BERKOMUNIKASI</div>
+        </div>
+        <!-- Col 1: SUARA -->
+        <div id="b1-c1" class="b1-col-card" style="left:90px;">
+          <div class="b1-badge blue" style="font-size:32px;">1. SUARA</div>
+          <svg width="210" height="200" viewBox="0 0 210 200">
+            <circle cx="52" cy="70" r="24" fill="#2563eb" stroke="#111827" stroke-width="6" />
+            <path d="M18 164 c0 -32 14 -50 34 -50 s34 18 34 50 z" fill="#2563eb" stroke="#111827" stroke-width="6" />
+            <circle cx="158" cy="70" r="24" fill="#16a34a" stroke="#111827" stroke-width="6" />
+            <path d="M124 164 c0 -32 14 -50 34 -50 s34 18 34 50 z" fill="#16a34a" stroke="#111827" stroke-width="6" />
+            <path d="M88 64 q17 -18 34 0" fill="none" stroke="#dc2626" stroke-width="6" stroke-linecap="round" />
+            <path d="M84 82 q21 -14 42 0" fill="none" stroke="#dc2626" stroke-width="6" stroke-linecap="round" />
+          </svg>
+          <div style="font-size:28px;font-weight:800;color:#1e293b;text-align:center;">Bercakap-cakap<br />secara langsung</div>
+        </div>
+        <!-- Col 2: VISUAL -->
+        <div id="b1-c2" class="b1-col-card" style="left:615px;">
+          <div class="b1-badge amber" style="font-size:32px;">2. VISUAL</div>
+          <svg width="210" height="200" viewBox="0 0 210 200">
+            <!-- Hand sign language icon -->
+            <path d="M74 150 v-54 c0 -10 14 -10 14 0 v24 v-44 c0 -10 14 -10 14 0 v44 v-40 c0 -10 14 -10 14 0 v42 v-22 c0 -10 14 -10 14 0 v48 c0 22 -14 34 -34 34 h-12 c-20 0 -30 -12 -30 -28 l-12 -24 c-6 -10 8 -18 14 -8 l10 16" fill="#fde68a" stroke="#111827" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+            <line x1="158" y1="54" x2="180" y2="38" stroke="#dc2626" stroke-width="6" stroke-linecap="round" />
+            <line x1="166" y1="78" x2="192" y2="74" stroke="#dc2626" stroke-width="6" stroke-linecap="round" />
+          </svg>
+          <div style="font-size:28px;font-weight:800;color:#1e293b;text-align:center;">Bahasa isyarat<br />&amp; gerakan tangan</div>
+        </div>
+        <!-- Col 3: TULISAN -->
+        <div id="b1-c3" class="b1-col-card" style="left:1140px;">
+          <div class="b1-badge red" style="font-size:32px;">3. TULISAN</div>
+          <svg width="220" height="200" viewBox="0 0 220 200">
+            <rect x="20" y="54" width="180" height="114" rx="14" fill="#fee2e2" stroke="#111827" stroke-width="6" />
+            <path d="M24 60 L110 124 L196 60" fill="none" stroke="#dc2626" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="110" cy="118" r="15" fill="#dc2626" stroke="#111827" stroke-width="4" />
+          </svg>
+          <div style="font-size:28px;font-weight:800;color:#1e293b;text-align:center;">Surat, pesan teks,<br />&amp; dokumen</div>
+          <div id="b1-c3-stamp" class="b1-tag-note" style="right:28px;bottom:24px;font-size:20px;transform:rotate(-8deg);">SENT!</div>
+        </div>
+      </div>
+
+      <!-- B01-17: Meme SpongeBob Imagination (51.26 - 55.06) -->
+      <div id="b1-s17" class="b1-scene clip" data-start="51.26" data-duration="3.80">
+        <div class="b1-meme-wrap" style="padding:18px;gap:14px;">
+          <!-- Top caption bar OUTSIDE the image so rainbow "IMAGINATION" is never covered -->
+          <div class="b1-meme-caption" style="font-size:42px;padding:10px 44px;">POV: Ngobrol langsung</div>
+          <img id="b1-s17-img" class="b1-meme-img" style="height:560px;" src="assets/memes/meme_imagination_spongebob.jpg" alt="Spongebob imagination meme" />
+        </div>
+      </div>
+
+      <!-- B01-18, B01-19, B01-20: Sequence Alur Otak -> Mulut -> Getaran Udara -> Telinga -> Otak (55.06 - 63.72) -->
+      <div id="b1-s18" class="b1-scene clip" data-start="55.06" data-duration="8.66">
+        <div style="position:absolute;top:56px;left:0;right:0;text-align:center;">
+          <div class="b1-display" style="font-size:52px;color:#111827;">CONTOH: <span style="color:#dc2626;">NGOBROL LANGSUNG</span></div>
+        </div>
+        <!-- Node 1: OTAK SUMBER -->
+        <div id="b1-n1" class="b1-flow-node" style="left:50px;border-color:#2563eb;box-shadow:0 10px 0 #2563eb;">
+          <svg width="110" height="100" viewBox="0 0 110 100">
+            <path d="M28 60 c-14 -16 4 -38 24 -30 c12 -16 40 -8 40 16 c14 10 8 34 -10 34 c-8 14 -32 14 -42 0 c-16 4 -26 -10 -12 -20 z" fill="#f87171" stroke="#111827" stroke-width="5" />
+          </svg>
+          <div class="b1-flow-label">OTAK</div>
+          <div class="b1-flow-sub" style="color:#2563eb;">Sumber</div>
+        </div>
+        <!-- Arrow 1->2 -->
+        <svg id="b1-a12" style="position:absolute;left:294px;top:350px;opacity:0;" width="94" height="60" viewBox="0 0 94 60">
+          <line x1="6" y1="30" x2="66" y2="30" stroke="#dc2626" stroke-width="9" stroke-linecap="round" />
+          <polygon points="88,30 58,12 58,48" fill="#dc2626" />
+        </svg>
+        <!-- Node 2: MULUT -->
+        <div id="b1-n2" class="b1-flow-node" style="left:392px;border-color:#111827;">
+          <svg width="120" height="90" viewBox="0 0 120 90">
+            <path d="M14 45 Q60 6 106 45 Q60 84 14 45 Z" fill="#ef4444" stroke="#111827" stroke-width="6" />
+            <ellipse cx="60" cy="46" rx="30" ry="18" fill="#111827" />
+            <path d="M40 58 Q60 44 80 58" fill="#f87171" />
+          </svg>
+          <div class="b1-flow-label">MULUT</div>
+          <div class="b1-flow-sub">Mengucapkan</div>
+        </div>
+        <!-- Node 3 (Center Air Wave Zone): GETARAN UDARA -->
+        <div id="b1-n3" style="position:absolute;left:648px;top:210px;width:404px;height:350px;background:#f8fafc;border:4px dashed #dc2626;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;opacity:0;">
+          <div class="b1-badge red" style="font-size:21px;padding:7px 20px;">GETARAN DI UDARA</div>
+          <svg width="350" height="150" viewBox="0 0 350 150">
+            <path id="b1-w1" d="M10 38 Q42 10 74 38 T138 38 T202 38 T266 38 T330 38" fill="none" stroke="#2563eb" stroke-width="7" stroke-linecap="round" />
+            <path id="b1-w2" d="M10 78 Q42 46 74 78 T138 78 T202 78 T266 78 T330 78" fill="none" stroke="#dc2626" stroke-width="8" stroke-linecap="round" />
+            <path id="b1-w3" d="M10 118 Q42 90 74 118 T138 118 T202 118 T266 118 T330 118" fill="none" stroke="#2563eb" stroke-width="7" stroke-linecap="round" />
+          </svg>
+          <div style="font-size:20px;font-weight:800;color:#475569;">Gelombang suara merambat</div>
+        </div>
+        <!-- Node 4: TELINGA -->
+        <div id="b1-n4" class="b1-flow-node" style="left:1068px;border-color:#111827;">
+          <svg width="100" height="112" viewBox="0 0 100 112">
+            <path d="M26 48 c0 -28 20 -38 38 -32 c20 6 24 30 10 52 c-8 14 -8 30 -24 32 c-14 2 -22 -10 -18 -20" fill="#fde68a" stroke="#111827" stroke-width="6" stroke-linecap="round" />
+            <path d="M40 48 c2 -14 18 -18 22 -4 c4 12 -8 24 -12 36" fill="none" stroke="#111827" stroke-width="5" stroke-linecap="round" />
+          </svg>
+          <div class="b1-flow-label">TELINGA</div>
+          <div class="b1-flow-sub">Menangkap</div>
+        </div>
+        <!-- Arrow 4->5 -->
+        <svg id="b1-a45" style="position:absolute;left:1312px;top:350px;opacity:0;" width="94" height="60" viewBox="0 0 94 60">
+          <line x1="6" y1="30" x2="66" y2="30" stroke="#16a34a" stroke-width="9" stroke-linecap="round" />
+          <polygon points="88,30 58,12 58,48" fill="#16a34a" />
+        </svg>
+        <!-- Node 5: OTAK PENERIMA -->
+        <div id="b1-n5" class="b1-flow-node" style="left:1410px;border-color:#16a34a;box-shadow:0 10px 0 #16a34a;">
+          <svg width="110" height="100" viewBox="0 0 110 100">
+            <path d="M28 60 c-14 -16 4 -38 24 -30 c12 -16 40 -8 40 16 c14 10 8 34 -10 34 c-8 14 -32 14 -42 0 c-16 4 -26 -10 -12 -20 z" fill="#4ade80" stroke="#111827" stroke-width="5" />
+          </svg>
+          <div class="b1-flow-label">OTAK</div>
+          <div class="b1-flow-sub" style="color:#16a34a;">Penerima</div>
+        </div>
+        <div id="b1-n5-badge" class="b1-badge green" style="position:absolute;left:1426px;top:174px;font-size:26px;padding:8px 22px;opacity:0;transform:rotate(5deg);">NYAMPE! &#10003;</div>
+      </div>
+
+    </div>
+
+    <!-- Consistent Minimal Mannequin Presenter (SVG, 7 poses used in Bagian 1) -->
+    <div id="b1-host-wrap">
+      <!-- Pose: wave -->
+      <img id="b1-pose-wave" class="b1-pose" src="assets/poses/pose-wave.png" alt="Host wave" />
+      <!-- Pose: palm_present -->
+      <img id="b1-pose-palm_present" class="b1-pose" src="assets/poses/pose-palm_present.png" alt="Host palm_present" />
+      <!-- Pose: think -->
+      <img id="b1-pose-think" class="b1-pose" src="assets/poses/pose-think.png" alt="Host think" />
+      <!-- Pose: explain_hands -->
+      <img id="b1-pose-explain_hands" class="b1-pose" src="assets/poses/pose-explain_hands.png" alt="Host explain_hands" />
+      <!-- Pose: point_side -->
+      <img id="b1-pose-point_side" class="b1-pose" src="assets/poses/pose-point_side.png" alt="Host point_side" />
+      <!-- Pose: point_up -->
+      <img id="b1-pose-point_up" class="b1-pose" src="assets/poses/pose-point_up.png" alt="Host point_up" />
+      <!-- Pose: thumbs_up -->
+      <img id="b1-pose-thumbs_up" class="b1-pose" src="assets/poses/pose-thumbs_up.png" alt="Host thumbs_up" />
+    </div>
+
+    <!-- Dynamic Subtitle Zone (2-4 word chunk karaoke) -->
+    <div id="b1-subtitle-zone"></div>
+
+    <!-- Progress Bar -->
+    <div class="b1-progress-track"><div id="b1-progress-fill"></div></div>
+  </div>
+
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var stage = document.getElementById("b1-stage");
+      var hostWrap = document.getElementById("b1-host-wrap");
+      var subZone = document.getElementById("b1-subtitle-zone");
+
+      // Progress bar (0 -> 9.41% of combined 677.11s)
+      tl.fromTo("#b1-progress-fill", { width: "0%" }, { width: "8.43%", duration: 63.72, ease: "none" }, 0);
+
+      // Helper: set stage variant cleanly and seek-safely at timestamp t
+      var stageStyles = {
+        whiteboard: { backgroundColor: "#ffffff", borderWidth: "0px", borderStyle: "solid", borderColor: "transparent", boxShadow: "0 24px 60px rgba(0, 0, 0, 0.55)" },
+        chalkboard: { backgroundColor: "#24304e", borderWidth: "18px", borderStyle: "solid", borderColor: "#7c4d2b", boxShadow: "inset 0 0 80px rgba(0, 0, 0, 0.4), 0 24px 60px rgba(0, 0, 0, 0.6)" },
+        dark: { backgroundColor: "#0a0a0c", borderWidth: "3px", borderStyle: "solid", borderColor: "#27272a", boxShadow: "0 24px 60px rgba(0, 0, 0, 0.65)" }
+      };
+      function setStage(t, mode) {
+        tl.set(stage, stageStyles[mode], t);
+      }
+
+      // Helper: show/hide scene at exact range
+      function showScene(id, start, end) {
+        gsap.set(id, { opacity: 0 });
+        tl.set(id, { opacity: 1 }, start);
+        tl.set(id, { opacity: 0 }, end);
+      }
+
+      // Helper: swap host pose & placement
+      var poseIds = ["wave", "palm_present", "think", "explain_hands", "point_side", "point_up", "thumbs_up"];
+      function setHost(t, pose, opts) {
+        opts = opts || {};
+        if (!pose) {
+          tl.set(hostWrap, { opacity: 0 }, t);
+          return;
+        }
+        tl.set(hostWrap, {
+          opacity: 1,
+          left: opts.left !== undefined ? opts.left : 70,
+          bottom: opts.bottom !== undefined ? opts.bottom : 120,
+          scale: opts.scale !== undefined ? opts.scale : 1,
+          scaleX: opts.mirror ? -(opts.scale || 1) : (opts.scale || 1)
+        }, t);
+        poseIds.forEach(function (p) {
+          tl.set("#b1-pose-" + p, { opacity: p === pose ? 1 : 0 }, t);
+        });
+        tl.fromTo(hostWrap, { y: 18 }, { y: 0, duration: 0.18, ease: "back.out(2)" }, t);
+      }
+
+      // Dynamic chunk karaoke subtitles mapped verbatim & pause-locked to bagian_01_real_vo.wav (0.00 - 63.72s)
+      var chunks = [
+        // Island 0 (0.00 - 0.90)
+        { s: 0.00, e: 0.90, w: ["HALO", "SEMUANYA."] },
+        // Island 1 (1.24 - 3.85)
+        { s: 1.24, e: 2.15, w: ["HARI", "INI", "KAMI"] },
+        { s: 2.15, e: 3.85, w: ["AKAN", "MENJELASKAN", "SEBUAH"] },
+        // Island 2 (4.15 - 5.90)
+        { s: 4.15, e: 4.88, w: ["TOPIK", "MENGENAI"] },
+        { s: 4.88, e: 5.90, w: ["MODEL", "TELEKOMUNIKASI."] },
+        // Island 3 (6.89 - 9.84, breath 8.71 - 8.93)
+        { s: 6.89, e: 7.68, w: ["SEBELUM", "MASUK", "KE"] },
+        { s: 7.68, e: 8.71, w: ["PENGENALAN", "DAN", "KONSEP"] },
+        { s: 8.93, e: 9.84, w: ["TELEKOMUNIKASI,"] },
+        // Island 4 (10.36 - 13.13)
+        { s: 10.36, e: 11.32, w: ["KITA", "PERLU", "MENGENAL"] },
+        { s: 11.32, e: 12.25, w: ["TERLEBIH", "DAHULU"] },
+        { s: 12.25, e: 13.13, w: ["APA", "ITU", "KOMUNIKASI."] },
+        // Island 5 (13.90 - 15.57)
+        { s: 13.90, e: 14.22, w: ["JADI,"] },
+        { s: 14.46, e: 15.57, w: ["APA", "SIH", "KOMUNIKASI", "ITU?"] },
+        // Island 6 (16.26 - 21.74)
+        { s: 16.26, e: 17.08, w: ["SEDERHANANYA,"] },
+        { s: 17.22, e: 18.56, w: ["KOMUNIKASI", "ADALAH", "CARA"] },
+        { s: 18.68, e: 19.72, w: ["UNTUK", "MENYAMPAIKAN"] },
+        { s: 19.97, e: 20.45, w: ["IDE,", "PESAN,"] },
+        { s: 20.76, e: 21.74, w: ["ATAU", "INFORMASI"] },
+        // Island 7 (22.08 - 24.17)
+        { s: 22.08, e: 22.95, w: ["YANG", "ADA", "DI", "PIKIRAN"] },
+        { s: 22.95, e: 24.17, w: ["SESEORANG", "KEPADA", "ORANG", "LAIN."] },
+        // Island 8 (24.89 - 26.71)
+        { s: 24.89, e: 25.95, w: ["PIHAK", "YANG", "MENYAMPAIKAN"] },
+        { s: 25.95, e: 26.71, w: ["DISEBUT", "SUMBER,"] },
+        // Island 9 (27.22 - 29.36)
+        { s: 27.22, e: 28.25, w: ["SEDANGKAN", "PIHAK", "YANG"] },
+        { s: 28.25, e: 29.36, w: ["MENERIMA", "DISEBUT", "PENERIMA."] },
+        // Island 10 (30.05 - 35.20)
+        { s: 30.05, e: 31.35, w: ["INTINYA,", "KOMUNIKASI", "ADALAH"] },
+        { s: 31.35, e: 32.70, w: ["PROSES", "MEMINDAHKAN"] },
+        { s: 32.88, e: 33.90, w: ["IDE", "ATAU", "PESAN"] },
+        { s: 33.90, e: 35.20, w: ["DARI", "SUMBER", "KE", "PENERIMA."] },
+        // Island 11 (35.71 - 37.16)
+        { s: 35.71, e: 37.16, w: ["DAN", "ITULAH", "TUJUAN", "UTAMANYA."] },
+        // Island 12 (38.63 - 41.19)
+        { s: 38.63, e: 39.88, w: ["MANUSIA", "MEMILIKI", "BEBERAPA"] },
+        { s: 39.88, e: 41.19, w: ["CARA", "UNTUK", "MELAKUKANNYA."] },
+        // Islands 13-14 (41.93 - 44.93)
+        { s: 41.93, e: 42.86, w: ["BISA", "LEWAT", "SUARA,"] },
+        { s: 43.37, e: 44.93, w: ["CONTOHNYA", "SAAT", "KITA", "BERCAKAP-CAKAP."] },
+        // Island 15 (45.85 - 47.90)
+        { s: 45.85, e: 46.80, w: ["LEWAT", "VISUAL,"] },
+        { s: 46.80, e: 47.90, w: ["SEPERTI", "BAHASA", "ISYARAT,"] },
+        // Island 16 (48.59 - 50.64)
+        { s: 48.59, e: 49.74, w: ["ATAU", "LEWAT", "TULISAN,"] },
+        { s: 49.99, e: 50.64, w: ["MISALNYA", "SURAT."] },
+        // Island 17 (51.26 - 54.62, start of bagian1-(2).mp3)
+        { s: 51.26, e: 52.26, w: ["SEBAGAI", "GAMBARAN,"] },
+        { s: 52.46, e: 53.45, w: ["COBA", "LIHAT", "WAKTU"] },
+        { s: 53.45, e: 54.62, w: ["KITA", "BERBICARA", "LANGSUNG."] },
+        // Island 18 (55.06 - 57.00)
+        { s: 55.06, e: 55.98, w: ["IDE", "DI", "OTAK", "SUMBER"] },
+        { s: 55.98, e: 57.00, w: ["KELUAR", "LEWAT", "MULUT,"] },
+        // Island 19 (57.44 - 58.97)
+        { s: 57.44, e: 58.97, w: ["BERUBAH", "MENJADI", "GETARAN", "DI", "UDARA,"] },
+        // Island 20 (59.56 - 63.38)
+        { s: 59.56, e: 60.65, w: ["LALU", "DITANGKAP", "TELINGA,"] },
+        { s: 60.65, e: 61.70, w: ["SAMPAI", "AKHIRNYA,"] },
+        { s: 61.94, e: 63.38, w: ["PESANNYA", "MASUK", "KE", "OTAK", "PENERIMA."] }
+      ];
+
+      chunks.forEach(function (c, idx) {
+        var div = document.createElement("div");
+        div.className = "b1-sub-chunk" + (c.hook ? " hook" : "");
+        div.id = "b1-sub-" + idx;
+        var wordEls = [];
+        c.w.forEach(function (word) {
+          var sp = document.createElement("span");
+          sp.className = "b1-word";
+          sp.textContent = word;
+          div.appendChild(sp);
+          wordEls.push(sp);
+        });
+        subZone.appendChild(div);
+
+        tl.set(div, { opacity: 1 }, c.s);
+        tl.set(div, { opacity: 0 }, c.e);
+        if (!c.hook) {
+          var step = (c.e - c.s) / wordEls.length;
+          wordEls.forEach(function (el, wi) {
+            var ws = c.s + wi * step;
+            var we = ws + step;
+            tl.set(el, { color: "#facc15", scale: 1.04 }, ws);
+            tl.set(el, { color: "#ffffff", scale: 1.0 }, we);
+          });
+        } else {
+          tl.fromTo(div, { scale: 0.85 }, { scale: 1, duration: 0.16, ease: "back.out(2.2)" }, c.s);
+        }
+      });
+
+      // === BEAT TIMELINE (synced to bagian_01_real_vo.wav 0.00 - 63.72s) ===
+      // B01-01 (0.00 - 1.23): Halo!
+      setStage(0, "chalkboard");
+      showScene("#b1-s01", 0, 1.23);
+      setHost(0, "wave", { left: 100, bottom: 150, scale: 1 });
+      tl.fromTo("#b1-halo-pill", { scale: 0.5, rotation: -12 }, { scale: 1, rotation: -3, duration: 0.28, ease: "back.out(2.4)" }, 0.05);
+
+      // B01-02 (1.23 - 6.86): Model Telekomunikasi
+      setStage(1.23, "chalkboard");
+      showScene("#b1-s02", 1.23, 6.86);
+      setHost(1.23, "palm_present", { left: 100, bottom: 150, scale: 1 });
+      tl.to("#b1-s02-underline", { strokeDashoffset: 0, duration: 0.65, ease: "power2.out" }, 1.6);
+      tl.fromTo("#b1-s02-tower", { scale: 0.5, y: 24 }, { scale: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, 2.1);
+      tl.fromTo("#b1-s02-waves", { opacity: 0.3, scale: 0.88, transformOrigin: "center" }, { opacity: 1, scale: 1.06, duration: 0.45, repeat: 6, yoyo: true, ease: "sine.inOut" }, 2.5);
+
+      // B01-03 (6.86 - 10.36): Meme Hold Up
+      setStage(6.86, "dark");
+      showScene("#b1-s03", 6.86, 10.36);
+      setHost(6.86, null);
+      tl.fromTo("#b1-s03-img", { scale: 0.94 }, { scale: 1.03, duration: 3.1, ease: "power1.out" }, 6.86);
+
+      // B01-04 (10.36 - 13.89): Komunikasi
+      setStage(10.36, "whiteboard");
+      showScene("#b1-s04", 10.36, 13.89);
+      setHost(10.36, "point_up", { left: 100, bottom: 140, scale: 0.96 });
+      tl.fromTo("#b1-s04-bub1", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "back.out(2)" }, 10.55);
+      tl.fromTo("#b1-s04-bub2", { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "back.out(2)" }, 10.8);
+      tl.fromTo("#b1-s04-line", { strokeDashoffset: 130 }, { strokeDashoffset: 0, duration: 0.55, ease: "power2.out" }, 11.1);
+
+      // B01-05 (13.89 - 16.23): Jadi, apa sih komunikasi itu?
+      setStage(13.89, "whiteboard");
+      showScene("#b1-s05", 13.89, 16.23);
+      setHost(13.89, "think", { left: 110, bottom: 140, scale: 0.98 });
+      tl.fromTo(["#b1-q1", "#b1-q2", "#b1-q3"], { y: -18, scale: 0.6 }, { y: 0, scale: 1, duration: 0.28, stagger: 0.14, ease: "back.out(2.5)" }, 13.95);
+
+      // B01-06 (16.23 - 19.96): Ide
+      setStage(16.23, "whiteboard");
+      showScene("#b1-s06", 16.23, 19.96);
+      setHost(16.23, "explain_hands", { left: 100, bottom: 140, scale: 0.98 });
+      tl.fromTo("#b1-s06-bulb", { scale: 0.6 }, { scale: 1, duration: 0.35, ease: "back.out(2.2)" }, 16.3);
+      tl.fromTo("#b1-s06-rays", { opacity: 0.3, scale: 0.85, transformOrigin: "center" }, { opacity: 1, scale: 1.08, duration: 0.35, repeat: 5, yoyo: true }, 16.7);
+
+      // B01-07 (19.96 - 22.63): Pesan, informasi di pikiran
+      setStage(19.96, "whiteboard");
+      showScene("#b1-s07", 19.96, 22.63);
+      setHost(19.96, "explain_hands", { left: 90, bottom: 140, scale: 0.92 });
+      tl.fromTo(["#b1-s07-p1", "#b1-s07-p2", "#b1-s07-p3"], { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.28, stagger: 0.32, ease: "back.out(2)" }, 20.02);
+
+      // B01-08 (22.63 - 24.89): kepada orang lain
+      setStage(22.63, "whiteboard");
+      showScene("#b1-s08", 22.63, 24.89);
+      setHost(22.63, "point_side", { left: 90, bottom: 140, scale: 0.94 });
+      tl.to("#b1-s08-arc", { strokeDashoffset: 0, duration: 0.65, ease: "power2.out" }, 22.7);
+      tl.fromTo("#b1-s08-msg", { scale: 0.4, opacity: 0, transformOrigin: "center" }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 23.0);
+
+      // B01-09 & B01-10 (24.89 - 30.06): Sumber vs Penerima
+      setStage(24.89, "whiteboard");
+      showScene("#b1-s09", 24.89, 30.06);
+      setHost(24.89, "point_side", { left: 60, bottom: 135, scale: 0.86 });
+      tl.fromTo("#b1-s09-left", { x: -30, scale: 0.95 }, { x: 0, scale: 1, duration: 0.35, ease: "back.out(2)" }, 24.95);
+      // At 27.22s highlight Penerima (unmirrored!)
+      setHost(27.22, "point_up", { left: 1545, bottom: 135, scale: 0.86 });
+      tl.to("#b1-s09-left", { opacity: 0.45, scale: 0.96, duration: 0.25 }, 27.22);
+      tl.to("#b1-s10-right", { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 27.22);
+      tl.to("#b1-s09-left", { opacity: 1, scale: 1, duration: 0.3 }, 28.70);
+
+      // B01-11 (30.06 - 35.20): Sumber -> Penerima envelope slide
+      setStage(30.06, "whiteboard");
+      showScene("#b1-s11", 30.06, 35.20);
+      setHost(30.06, null);
+      tl.fromTo("#b1-s11-env", { x: 0 }, { x: 460, duration: 3.1, ease: "power2.inOut" }, 30.80);
+      tl.fromTo("#b1-s11-rx", { scale: 1 }, { scale: 1.06, duration: 0.2, yoyo: true, repeat: 1, ease: "power2.out" }, 33.90);
+
+      // B01-12 (35.20 - 38.63): Meme Roll Safe ("Dan itulah tujuan utamanya.") + small thumbs_up corner
+      setStage(35.20, "dark");
+      showScene("#b1-s12", 35.20, 38.63);
+      setHost(35.20, "thumbs_up", { left: 1580, bottom: 150, scale: 0.72 });
+      tl.fromTo("#b1-s12-img", { scale: 0.94 }, { scale: 1.03, duration: 3.0, ease: "power1.out" }, 35.20);
+
+      // B01-13 (38.63 - 41.93): 3 Cara Komunikasi (chalkboard)
+      setStage(38.63, "chalkboard");
+      showScene("#b1-s13", 38.63, 41.93);
+      setHost(38.63, "point_up", { left: 95, bottom: 150, scale: 0.95 });
+      tl.fromTo(["#b1-s13-b1", "#b1-s13-b2", "#b1-s13-b3"], { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, stagger: 0.25, ease: "back.out(2.2)" }, 38.80);
+
+      // B01-14..16 (41.93 - 51.26): 3 Columns Suara | Visual | Tulisan
+      setStage(41.93, "whiteboard");
+      showScene("#b1-s14", 41.93, 51.26);
+      setHost(41.93, null);
+      tl.fromTo("#b1-c1", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "back.out(2)" }, 41.98);
+      tl.fromTo("#b1-c2", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "back.out(2)" }, 45.85);
+      tl.fromTo("#b1-c3", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "back.out(2)" }, 48.59);
+      tl.fromTo("#b1-c3-stamp", { scale: 2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2.8)" }, 49.99);
+
+      // B01-17 (51.26 - 55.06): Meme Spongebob Imagination (palm_present left!)
+      setStage(51.26, "dark");
+      showScene("#b1-s17", 51.26, 55.06);
+      setHost(51.26, "palm_present", { left: 55, bottom: 155, scale: 0.72 });
+      tl.fromTo("#b1-s17-img", { scale: 0.95 }, { scale: 1.03, duration: 3.4, ease: "power1.out" }, 51.26);
+
+      // B01-18..20 (55.06 - 63.72): Sequence Otak -> Mulut -> Getaran Udara -> Telinga -> Otak
+      setStage(55.06, "whiteboard");
+      showScene("#b1-s18", 55.06, 63.72);
+      setHost(55.06, null);
+      // B01-18: Otak & Mulut (55.06 - 57.00)
+      tl.fromTo("#b1-n1", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.30, ease: "back.out(2.2)" }, 55.10);
+      tl.to("#b1-a12", { opacity: 1, duration: 0.22 }, 55.90);
+      tl.fromTo("#b1-n2", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.30, ease: "back.out(2.2)" }, 56.05);
+      // B01-19: Getaran di udara (57.44 - 58.97)
+      tl.fromTo("#b1-n3", { scaleX: 0.3, opacity: 0, transformOrigin: "left center" }, { scaleX: 1, opacity: 1, duration: 0.42, ease: "power2.out" }, 57.44);
+      tl.fromTo(["#b1-w1", "#b1-w2", "#b1-w3"], { x: -16 }, { x: 16, duration: 0.42, repeat: 9, yoyo: true, ease: "sine.inOut" }, 57.52);
+      // B01-20: Telinga -> Otak penerima (59.56 - 63.72)
+      tl.fromTo("#b1-n4", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.30, ease: "back.out(2.2)" }, 59.56);
+      tl.to("#b1-a45", { opacity: 1, duration: 0.22 }, 61.75);
+      tl.fromTo("#b1-n5", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.34, ease: "back.out(2.4)" }, 61.94);
+      tl.fromTo("#b1-n5-badge", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.30, ease: "back.out(2.5)" }, 62.35);
+      setHost(62.10, "explain_hands", { left: 70, bottom: 130, scale: 0.78 });
+
+      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["bagian-01"] = tl;
+    })();
+  </script>
+</template>

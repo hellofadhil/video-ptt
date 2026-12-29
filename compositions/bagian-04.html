@@ -1,0 +1,576 @@
+<template>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #b4-root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #000000;
+      font-family: "Roboto", "Segoe UI", sans-serif;
+      color: #ffffff;
+    }
+
+    .b4-topbar {
+      position: absolute;
+      top: 14px;
+      left: 110px;
+      right: 110px;
+      height: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 40;
+      pointer-events: none;
+    }
+    .b4-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #e5e7eb;
+    }
+    .b4-chip-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #dc2626;
+      display: inline-block;
+    }
+    .b4-chip-right {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #9ca3af;
+      text-transform: uppercase;
+    }
+
+    .b4-stage {
+      position: absolute;
+      left: 110px;
+      top: 52px;
+      width: 1700px;
+      height: 786px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #24304e;
+      border: 18px solid #7c4d2b;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      z-index: 2;
+    }
+    .b4-scene {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .b4-display {
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      line-height: 1.06;
+    }
+    .b4-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 26px;
+      border-radius: 12px;
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #ffffff;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.18);
+      text-align: center;
+    }
+    .b4-badge.red { background: #dc2626; }
+    .b4-badge.blue { background: #2563eb; }
+    .b4-badge.green { background: #16a34a; }
+    .b4-badge.dark { background: #111827; }
+    .b4-badge.amber { background: #f59e0b; color: #111827; }
+
+    .b4-meme-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #09090b;
+      padding: 20px;
+      gap: 14px;
+    }
+    .b4-meme-caption {
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-size: 40px;
+      font-weight: 900;
+      color: #111827;
+      background: #ffffff;
+      padding: 10px 36px;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .b4-meme-caption.accent {
+      background: #dc2626;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+    .b4-meme-img {
+      height: 560px;
+      width: auto;
+      max-width: 1400px;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 5px solid #ffffff;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      display: block;
+    }
+
+    #b4-host-wrap {
+      position: absolute;
+      left: 70px;
+      bottom: 120px;
+      width: 360px;
+      height: 420px;
+      z-index: 25;
+      pointer-events: none;
+      opacity: 0;
+      transform-origin: center bottom;
+    }
+    .b4-pose {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      object-fit: contain;
+      object-position: center bottom;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
+    }
+
+    #b4-subtitle-zone {
+      position: absolute;
+      left: 110px;
+      right: 110px;
+      top: 864px;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 35;
+      pointer-events: none;
+    }
+    .b4-sub-chunk {
+      position: absolute;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      opacity: 0;
+      text-align: center;
+    }
+    .b4-word {
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-size: 56px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #ffffff;
+      -webkit-text-stroke: 3.5px #000000;
+      paint-order: stroke fill;
+      text-shadow: 0 6px 14px rgba(0, 0, 0, 0.9);
+      line-height: 1.08;
+      display: inline-block;
+      transform-origin: center bottom;
+    }
+    .b4-sub-chunk.hook .b4-word {
+      font-size: 86px;
+      color: #facc15;
+    }
+
+    .b4-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 10px;
+      background: #1f2937;
+      z-index: 50;
+    }
+    #b4-progress-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 34.55%;
+      background: #dc2626;
+    }
+  </style>
+
+  <div id="b4-root" data-composition-id="bagian-04" data-start="0" data-duration="72.49" data-width="1920" data-height="1080">
+    <div class="b4-topbar" data-layout-ignore="true">
+      <div class="b4-chip" data-layout-ignore="true"><span class="b4-chip-dot"></span>BAGIAN 04 &middot; DARI KOMUNIKASI BIASA MENUJU TELEKOMUNIKASI</div>
+      <div class="b4-chip-right" data-layout-ignore="true">YEHEZKIEL CHRISTIAN A. L. T.</div>
+    </div>
+
+    <div id="b4-stage" class="b4-stage">
+
+      <!-- B04-01: Chapter card Faktor Jarak (0.00 - 4.16) -->
+      <div id="b4-s01" class="b4-scene clip" data-start="0" data-duration="4.16">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-left:180px;gap:22px;">
+          <div style="font-size:28px;font-weight:800;color:#93c5fd;letter-spacing:0.16em;text-transform:uppercase;">BAGIAN 04</div>
+          <div class="b4-display" style="font-size:96px;color:#ffffff;">FAKTOR <span style="color:#facc15;">JARAK</span></div>
+          <svg width="620" height="32" viewBox="0 0 620 32">
+            <path d="M20 18 Q310 4 600 16" fill="none" stroke="#dc2626" stroke-width="11" stroke-linecap="round" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- B04-02: Manusia menyebar ke wilayah geografis luas (4.16 - 9.20) -->
+      <div id="b4-s02" class="b4-scene clip" data-start="4.16" data-duration="5.04">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-left:180px;gap:24px;">
+          <div class="b4-badge blue" style="font-size:32px;">POPULASI MENYEBAR LUAS</div>
+          <svg width="780" height="360" viewBox="0 0 780 360">
+            <circle cx="390" cy="180" r="154" fill="#dbeafe" stroke="#111827" stroke-width="9" />
+            <ellipse cx="390" cy="180" rx="154" ry="62" fill="none" stroke="#2563eb" stroke-width="5" stroke-dasharray="12 10" />
+            <ellipse cx="390" cy="180" rx="68" ry="154" fill="none" stroke="#2563eb" stroke-width="5" stroke-dasharray="12 10" />
+            <!-- Pins -->
+            <circle cx="290" cy="126" r="16" fill="#dc2626" stroke="#111827" stroke-width="4" />
+            <circle cx="490" cy="118" r="16" fill="#16a34a" stroke="#111827" stroke-width="4" />
+            <circle cx="330" cy="242" r="16" fill="#f59e0b" stroke="#111827" stroke-width="4" />
+            <circle cx="510" cy="236" r="16" fill="#2563eb" stroke="#111827" stroke-width="4" />
+            <!-- Connecting arcs -->
+            <path d="M290 126 Q390 48 490 118" fill="none" stroke="#dc2626" stroke-width="6" stroke-dasharray="10 8" />
+            <path d="M330 242 Q420 280 510 236" fill="none" stroke="#dc2626" stroke-width="6" stroke-dasharray="10 8" />
+            <path d="M290 126 Q280 190 330 242" fill="none" stroke="#dc2626" stroke-width="6" stroke-dasharray="10 8" />
+          </svg>
+          <div style="font-size:32px;font-weight:800;color:#334155;">Butuh komunikasi jarak jauh!</div>
+        </div>
+      </div>
+
+      <!-- B04-03: Meme Mr. Worldwide (9.20 - 12.90) -->
+      <div id="b4-s03" class="b4-scene clip" data-start="9.20" data-duration="3.70">
+        <div class="b4-meme-wrap">
+          <div class="b4-meme-caption">Asal Istilah: TELEKOMUNIKASI</div>
+          <img id="b4-s03-img" class="b4-meme-img" src="assets/memes/meme_mr_worldwide.jpg" alt="Mr. Worldwide meme" />
+        </div>
+      </div>
+
+      <!-- B04-04: Split TELE (Jauh) vs PARA (Dekat/Paralel) (12.90 - 27.44) -->
+      <div id="b4-s04" class="b4-scene clip" data-start="12.90" data-duration="14.54">
+        <div style="position:absolute;top:46px;left:0;right:0;text-align:center;">
+          <div class="b4-display" style="font-size:54px;color:#111827;">ASAL KATA DARI <span style="color:#dc2626;">BAHASA YUNANI</span></div>
+        </div>
+        <svg style="position:absolute;inset:0;width:100%;height:100%;">
+          <line x1="850" y1="150" x2="850" y2="700" stroke="#dc2626" stroke-width="7" stroke-dasharray="18 14" stroke-linecap="round" />
+        </svg>
+        <!-- Left: TELE -->
+        <div id="b4-tele" style="position:absolute;left:130px;top:170px;width:620px;height:510px;background:#fef2f2;border:7px solid #dc2626;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;box-shadow:0 14px 0 #dc2626;">
+          <div class="b4-display" style="font-size:108px;color:#dc2626;">TELE</div>
+          <div class="b4-badge red" style="font-size:36px;">ARTINYA: JAUH</div>
+          <svg width="360" height="44" viewBox="0 0 360 44">
+            <circle cx="24" cy="22" r="14" fill="#dc2626" />
+            <line x1="42" y1="22" x2="318" y2="22" stroke="#dc2626" stroke-width="8" stroke-dasharray="16 12" />
+            <circle cx="336" cy="22" r="14" fill="#dc2626" />
+          </svg>
+          <div style="font-size:28px;font-weight:800;color:#7f1d1d;">Tele + Komunikasi = Jarak Jauh</div>
+        </div>
+        <!-- Right: PARA -->
+        <div id="b4-para" style="position:absolute;left:950px;top:170px;width:620px;height:510px;background:#eff6ff;border:7px solid #2563eb;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;box-shadow:0 14px 0 #2563eb;opacity:0.2;">
+          <div class="b4-display" style="font-size:108px;color:#2563eb;">PARA</div>
+          <div class="b4-badge blue" style="font-size:32px;">DEKAT / BERSEBELAHAN</div>
+          <svg width="240" height="60" viewBox="0 0 240 60">
+            <line x1="20" y1="16" x2="220" y2="16" stroke="#2563eb" stroke-width="10" stroke-linecap="round" />
+            <line x1="20" y1="44" x2="220" y2="44" stroke="#2563eb" stroke-width="10" stroke-linecap="round" />
+          </svg>
+          <div style="font-size:28px;font-weight:800;color:#1e3a8a;">Contoh: Kata <strong>PARALEL</strong></div>
+        </div>
+      </div>
+
+      <!-- B04-05: Definisi Sempit (27.44 - 45.38) -->
+      <div id="b4-s05" class="b4-scene clip" data-start="27.44" data-duration="17.94">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-left:180px;gap:26px;">
+          <div class="b4-badge amber" style="font-size:36px;">PENGERTIAN SEMPIT</div>
+          <div style="background:#f8fafc;border:6px solid #111827;border-radius:26px;padding:38px 60px;max-width:1180px;text-align:center;box-shadow:0 12px 0 #111827;">
+            <div style="display:flex;align-items:center;justify-content:center;gap:28px;margin-bottom:18px;color:#111827;">
+              <span style="font-size:64px;">&#128100;</span>
+              <svg width="240" height="44" viewBox="0 0 240 44">
+                <line x1="22" y1="22" x2="218" y2="22" stroke="#dc2626" stroke-width="8" stroke-dasharray="14 10" stroke-linecap="round" />
+                <polygon points="4,22 30,8 30,36" fill="#dc2626" />
+                <polygon points="236,22 210,8 210,36" fill="#dc2626" />
+              </svg>
+              <span style="font-size:64px;">&#128100;</span>
+            </div>
+            <div style="font-size:36px;font-weight:800;color:#111827;line-height:1.3;">
+              Komunikasi <span style="color:#dc2626;">antarmanusia</span> pada jarak di luar jangkauan indera langsung
+            </div>
+          </div>
+          <div id="b4-sempit-note" class="b4-badge red" style="font-size:28px;opacity:0;">TERBATAS: HANYA MANUSIA!</div>
+        </div>
+      </div>
+
+      <!-- B04-06: Era Modern M2M — Robot, Sensor, Drone (45.38 - 55.72) -->
+      <div id="b4-s06" class="b4-scene clip" data-start="45.38" data-duration="10.34">
+        <div style="position:absolute;top:52px;left:0;right:0;text-align:center;">
+          <div class="b4-display" style="font-size:54px;color:#111827;">ERA MODERN: <span style="color:#2563eb;">MESIN KE MESIN (M2M)</span></div>
+        </div>
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:48px;padding-top:70px;">
+          <div id="b4-m1" style="width:360px;height:380px;background:#eff6ff;border:6px solid #2563eb;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;box-shadow:0 12px 0 #2563eb;">
+            <div style="font-size:108px;">&#129302;</div>
+            <div class="b4-badge blue" style="font-size:30px;">ROBOT</div>
+          </div>
+          <div id="b4-m2" style="width:360px;height:380px;background:#f0fdf4;border:6px solid #16a34a;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;box-shadow:0 12px 0 #16a34a;">
+            <div style="font-size:108px;">&#128225;</div>
+            <div class="b4-badge green" style="font-size:30px;">SENSOR</div>
+          </div>
+          <div id="b4-m3" style="width:360px;height:380px;background:#fef2f2;border:6px solid #dc2626;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;box-shadow:0 12px 0 #dc2626;">
+            <div style="font-size:108px;">&#128641;</div>
+            <div class="b4-badge red" style="font-size:30px;">DRONE</div>
+          </div>
+        </div>
+        <div style="position:absolute;bottom:70px;left:0;right:0;text-align:center;font-size:32px;font-weight:800;color:#334155;">Saling berkomunikasi agar tetap sinkron &amp; harmonis</div>
+      </div>
+
+      <!-- B04-10: Meme Robot + Manusia Handshake (55.72 - 61.70) -->
+      <div id="b4-s10" class="b4-scene clip" data-start="55.72" data-duration="5.98">
+        <div class="b4-meme-wrap">
+          <div class="b4-meme-caption accent" style="background:#2563eb;">KOMUNIKASI ANTAR MESIN &amp; MANUSIA</div>
+          <div style="position:relative;display:inline-block;">
+            <img id="b4-s10-img" class="b4-meme-img" src="assets/memes/meme_robot_taking_over.jpg" alt="Robot handshake meme" />
+            <div style="position:absolute;left:28px;top:24px;background:#2563eb;color:#ffffff;padding:6px 20px;border-radius:10px;font-family:'Montserrat',sans-serif;font-size:26px;font-weight:900;border:3px solid #ffffff;">ROBOT / M2M</div>
+            <div style="position:absolute;right:28px;top:24px;background:#16a34a;color:#ffffff;padding:6px 20px;border-radius:10px;font-family:'Montserrat',sans-serif;font-size:26px;font-weight:900;border:3px solid #ffffff;">MANUSIA</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B04-12: Meme Drake Sempit vs Luas (61.70 - 65.98) -->
+      <div id="b4-s12" class="b4-scene clip" data-start="61.70" data-duration="4.28">
+        <div class="b4-meme-wrap" style="background:#111827;">
+          <!-- Drake image is 564x705 (ratio 4:5), rendered at height 680px -> width 544px -->
+          <div style="position:relative;width:544px;height:680px;border-radius:14px;overflow:hidden;border:6px solid #ffffff;box-shadow:0 20px 50px rgba(0,0,0,0.7);">
+            <img src="assets/memes/meme_drake_narrow_vs_broad.jpg" alt="Drake meme narrow vs broad" style="width:100%;height:100%;object-fit:cover;display:block;" />
+            <!-- Top right white box (Drake rejects narrow) -->
+            <div style="position:absolute;left:278px;top:16px;width:254px;height:308px;display:flex;align-items:center;justify-content:center;padding:18px;text-align:center;">
+              <div style="font-family:'Montserrat','Arial Black',sans-serif;font-size:30px;font-weight:900;color:#111827;line-height:1.18;">Hanya antar manusia<br /><span style="color:#dc2626;font-size:24px;">(Sempit)</span></div>
+            </div>
+            <!-- Bottom right white box (Drake approves broad) -->
+            <div style="position:absolute;left:278px;top:356px;width:254px;height:308px;display:flex;align-items:center;justify-content:center;padding:18px;text-align:center;">
+              <div style="font-family:'Montserrat','Arial Black',sans-serif;font-size:30px;font-weight:900;color:#111827;line-height:1.18;">Manusia + Mesin + Alat Bantu<br /><span style="color:#16a34a;font-size:24px;">(Luas!)</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B04-13: Definisi Luas Telekomunikasi (65.98 - 72.49, chalkboard) -->
+      <div id="b4-s13" class="b4-scene clip" data-start="65.98" data-duration="6.51">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-left:180px;padding-right:80px;gap:28px;text-align:center;">
+          <div class="b4-badge green" style="font-size:28px;">DEFINISI LUAS TELEKOMUNIKASI</div>
+          <div style="font-size:44px;font-weight:800;color:#ffffff;line-height:1.25;max-width:1180px;">
+            Komunikasi dari <span style="color:#facc15;">sumber</span> ke <span style="color:#4ade80;">penerima</span> pada jarak relatif jauh menggunakan <span style="color:#f87171;">alat bantu</span>.
+          </div>
+          <div style="display:flex;align-items:center;gap:24px;margin-top:10px;">
+            <div class="b4-badge blue" style="font-size:28px;">SUMBER</div>
+            <svg width="240" height="50" viewBox="0 0 240 50">
+              <line x1="8" y1="25" x2="206" y2="25" stroke="#facc15" stroke-width="10" stroke-dasharray="18 12" />
+              <polygon points="234,25 198,8 198,42" fill="#facc15" />
+            </svg>
+            <div class="b4-badge red" style="font-size:28px;">ALAT BANTU</div>
+            <svg width="240" height="50" viewBox="0 0 240 50">
+              <line x1="8" y1="25" x2="206" y2="25" stroke="#4ade80" stroke-width="10" stroke-dasharray="18 12" />
+              <polygon points="234,25 198,8 198,42" fill="#4ade80" />
+            </svg>
+            <div class="b4-badge green" style="font-size:28px;">PENERIMA</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Mannequin Host -->
+    <div id="b4-host-wrap">
+      <img id="b4-pose-palm_present" class="b4-pose" src="assets/poses/pose-palm_present.png" alt="Host palm_present" />
+      <img id="b4-pose-explain_hands" class="b4-pose" src="assets/poses/pose-explain_hands.png" alt="Host explain_hands" />
+      <img id="b4-pose-think" class="b4-pose" src="assets/poses/pose-think.png" alt="Host think" />
+      <img id="b4-pose-thumbs_up" class="b4-pose" src="assets/poses/pose-thumbs_up.png" alt="Host thumbs_up" />
+      <img id="b4-pose-point_up" class="b4-pose" src="assets/poses/pose-point_up.png" alt="Host point_up" />
+    </div>
+
+    <div id="b4-subtitle-zone"></div>
+    <div class="b4-progress-track"><div id="b4-progress-fill"></div></div>
+  </div>
+
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var stage = document.getElementById("b4-stage");
+      var hostWrap = document.getElementById("b4-host-wrap");
+      var subZone = document.getElementById("b4-subtitle-zone");
+
+      // Progress bar (33.53% -> 44.40% over 72.49s)
+      tl.fromTo("#b4-progress-fill", { width: "37.13%" }, { width: "46.72%", duration: 72.49, ease: "none" }, 0);
+
+      var stageStyles = {
+        whiteboard: { backgroundColor: "#ffffff", borderWidth: "0px", borderStyle: "solid", borderColor: "transparent" },
+        chalkboard: { backgroundColor: "#24304e", borderWidth: "18px", borderStyle: "solid", borderColor: "#7c4d2b" },
+        dark: { backgroundColor: "#0a0a0c", borderWidth: "3px", borderStyle: "solid", borderColor: "#27272a" }
+      };
+      function setStage(t, mode) { tl.set(stage, stageStyles[mode], t); }
+      function showScene(id, s, e) { gsap.set(id, { opacity: 0 }); tl.set(id, { opacity: 1 }, s); tl.set(id, { opacity: 0 }, e); }
+
+      var poseIds = ["palm_present", "explain_hands", "think", "thumbs_up", "point_up"];
+      function setHost(t, pose, opts) {
+        opts = opts || {};
+        if (!pose) { tl.set(hostWrap, { opacity: 0 }, t); return; }
+        tl.set(hostWrap, {
+          opacity: 1,
+          left: opts.left !== undefined ? opts.left : 85,
+          bottom: opts.bottom !== undefined ? opts.bottom : 140,
+          scale: opts.scale !== undefined ? opts.scale : 0.92
+        }, t);
+        poseIds.forEach(function (p) { tl.set("#b4-pose-" + p, { opacity: p === pose ? 1 : 0 }, t); });
+        tl.fromTo(hostWrap, { y: 16 }, { y: 0, duration: 0.16, ease: "back.out(2)" }, t);
+      }
+
+      var chunks = [
+        // S1: 1.37 - 3.77
+        { s: 1.37, e: 2.22, w: ["SELANJUTNYA,"] },
+        { s: 2.22, e: 3.06, w: ["KITA", "MASUK", "KE"] },
+        { s: 3.06, e: 3.77, w: ["FAKTOR", "JARAK."] },
+        // S2: 4.16 - 8.69
+        { s: 4.16, e: 5.56, w: ["SEIRING", "JUMLAH", "MANUSIA"] },
+        { s: 5.56, e: 6.38, w: ["YANG", "TERUS", "BERTAMBAH"] },
+        { s: 6.38, e: 7.00, w: ["DAN", "MENYEBAR", "KE"] },
+        { s: 7.00, e: 8.69, w: ["WILAYAH", "GEOGRAFIS", "YANG", "LUAS,"] },
+        // S3: 9.20 - 11.96
+        { s: 9.20, e: 10.22, w: ["MUNCUL", "KEBUTUHAN", "UNTUK"] },
+        { s: 10.22, e: 11.12, w: ["MELAKUKAN", "KOMUNIKASI"] },
+        { s: 11.12, e: 11.96, w: ["JARAK", "JAUH."] },
+        // S4: 12.90 - 15.62
+        { s: 12.90, e: 14.15, w: ["DARI", "SINILAH", "ISTILAH"] },
+        { s: 14.15, e: 15.62, w: ["TELEKOMUNIKASI", "BERASAL."] },
+        // S5: 16.23 - 19.17
+        { s: 16.23, e: 17.21, w: ["KATA", "TELE", "DIAMBIL"] },
+        { s: 17.21, e: 18.33, w: ["DARI", "BAHASA", "YUNANI"] },
+        { s: 18.33, e: 19.17, w: ["YANG", "ARTINYA", "JAUH,"] },
+        // S6: 19.81 - 23.34
+        { s: 19.81, e: 20.92, w: ["BERLAWANAN", "DENGAN", "KATA"] },
+        { s: 20.92, e: 21.82, w: ["PARA", "YANG", "BERARTI"] },
+        { s: 21.82, e: 23.34, w: ["DEKAT", "ATAU", "BERSEBELAHAN,"] },
+        // S7: 23.89 - 26.38
+        { s: 23.89, e: 24.67, w: ["SEPERTI", "YANG", "KITA"] },
+        { s: 24.67, e: 25.67, w: ["KENAL", "PADA", "KATA"] },
+        { s: 25.67, e: 26.38, w: ["PARALEL."] },
+        // S8: 27.44 - 28.16
+        { s: 27.44, e: 28.16, w: ["SECARA", "SEMPIT,"] },
+        // S9: 28.46 - 36.01 (real VO adds "TEKNIK" before "TELEKOMUNIKASI")
+        { s: 28.46, e: 29.82, w: ["TEKNIK", "TELEKOMUNIKASI"] },
+        { s: 29.82, e: 30.80, w: ["MEMANG", "DIARTIKAN"] },
+        { s: 30.80, e: 32.16, w: ["SEBAGAI", "KOMUNIKASI"] },
+        { s: 32.16, e: 33.15, w: ["ANTAR", "MANUSIA"] },
+        { s: 33.15, e: 33.82, w: ["PADA", "JARAK", "YANG"] },
+        { s: 33.82, e: 34.70, w: ["SUDAH", "TIDAK", "DAPAT"] },
+        { s: 34.70, e: 36.01, w: ["DIJANGKAU", "OLEH", "INDERA"] },
+        // S10: 36.60 - 39.09
+        { s: 36.60, e: 37.85, w: ["MAUPUN", "ALAT", "KOMUNIKASI"] },
+        { s: 37.85, e: 39.09, w: ["MANUSIA", "SECARA", "LANGSUNG."] },
+        // S11: 39.92 - 44.21
+        { s: 39.92, e: 41.28, w: ["PENGERTIAN", "INI", "DISEBUT"] },
+        { s: 41.28, e: 42.58, w: ["SEMPIT", "KARENA", "PELAKUNYA"] },
+        { s: 42.58, e: 44.21, w: ["HANYA", "DIBATASI", "PADA", "MANUSIA."] },
+        // S12: 45.38 - 47.00
+        { s: 45.38, e: 46.30, w: ["PADAHAL", "DI", "ERA"] },
+        { s: 46.30, e: 47.00, w: ["MODERN", "INI,"] },
+        // S13: 47.51 - 50.01
+        { s: 47.51, e: 48.76, w: ["KOMUNIKASI", "TIDAK", "HANYA"] },
+        { s: 48.76, e: 50.01, w: ["TERJADI", "ANTAR", "MANUSIA,"] },
+        // S14: 50.46 - 53.36
+        { s: 50.46, e: 51.48, w: ["TETAPI", "JUGA", "ANTAR"] },
+        { s: 51.48, e: 52.20, w: ["MESIN", "KE", "MESIN,"] },
+        { s: 52.20, e: 53.36, w: ["SEPERTI", "ANTARA", "ROBOT,"] },
+        // S15: 53.76 - 60.25
+        { s: 53.76, e: 54.30, w: ["SENSOR,"] },
+        { s: 54.30, e: 55.72, w: ["MAUPUN", "SEKUMPULAN", "DRONE"] },
+        { s: 55.72, e: 56.65, w: ["YANG", "PERLU", "SALING"] },
+        { s: 56.82, e: 58.85, w: ["BERKOMUNIKASI", "AGAR", "PERGERAKANNYA"] },
+        { s: 58.85, e: 60.25, w: ["TETAP", "SINKRON", "DAN", "HARMONIS."] },
+        // S16: 61.70 - 62.57
+        { s: 61.70, e: 62.57, w: ["OLEH", "KARENA", "ITU,"] },
+        // S17: 62.97 - 69.59
+        { s: 62.97, e: 63.74, w: ["SECARA", "LUAS,"] },
+        { s: 63.74, e: 65.98, w: ["TELEKOMUNIKASI", "DAPAT", "DIDEFINISIKAN"] },
+        { s: 65.98, e: 67.48, w: ["SEBAGAI", "KOMUNIKASI", "DARI"] },
+        { s: 67.48, e: 68.53, w: ["SUMBER", "KE", "PENERIMA"] },
+        { s: 68.53, e: 69.59, w: ["DENGAN", "JARAK", "RELATIF"] },
+        // S18: 70.18 - 71.91
+        { s: 70.18, e: 71.91, w: ["JAUH", "MENGGUNAKAN", "ALAT", "BANTU."] }
+      ];
+
+      chunks.forEach(function (c, idx) {
+        var div = document.createElement("div");
+        div.className = "b4-sub-chunk" + (c.hook ? " hook" : "");
+        var wordEls = [];
+        c.w.forEach(function (word) {
+          var sp = document.createElement("span");
+          sp.className = "b4-word";
+          sp.textContent = word;
+          div.appendChild(sp);
+          wordEls.push(sp);
+        });
+        subZone.appendChild(div);
+        tl.set(div, { opacity: 1 }, c.s);
+        tl.set(div, { opacity: 0 }, c.e);
+        if (!c.hook) {
+          var step = (c.e - c.s) / wordEls.length;
+          wordEls.forEach(function (el, wi) {
+            var ws = c.s + wi * step;
+            tl.set(el, { color: "#facc15", scale: 1.04 }, ws);
+            tl.set(el, { color: "#ffffff", scale: 1.0 }, ws + step);
+          });
+        } else {
+          tl.fromTo(div, { scale: 0.85 }, { scale: 1, duration: 0.16, ease: "back.out(2.2)" }, c.s);
+        }
+      });
+
+      // Timeline
+      setStage(0, "chalkboard"); showScene("#b4-s01", 0, 4.16); setHost(0, "palm_present", { left: 95, bottom: 150, scale: 0.94 });
+      setStage(4.16, "whiteboard"); showScene("#b4-s02", 4.16, 9.20); setHost(4.16, "explain_hands");
+      setStage(9.20, "dark"); showScene("#b4-s03", 9.20, 12.90); setHost(9.20, "thumbs_up", { left: 1580, bottom: 155, scale: 0.72 });
+      tl.fromTo("#b4-s03-img", { scale: 0.95 }, { scale: 1.04, duration: 3.5, ease: "power1.out" }, 9.20);
+
+      setStage(12.90, "whiteboard"); showScene("#b4-s04", 12.90, 27.44); setHost(12.90, null);
+      tl.fromTo("#b4-tele", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "back.out(2)" }, 13.10);
+      tl.to("#b4-para", { opacity: 1, duration: 0.35, ease: "back.out(2)" }, 19.81);
+
+      setStage(27.44, "whiteboard"); showScene("#b4-s05", 27.44, 45.38); setHost(27.44, "think");
+      tl.fromTo("#b4-sempit-note", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2.2)" }, 39.92);
+
+      setStage(45.38, "whiteboard"); showScene("#b4-s06", 45.38, 55.72); setHost(45.38, null);
+      tl.fromTo(["#b4-m1", "#b4-m2", "#b4-m3"], { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, stagger: 0.35, ease: "back.out(2)" }, 45.75);
+      tl.to("#b4-m1", { scale: 1.07, duration: 0.16, yoyo: true, repeat: 1, ease: "power2.out" }, 52.85);
+      tl.to("#b4-m2", { scale: 1.07, duration: 0.16, yoyo: true, repeat: 1, ease: "power2.out" }, 53.76);
+      tl.to("#b4-m3", { scale: 1.07, duration: 0.16, yoyo: true, repeat: 1, ease: "power2.out" }, 55.10);
+
+      setStage(55.72, "dark"); showScene("#b4-s10", 55.72, 61.70); setHost(55.72, null);
+      tl.fromTo("#b4-s10-img", { scale: 0.95 }, { scale: 1.03, duration: 5.7, ease: "power1.out" }, 55.72);
+
+      setStage(61.70, "dark"); showScene("#b4-s12", 61.70, 65.98); setHost(61.70, "point_up", { left: 1580, bottom: 155, scale: 0.72 });
+
+      setStage(65.98, "chalkboard"); showScene("#b4-s13", 65.98, 72.49); setHost(65.98, "thumbs_up", { left: 95, bottom: 150, scale: 0.94 });
+
+      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["bagian-04"] = tl;
+    })();
+  </script>
+</template>

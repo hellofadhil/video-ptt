@@ -1,0 +1,813 @@
+<template>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #b3-root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #000000;
+      font-family: "Roboto", "Segoe UI", sans-serif;
+      color: #ffffff;
+    }
+
+    .b3-topbar {
+      position: absolute;
+      top: 14px;
+      left: 110px;
+      right: 110px;
+      height: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 40;
+      pointer-events: none;
+    }
+    .b3-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #e5e7eb;
+    }
+    .b3-chip-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #dc2626;
+      display: inline-block;
+    }
+    .b3-chip-right {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #9ca3af;
+      text-transform: uppercase;
+    }
+
+    .b3-stage {
+      position: absolute;
+      left: 110px;
+      top: 52px;
+      width: 1700px;
+      height: 786px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      z-index: 2;
+    }
+    .b3-scene {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .b3-display {
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      line-height: 1.06;
+    }
+    .b3-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 26px;
+      border-radius: 12px;
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #ffffff;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.18);
+      text-align: center;
+    }
+    .b3-badge.red { background: #dc2626; }
+    .b3-badge.blue { background: #2563eb; }
+    .b3-badge.green { background: #16a34a; }
+    .b3-badge.dark { background: #111827; }
+    .b3-badge.amber { background: #f59e0b; color: #111827; }
+    .b3-badge.purple { background: #7c3aed; }
+
+    .b3-meme-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #09090b;
+      padding: 20px;
+      gap: 14px;
+    }
+    .b3-meme-caption {
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-size: 40px;
+      font-weight: 900;
+      color: #111827;
+      background: #ffffff;
+      padding: 10px 36px;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .b3-meme-caption.accent {
+      background: #dc2626;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+    .b3-meme-img {
+      height: 560px;
+      width: auto;
+      max-width: 1400px;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 5px solid #ffffff;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      display: block;
+    }
+
+    .b3-q-card {
+      position: absolute;
+      width: 680px;
+      height: 220px;
+      background: #f8fafc;
+      border: 6px solid #111827;
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      padding: 24px 32px;
+      gap: 26px;
+      box-shadow: 0 10px 0 #111827;
+      opacity: 0;
+    }
+    .b3-q-num {
+      width: 88px;
+      height: 88px;
+      border-radius: 20px;
+      background: #dc2626;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-size: 48px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .b3-pat-card {
+      position: absolute;
+      width: 490px;
+      height: 250px;
+      background: #f8fafc;
+      border: 5px solid #111827;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      box-shadow: 0 9px 0 #111827;
+      opacity: 0;
+    }
+
+    .b3-sp-tag {
+      position: absolute;
+      background: #facc15;
+      color: #111827;
+      border: 4px solid #111827;
+      border-radius: 10px;
+      padding: 4px 18px;
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-size: 26px;
+      font-weight: 900;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    #b3-host-wrap {
+      position: absolute;
+      left: 70px;
+      bottom: 120px;
+      width: 360px;
+      height: 420px;
+      z-index: 25;
+      pointer-events: none;
+      opacity: 0;
+      transform-origin: center bottom;
+    }
+    .b3-pose {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      object-fit: contain;
+      object-position: center bottom;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
+    }
+
+    #b3-subtitle-zone {
+      position: absolute;
+      left: 110px;
+      right: 110px;
+      top: 864px;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 35;
+      pointer-events: none;
+    }
+    .b3-sub-chunk {
+      position: absolute;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      opacity: 0;
+      text-align: center;
+    }
+    .b3-word {
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-size: 56px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #ffffff;
+      -webkit-text-stroke: 3.5px #000000;
+      paint-order: stroke fill;
+      text-shadow: 0 6px 14px rgba(0, 0, 0, 0.9);
+      line-height: 1.08;
+      display: inline-block;
+      transform-origin: center bottom;
+    }
+    .b3-sub-chunk.hook .b3-word {
+      font-size: 86px;
+      color: #facc15;
+    }
+
+    .b3-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 10px;
+      background: #1f2937;
+      z-index: 50;
+    }
+    #b3-progress-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 41.42%;
+      background: #dc2626;
+    }
+  </style>
+
+  <div id="b3-root" data-composition-id="bagian-03" data-start="0" data-duration="100.39" data-width="1920" data-height="1080">
+    <div class="b3-topbar" data-layout-ignore="true">
+      <div class="b3-chip" data-layout-ignore="true"><span class="b3-chip-dot"></span>BAGIAN 03 &middot; KOMPLEKSITAS &amp; ENAM POLA KOMUNIKASI</div>
+      <div class="b3-chip-right" data-layout-ignore="true">DHIKA PRATION</div>
+    </div>
+
+    <div id="b3-stage" class="b3-stage">
+
+      <!-- B03-00: Title Card (0.00 - 3.25) -->
+      <div id="b3-s00" class="b3-scene clip" data-start="0" data-duration="3.25" style="background:#24304e;border:18px solid #7c4d2b;box-shadow:inset 0 0 80px rgba(0,0,0,0.4);">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-left:200px;padding-right:80px;text-align:center;gap:22px;">
+          <div class="b3-badge red" style="font-size:28px;letter-spacing:0.12em;">BAGIAN 03</div>
+          <div class="b3-display" style="font-size:74px;color:#ffffff;line-height:1.12;">KOMPLEKSITAS &amp;<br /><span style="color:#facc15;">ENAM POLA KOMUNIKASI</span></div>
+          <svg width="780" height="30" viewBox="0 0 780 30">
+            <path id="b3-s00-line" d="M20 18 Q390 4 760 16" fill="none" stroke="#dc2626" stroke-width="11" stroke-linecap="round" stroke-dasharray="760" stroke-dashoffset="760" />
+          </svg>
+          <div style="font-size:30px;font-weight:800;color:#cbd5e1;letter-spacing:0.08em;text-transform:uppercase;">DHIKA PRATION</div>
+        </div>
+      </div>
+
+      <!-- B03-01: 2 orang tatap muka sederhana (3.25 - 7.35) -->
+      <div id="b3-s01" class="b3-scene clip" data-start="3.25" data-duration="4.10">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-left:180px;gap:24px;">
+          <div class="b3-badge green" style="font-size:34px;">2 ORANG TATAP MUKA = SEDERHANA</div>
+          <div style="display:flex;align-items:center;gap:48px;">
+            <svg width="160" height="190" viewBox="0 0 160 190">
+              <circle cx="80" cy="54" r="34" fill="#2563eb" stroke="#111827" stroke-width="7" />
+              <path d="M24 176 c0 -44 24 -70 56 -70 s56 26 56 70 z" fill="#2563eb" stroke="#111827" stroke-width="7" />
+            </svg>
+            <svg width="260" height="80" viewBox="0 0 260 80">
+              <line x1="20" y1="40" x2="220" y2="40" stroke="#16a34a" stroke-width="10" stroke-linecap="round" />
+              <polygon points="248,40 212,18 212,62" fill="#16a34a" />
+              <polygon points="12,40 48,18 48,62" fill="#16a34a" />
+            </svg>
+            <svg width="160" height="190" viewBox="0 0 160 190">
+              <circle cx="80" cy="54" r="34" fill="#16a34a" stroke="#111827" stroke-width="7" />
+              <path d="M24 176 c0 -44 24 -70 56 -70 s56 26 56 70 z" fill="#16a34a" stroke="#111827" stroke-width="7" />
+            </svg>
+          </div>
+          <div style="font-size:30px;font-weight:800;color:#475569;">Tapi gimana kalau di dunia nyata?</div>
+        </div>
+      </div>
+
+      <!-- B03-02: Meme Charlie Day Conspiracy (7.35 - 11.20) -->
+      <div id="b3-s02" class="b3-scene clip" data-start="7.35" data-duration="3.85">
+        <div class="b3-meme-wrap">
+          <div class="b3-meme-caption accent">DI DUNIA NYATA: JAUH LEBIH KOMPLEKS!</div>
+          <img id="b3-s02-img" class="b3-meme-img" src="assets/memes/meme_charlie_day_conspiracy.jpg" alt="Charlie Day conspiracy meme" />
+        </div>
+      </div>
+
+      <!-- B03-03..06: 4 Pertanyaan Utama (11.20 - 23.95) -->
+      <div id="b3-s03" class="b3-scene clip" data-start="11.20" data-duration="12.75">
+        <div style="position:absolute;top:50px;left:0;right:0;text-align:center;">
+          <div class="b3-display" style="font-size:56px;color:#111827;"><span style="color:#dc2626;">4 PERTANYAAN</span> KOMPLEKSITAS</div>
+        </div>
+        <div id="b3-q1" class="b3-q-card" style="left:140px;top:160px;">
+          <div class="b3-q-num">1</div>
+          <div>
+            <div class="b3-display" style="font-size:34px;color:#111827;">BERAPA BANYAK?</div>
+            <div style="font-size:26px;font-weight:700;color:#475569;margin-top:6px;">Jumlah sumber &amp; penerima</div>
+          </div>
+        </div>
+        <div id="b3-q2" class="b3-q-card" style="left:880px;top:160px;">
+          <div class="b3-q-num" style="background:#2563eb;">2</div>
+          <div>
+            <div class="b3-display" style="font-size:34px;color:#111827;">SEBERAPA JAUH?</div>
+            <div style="font-size:26px;font-weight:700;color:#475569;margin-top:6px;">Jarak pengirim ke tujuan</div>
+          </div>
+        </div>
+        <div id="b3-q3" class="b3-q-card" style="left:140px;top:430px;">
+          <div class="b3-q-num" style="background:#f59e0b;color:#111827;">3</div>
+          <div>
+            <div class="b3-display" style="font-size:34px;color:#111827;">SEBERAPA RUMIT?</div>
+            <div style="font-size:26px;font-weight:700;color:#475569;margin-top:6px;">Jenis &amp; kompleksitas informasi</div>
+          </div>
+        </div>
+        <div id="b3-q4" class="b3-q-card" style="left:880px;top:430px;">
+          <div class="b3-q-num" style="background:#16a34a;">4</div>
+          <div>
+            <div class="b3-display" style="font-size:34px;color:#111827;">MEDIA APA?</div>
+            <div style="font-size:26px;font-weight:700;color:#475569;margin-top:6px;">Saluran pengiriman pesan</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B03-07: Overview 6 Pola Komunikasi (23.95 - 39.15) -->
+      <div id="b3-s07" class="b3-scene clip" data-start="23.95" data-duration="15.20">
+        <div style="position:absolute;top:42px;left:0;right:0;text-align:center;">
+          <div class="b3-display" style="font-size:56px;color:#111827;"><span style="color:#dc2626;">6 POLA</span> KOMUNIKASI</div>
+        </div>
+        <!-- Row 1 -->
+        <div id="b3-p1" class="b3-pat-card" style="left:65px;top:155px;border-color:#2563eb;box-shadow:0 9px 0 #2563eb;">
+          <div class="b3-badge blue" style="font-size:24px;">1. SATU KE SATU</div>
+          <svg width="260" height="100" viewBox="0 0 260 100">
+            <circle cx="50" cy="50" r="24" fill="#2563eb" stroke="#111827" stroke-width="5" />
+            <line x1="78" y1="50" x2="174" y2="50" stroke="#dc2626" stroke-width="7" />
+            <polygon points="184,50 162,38 162,62" fill="#dc2626" />
+            <circle cx="210" cy="50" r="24" fill="#16a34a" stroke="#111827" stroke-width="5" />
+          </svg>
+        </div>
+        <div id="b3-p2" class="b3-pat-card" style="left:605px;top:155px;">
+          <div class="b3-badge amber" style="font-size:24px;">2. SATU KE BEBERAPA</div>
+          <svg width="260" height="110" viewBox="0 0 260 110">
+            <circle cx="48" cy="55" r="22" fill="#2563eb" stroke="#111827" stroke-width="5" />
+            <line x1="72" y1="48" x2="184" y2="22" stroke="#dc2626" stroke-width="5" />
+            <line x1="72" y1="55" x2="184" y2="55" stroke="#dc2626" stroke-width="5" />
+            <line x1="72" y1="62" x2="184" y2="88" stroke="#dc2626" stroke-width="5" />
+            <circle cx="208" cy="22" r="16" fill="#16a34a" stroke="#111827" stroke-width="4" />
+            <circle cx="208" cy="55" r="16" fill="#16a34a" stroke="#111827" stroke-width="4" />
+            <circle cx="208" cy="88" r="16" fill="#16a34a" stroke="#111827" stroke-width="4" />
+          </svg>
+        </div>
+        <div id="b3-p3" class="b3-pat-card" style="left:1145px;top:155px;border-color:#dc2626;box-shadow:0 9px 0 #dc2626;">
+          <div class="b3-badge red" style="font-size:24px;">3. SATU KE SEMUA</div>
+          <svg width="260" height="110" viewBox="0 0 260 110">
+            <circle cx="46" cy="55" r="22" fill="#dc2626" stroke="#111827" stroke-width="5" />
+            <line x1="70" y1="44" x2="184" y2="16" stroke="#dc2626" stroke-width="4" />
+            <line x1="70" y1="50" x2="184" y2="42" stroke="#dc2626" stroke-width="4" />
+            <line x1="70" y1="60" x2="184" y2="68" stroke="#dc2626" stroke-width="4" />
+            <line x1="70" y1="66" x2="184" y2="94" stroke="#dc2626" stroke-width="4" />
+            <circle cx="206" cy="16" r="11" fill="#16a34a" stroke="#111827" stroke-width="3" />
+            <circle cx="206" cy="42" r="11" fill="#16a34a" stroke="#111827" stroke-width="3" />
+            <circle cx="206" cy="68" r="11" fill="#16a34a" stroke="#111827" stroke-width="3" />
+            <circle cx="206" cy="94" r="11" fill="#16a34a" stroke="#111827" stroke-width="3" />
+            <circle cx="236" cy="28" r="11" fill="#16a34a" stroke="#111827" stroke-width="3" />
+            <circle cx="236" cy="55" r="11" fill="#16a34a" stroke="#111827" stroke-width="3" />
+            <circle cx="236" cy="82" r="11" fill="#16a34a" stroke="#111827" stroke-width="3" />
+          </svg>
+        </div>
+        <!-- Row 2 -->
+        <div id="b3-p4" class="b3-pat-card" style="left:65px;top:450px;">
+          <div class="b3-badge dark" style="font-size:24px;">4. BEBERAPA KE SATU</div>
+          <svg width="260" height="110" viewBox="0 0 260 110">
+            <circle cx="52" cy="22" r="16" fill="#2563eb" stroke="#111827" stroke-width="4" />
+            <circle cx="52" cy="55" r="16" fill="#2563eb" stroke="#111827" stroke-width="4" />
+            <circle cx="52" cy="88" r="16" fill="#2563eb" stroke="#111827" stroke-width="4" />
+            <line x1="72" y1="22" x2="184" y2="48" stroke="#111827" stroke-width="5" />
+            <line x1="72" y1="55" x2="184" y2="55" stroke="#111827" stroke-width="5" />
+            <line x1="72" y1="88" x2="184" y2="62" stroke="#111827" stroke-width="5" />
+            <circle cx="212" cy="55" r="24" fill="#16a34a" stroke="#111827" stroke-width="5" />
+          </svg>
+        </div>
+        <div id="b3-p5" class="b3-pat-card" style="left:605px;top:450px;">
+          <div class="b3-badge purple" style="font-size:22px;">5. BEBERAPA KE BEBERAPA</div>
+          <svg width="260" height="110" viewBox="0 0 260 110">
+            <circle cx="52" cy="30" r="17" fill="#7c3aed" stroke="#111827" stroke-width="4" />
+            <circle cx="52" cy="80" r="17" fill="#7c3aed" stroke="#111827" stroke-width="4" />
+            <line x1="72" y1="30" x2="188" y2="30" stroke="#7c3aed" stroke-width="5" />
+            <line x1="72" y1="30" x2="188" y2="80" stroke="#7c3aed" stroke-width="4" />
+            <line x1="72" y1="80" x2="188" y2="30" stroke="#7c3aed" stroke-width="4" />
+            <line x1="72" y1="80" x2="188" y2="80" stroke="#7c3aed" stroke-width="5" />
+            <circle cx="208" cy="30" r="17" fill="#16a34a" stroke="#111827" stroke-width="4" />
+            <circle cx="208" cy="80" r="17" fill="#16a34a" stroke="#111827" stroke-width="4" />
+          </svg>
+        </div>
+        <div id="b3-p6" class="b3-pat-card" style="left:1145px;top:450px;border-color:#16a34a;box-shadow:0 9px 0 #16a34a;">
+          <div class="b3-badge green" style="font-size:24px;">6. SEMUA KE SEMUA</div>
+          <svg width="220" height="110" viewBox="0 0 220 110">
+            <line x1="60" y1="24" x2="160" y2="24" stroke="#16a34a" stroke-width="5" />
+            <line x1="60" y1="24" x2="60" y2="86" stroke="#16a34a" stroke-width="5" />
+            <line x1="60" y1="24" x2="160" y2="86" stroke="#16a34a" stroke-width="5" />
+            <line x1="160" y1="24" x2="60" y2="86" stroke="#16a34a" stroke-width="5" />
+            <line x1="160" y1="24" x2="160" y2="86" stroke="#16a34a" stroke-width="5" />
+            <line x1="60" y1="86" x2="160" y2="86" stroke="#16a34a" stroke-width="5" />
+            <circle cx="60" cy="24" r="16" fill="#2563eb" stroke="#111827" stroke-width="4" />
+            <circle cx="160" cy="24" r="16" fill="#dc2626" stroke="#111827" stroke-width="4" />
+            <circle cx="60" cy="86" r="16" fill="#f59e0b" stroke="#111827" stroke-width="4" />
+            <circle cx="160" cy="86" r="16" fill="#16a34a" stroke="#111827" stroke-width="4" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- B03-08: Pola 1: 1 ke 1 (39.15 - 45.00) -->
+      <div id="b3-s08" class="b3-scene clip" data-start="39.15" data-duration="5.85">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-left:180px;gap:30px;">
+          <div class="b3-badge blue" style="font-size:40px;">1. SATU KE SATU</div>
+          <div style="display:flex;align-items:center;gap:40px;">
+            <div style="background:#eff6ff;border:6px solid #2563eb;border-radius:26px;padding:34px 48px;text-align:center;box-shadow:0 10px 0 #2563eb;">
+              <div style="font-size:74px;">&#128222;</div>
+              <div class="b3-display" style="font-size:28px;color:#1e3a8a;margin-top:8px;">PEMANGGIL</div>
+            </div>
+            <svg width="260" height="70" viewBox="0 0 260 70">
+              <line x1="16" y1="35" x2="220" y2="35" stroke="#dc2626" stroke-width="11" stroke-dasharray="18 12" />
+              <polygon points="248,35 212,14 212,56" fill="#dc2626" />
+            </svg>
+            <div style="background:#f0fdf4;border:6px solid #16a34a;border-radius:26px;padding:34px 48px;text-align:center;box-shadow:0 10px 0 #16a34a;">
+              <div style="font-size:74px;">&#128241;</div>
+              <div class="b3-display" style="font-size:28px;color:#14532d;margin-top:8px;">PENERIMA</div>
+            </div>
+          </div>
+          <div style="font-size:34px;font-weight:800;color:#334155;">Contoh: Percakapan telepon pribadi</div>
+        </div>
+      </div>
+
+      <!-- B03-09: Pola 2: 1 ke Beberapa (45.00 - 50.65) -->
+      <div id="b3-s09" class="b3-scene clip" data-start="45.00" data-duration="5.65">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-left:180px;gap:28px;">
+          <div class="b3-badge amber" style="font-size:40px;">2. SATU KE BEBERAPA</div>
+          <div style="display:flex;align-items:center;gap:42px;">
+            <div style="background:#fff7ed;border:6px solid #f59e0b;border-radius:26px;padding:34px 44px;text-align:center;box-shadow:0 10px 0 #d97706;">
+              <div style="font-size:70px;">&#128104;&#8205;&#128188;</div>
+              <div class="b3-display" style="font-size:28px;color:#92400e;margin-top:8px;">KETUA TIM</div>
+            </div>
+            <svg width="200" height="240" viewBox="0 0 200 240">
+              <line x1="10" y1="120" x2="176" y2="38" stroke="#dc2626" stroke-width="8" stroke-linecap="round" />
+              <line x1="10" y1="120" x2="176" y2="120" stroke="#dc2626" stroke-width="8" stroke-linecap="round" />
+              <line x1="10" y1="120" x2="176" y2="202" stroke="#dc2626" stroke-width="8" stroke-linecap="round" />
+            </svg>
+            <div style="display:flex;flex-direction:column;gap:18px;">
+              <div class="b3-badge blue" style="font-size:28px;padding:12px 34px;">ANGGOTA 1</div>
+              <div class="b3-badge green" style="font-size:28px;padding:12px 34px;">ANGGOTA 2</div>
+              <div class="b3-badge dark" style="font-size:28px;padding:12px 34px;">ANGGOTA 3</div>
+            </div>
+          </div>
+          <div style="font-size:32px;font-weight:800;color:#334155;">Ketua tim memberi arahan ke beberapa anggota</div>
+        </div>
+      </div>
+
+      <!-- B03-11: Meme Squidward Megaphone — 1 ke Semua (50.65 - 59.40) -->
+      <div id="b3-s11" class="b3-scene clip" data-start="50.65" data-duration="8.75">
+        <div class="b3-meme-wrap">
+          <div class="b3-meme-caption accent">3. SATU KE SEMUA: DOSEN PAKAI PENGERAS SUARA!</div>
+          <img id="b3-s11-img" class="b3-meme-img" src="assets/memes/meme_lecture_megaphone_sleep.jpg" alt="Squidward megaphone meme" />
+        </div>
+      </div>
+
+      <!-- B03-12: Siaran Radio & TV (59.40 - 66.55) -->
+      <div id="b3-s12" class="b3-scene clip" data-start="59.40" data-duration="7.15">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;">
+          <div class="b3-badge red" style="font-size:36px;">SIARAN RADIO &amp; TELEVISI (BROADCAST)</div>
+          <div style="display:flex;align-items:center;gap:64px;">
+            <svg width="210" height="240" viewBox="0 0 210 240">
+              <path d="M55 215 L105 58 L155 215" fill="none" stroke="#111827" stroke-width="10" stroke-linejoin="round" />
+              <line x1="72" y1="168" x2="138" y2="168" stroke="#111827" stroke-width="8" />
+              <circle cx="105" cy="52" r="14" fill="#dc2626" stroke="#111827" stroke-width="5" />
+              <path d="M68 28 A 48 48 0 0 0 68 82" fill="none" stroke="#dc2626" stroke-width="8" stroke-linecap="round" />
+              <path d="M142 28 A 48 48 0 0 1 142 82" fill="none" stroke="#dc2626" stroke-width="8" stroke-linecap="round" />
+              <path d="M40 12 A 76 76 0 0 0 40 98" fill="none" stroke="#2563eb" stroke-width="8" stroke-linecap="round" />
+              <path d="M170 12 A 76 76 0 0 1 170 98" fill="none" stroke="#2563eb" stroke-width="8" stroke-linecap="round" />
+            </svg>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;">
+              <div style="background:#f8fafc;border:5px solid #111827;border-radius:18px;padding:18px 26px;font-size:48px;text-align:center;">&#128251;</div>
+              <div style="background:#f8fafc;border:5px solid #111827;border-radius:18px;padding:18px 26px;font-size:48px;text-align:center;">&#128250;</div>
+              <div style="background:#f8fafc;border:5px solid #111827;border-radius:18px;padding:18px 26px;font-size:48px;text-align:center;">&#128250;</div>
+              <div style="background:#f8fafc;border:5px solid #111827;border-radius:18px;padding:18px 26px;font-size:48px;text-align:center;">&#128251;</div>
+              <div style="background:#f8fafc;border:5px solid #111827;border-radius:18px;padding:18px 26px;font-size:48px;text-align:center;">&#128250;</div>
+              <div style="background:#f8fafc;border:5px solid #111827;border-radius:18px;padding:18px 26px;font-size:48px;text-align:center;">&#128251;</div>
+            </div>
+          </div>
+          <div style="font-size:32px;font-weight:800;color:#334155;">Dipancarkan serentak ke banyak penonton sekaligus</div>
+        </div>
+      </div>
+
+      <!-- B03-13: Beberapa ke Satu (66.55 - 74.95) -->
+      <div id="b3-s13" class="b3-scene clip" data-start="66.55" data-duration="8.40">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;">
+          <div class="b3-badge dark" style="font-size:40px;">4. BEBERAPA KE SATU</div>
+          <div style="display:flex;align-items:center;gap:42px;">
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              <div class="b3-badge blue" style="font-size:24px;">LAPORAN A</div>
+              <div class="b3-badge blue" style="font-size:24px;">LAPORAN B</div>
+              <div class="b3-badge blue" style="font-size:24px;">LAPORAN C</div>
+              <div class="b3-badge blue" style="font-size:24px;">LAPORAN D</div>
+            </div>
+            <svg width="220" height="280" viewBox="0 0 220 280">
+              <line x1="10" y1="32" x2="200" y2="140" stroke="#111827" stroke-width="8" />
+              <line x1="10" y1="104" x2="200" y2="140" stroke="#111827" stroke-width="8" />
+              <line x1="10" y1="176" x2="200" y2="140" stroke="#111827" stroke-width="8" />
+              <line x1="10" y1="248" x2="200" y2="140" stroke="#111827" stroke-width="8" />
+            </svg>
+            <div style="background:#f0fdf4;border:6px solid #16a34a;border-radius:26px;padding:42px 54px;text-align:center;box-shadow:0 12px 0 #16a34a;">
+              <div style="font-size:76px;">&#128421;&#65039;</div>
+              <div class="b3-display" style="font-size:32px;color:#14532d;margin-top:8px;">PUSAT DATA</div>
+            </div>
+          </div>
+          <div style="font-size:32px;font-weight:800;color:#334155;">Banyak laporan dikirim menuju satu pusat data</div>
+        </div>
+      </div>
+
+      <!-- B03-14: Beberapa ke Beberapa (74.95 - 81.30) -->
+      <div id="b3-s14" class="b3-scene clip" data-start="74.95" data-duration="6.35">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;">
+          <div class="b3-badge purple" style="font-size:38px;">5. BEBERAPA KE BEBERAPA</div>
+          <div style="display:flex;align-items:center;gap:28px;">
+            <div style="background:#f5f3ff;border:6px solid #7c3aed;border-radius:26px;padding:34px 48px;display:flex;flex-direction:column;gap:16px;box-shadow:0 10px 0 #7c3aed;">
+              <div class="b3-display" style="font-size:30px;color:#5b21b6;text-align:center;">KELOMPOK A</div>
+              <div style="display:flex;gap:18px;font-size:48px;color:#111827;">&#128100; &#128100; &#128100;</div>
+            </div>
+            <svg width="240" height="160" viewBox="0 0 240 160">
+              <line x1="12" y1="36" x2="228" y2="36" stroke="#7c3aed" stroke-width="8" />
+              <line x1="12" y1="36" x2="228" y2="124" stroke="#dc2626" stroke-width="7" stroke-dasharray="14 10" />
+              <line x1="12" y1="124" x2="228" y2="36" stroke="#dc2626" stroke-width="7" stroke-dasharray="14 10" />
+              <line x1="12" y1="124" x2="228" y2="124" stroke="#7c3aed" stroke-width="8" />
+            </svg>
+            <div style="background:#f0fdf4;border:6px solid #16a34a;border-radius:26px;padding:34px 48px;display:flex;flex-direction:column;gap:16px;box-shadow:0 10px 0 #16a34a;">
+              <div class="b3-display" style="font-size:30px;color:#14532d;text-align:center;">KELOMPOK B</div>
+              <div style="display:flex;gap:18px;font-size:48px;color:#111827;">&#128100; &#128100; &#128100;</div>
+            </div>
+          </div>
+          <div style="font-size:32px;font-weight:800;color:#334155;">Diskusi antar beberapa kelompok kerja</div>
+        </div>
+      </div>
+
+      <!-- B03-17: Meme Spiderman Pointing — Semua ke Semua (81.30 - 90.05) -->
+      <div id="b3-s17" class="b3-scene clip" data-start="81.30" data-duration="8.75">
+        <div class="b3-meme-wrap">
+          <div class="b3-meme-caption accent" style="background:#16a34a;">6. SEMUA KE SEMUA (BANYAK KE BANYAK!)</div>
+          <div style="position:relative;display:inline-block;">
+            <img id="b3-s17-img" class="b3-meme-img" style="height:560px;" src="assets/memes/meme_spiderman_pointing_group.jpg" alt="Three Spider-Man pointing meme" />
+            <div class="b3-sp-tag" style="left:58px;top:62px;">AKU</div>
+            <div class="b3-sp-tag" style="left:238px;top:24px;background:#60a5fa;">KAMU</div>
+            <div class="b3-sp-tag" style="right:48px;top:88px;background:#f87171;color:#ffffff;">DIA</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B03-18: Grup Obrolan Daring & Rapat Interaktif (90.05 - 100.39) -->
+      <div id="b3-s18" class="b3-scene clip" data-start="90.05" data-duration="10.34">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-left:180px;gap:28px;">
+          <div class="b3-badge green" style="font-size:34px;">CONTOH SEHARI-HARI</div>
+          <div style="display:flex;gap:36px;">
+            <div style="background:#f0fdf4;border:6px solid #16a34a;border-radius:26px;padding:38px 52px;text-align:center;box-shadow:0 12px 0 #16a34a;">
+              <div style="font-size:76px;">&#128172;</div>
+              <div class="b3-display" style="font-size:34px;color:#14532d;margin-top:12px;">GRUP OBROLAN<br />DARING</div>
+            </div>
+            <div style="background:#eff6ff;border:6px solid #2563eb;border-radius:26px;padding:38px 52px;text-align:center;box-shadow:0 12px 0 #2563eb;">
+              <div style="font-size:76px;">&#128187;</div>
+              <div class="b3-display" style="font-size:34px;color:#1e3a8a;margin-top:12px;">SESI RAPAT<br />INTERAKTIF</div>
+            </div>
+          </div>
+          <div style="font-size:30px;font-weight:800;color:#334155;">Semua pihak bisa kirim &amp; terima pesan bersamaan!</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Mannequin Host -->
+    <div id="b3-host-wrap">
+      <img id="b3-pose-explain_hands" class="b3-pose" src="assets/poses/pose-explain_hands.png" alt="Host explain_hands" />
+      <img id="b3-pose-point_up" class="b3-pose" src="assets/poses/pose-point_up.png" alt="Host point_up" />
+      <img id="b3-pose-shock" class="b3-pose" src="assets/poses/pose-shock.png" alt="Host shock" />
+      <img id="b3-pose-thumbs_up" class="b3-pose" src="assets/poses/pose-thumbs_up.png" alt="Host thumbs_up" />
+    </div>
+
+    <div id="b3-subtitle-zone"></div>
+    <div class="b3-progress-track"><div id="b3-progress-fill"></div></div>
+  </div>
+
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var stage = document.getElementById("b3-stage");
+      var hostWrap = document.getElementById("b3-host-wrap");
+      var subZone = document.getElementById("b3-subtitle-zone");
+
+      // Progress bar (24.92% -> 38.78% of total 723.96s VO)
+      tl.fromTo("#b3-progress-fill", { width: "23.86%" }, { width: "37.13%", duration: 100.39, ease: "none" }, 0);
+
+      var stageStyles = {
+        whiteboard: { backgroundColor: "#ffffff", borderWidth: "0px", borderStyle: "solid", borderColor: "transparent" },
+        dark: { backgroundColor: "#0a0a0c", borderWidth: "3px", borderStyle: "solid", borderColor: "#27272a" }
+      };
+      function setStage(t, mode) { tl.set(stage, stageStyles[mode], t); }
+      function showScene(id, s, e) { gsap.set(id, { opacity: 0 }); tl.set(id, { opacity: 1 }, s); tl.set(id, { opacity: 0 }, e); }
+
+      var poseIds = ["explain_hands", "point_up", "shock", "thumbs_up"];
+      function setHost(t, pose, opts) {
+        opts = opts || {};
+        if (!pose) { tl.set(hostWrap, { opacity: 0 }, t); return; }
+        tl.set(hostWrap, {
+          opacity: 1,
+          left: opts.left !== undefined ? opts.left : 80,
+          bottom: opts.bottom !== undefined ? opts.bottom : 140,
+          scale: opts.scale !== undefined ? opts.scale : 0.92
+        }, t);
+        poseIds.forEach(function (p) { tl.set("#b3-pose-" + p, { opacity: p === pose ? 1 : 0 }, t); });
+        tl.fromTo(hostWrap, { y: 16 }, { y: 0, duration: 0.16, ease: "back.out(2)" }, t);
+      }
+
+      // Dynamic chunk karaoke subtitles mapped verbatim to bagian_03_real_vo.wav (0.00 - 100.39s)
+      var chunks = [
+        // Island 0 (0.35 - 2.95): Title intro
+        { s: 0.35, e: 1.50, w: ["KOMPLEKSITAS", "DAN"] },
+        { s: 1.50, e: 2.95, w: ["ENAM", "POLA", "KOMUNIKASI."] },
+        // Islands 1-2 (3.25 - 6.75)
+        { s: 3.25, e: 4.30, w: ["JIKA", "HANYA", "DUA", "ORANG"] },
+        { s: 4.30, e: 5.30, w: ["MENGOBROL", "TATAP", "MUKA,"] },
+        { s: 5.65, e: 6.75, w: ["PROSESNYA", "TENTU", "SEDERHANA."] },
+        // Islands 3-4 (7.35 - 10.55)
+        { s: 7.35, e: 8.65, w: ["NAMUN", "DI", "DUNIA", "NYATA,"] },
+        { s: 8.95, e: 9.75, w: ["KOMUNIKASI", "MENJADI"] },
+        { s: 9.75, e: 10.55, w: ["JAUH", "LEBIH", "KOMPLEKS."] },
+        // Island 5 (11.20 - 14.35)
+        { s: 11.20, e: 12.75, w: ["KOMPLEKSITAS", "TERSEBUT", "MUNCUL"] },
+        { s: 12.75, e: 14.35, w: ["DARI", "EMPAT", "PERTANYAAN", "UTAMA,"] },
+        // Island 6 (14.65 - 20.70)
+        { s: 14.65, e: 15.65, w: ["BERAPA", "BANYAK"] },
+        { s: 15.65, e: 16.75, w: ["SUMBER", "DAN", "PENERIMANYA,"] },
+        { s: 16.75, e: 18.25, w: ["SEBERAPA", "JAUH", "JARAKNYA,"] },
+        { s: 18.25, e: 19.50, w: ["SEBERAPA", "RUMIT", "INFORMASI"] },
+        { s: 19.50, e: 20.70, w: ["YANG", "AKAN", "DISAMPAIKAN,"] },
+        // Island 7 (21.15 - 23.35)
+        { s: 21.15, e: 22.30, w: ["DAN", "MEDIA", "PENGIRIMAN"] },
+        { s: 22.30, e: 23.35, w: ["APA", "YANG", "DIGUNAKAN."] },
+        // Island 8 (23.95 - 27.45)
+        { s: 23.95, e: 25.45, w: ["DARI", "JUMLAH", "PIHAK"] },
+        { s: 25.45, e: 26.25, w: ["YANG", "TERLIBAT", "SAJA,"] },
+        { s: 26.25, e: 27.45, w: ["KOMUNIKASI", "TERBAGI", "ENAM", "POLA,"] },
+        // Islands 9-15 (28.10 - 38.00): 6 Patterns list
+        { s: 28.10, e: 28.45, w: ["YAITU"] },
+        { s: 28.85, e: 29.70, w: ["SATU", "KE", "SATU,"] },
+        { s: 30.00, e: 31.00, w: ["SATU", "KE", "BEBERAPA,"] },
+        { s: 31.45, e: 32.55, w: ["SATU", "KE", "SEMUA,"] },
+        { s: 33.00, e: 33.70, w: ["BEBERAPA", "KE", "SATU,"] },
+        { s: 34.05, e: 35.50, w: ["BEBERAPA", "KE", "BEBERAPA,"] },
+        { s: 35.50, e: 36.35, w: ["SERTA"] },
+        { s: 36.80, e: 38.00, w: ["SEMUA", "KE", "SEMUA."] },
+        // Islands 17-18 (39.15 - 44.55): Pattern 1
+        { s: 39.15, e: 40.35, w: ["UNTUK", "KOMUNIKASI"] },
+        { s: 40.35, e: 41.20, w: ["SATU", "KE", "SATU,"] },
+        { s: 41.20, e: 42.45, w: ["CONTOH", "MUDAHNYA", "ADALAH"] },
+        { s: 42.45, e: 43.65, w: ["PERCAKAPAN", "TELEPON"] },
+        { s: 44.10, e: 44.55, w: ["PRIBADI."] },
+        // Island 19 (45.00 - 50.20): Pattern 2
+        { s: 45.00, e: 46.25, w: ["LALU", "SATU", "KE", "BEBERAPA,"] },
+        { s: 46.25, e: 47.45, w: ["MISALNYA", "KETUA", "TIM"] },
+        { s: 47.45, e: 48.75, w: ["MENYAMPAIKAN", "ARAHAN"] },
+        { s: 48.75, e: 50.20, w: ["KEPADA", "BEBERAPA", "ANGGOTANYA."] },
+        // Islands 20-21 (50.65 - 60.65): Pattern 3 part 1
+        { s: 50.65, e: 52.00, w: ["ADAPUN", "KOMUNIKASI", "SATU"] },
+        { s: 52.00, e: 53.40, w: ["KE", "BANYAK", "ATAU", "SATU", "KE", "SEMUA,"] },
+        { s: 53.90, e: 55.20, w: ["CONTOHNYA", "TERJADI", "SAAT"] },
+        { s: 55.20, e: 56.50, w: ["DOSEN", "MENGAJAR", "SATU", "KELAS"] },
+        { s: 56.50, e: 57.95, w: ["PENUH", "MENGGUNAKAN"] },
+        { s: 57.95, e: 59.35, w: ["PENGERAS", "SUARA,"] },
+        { s: 59.35, e: 60.65, w: ["MAUPUN", "SIARAN", "RADIO"] },
+        // Island 22 (61.45 - 65.70): Pattern 3 part 2 (TV/Broadcast)
+        { s: 61.45, e: 62.65, w: ["DAN", "TELEVISI,"] },
+        { s: 62.65, e: 64.15, w: ["DIPANCARKAN", "SERENTAK"] },
+        { s: 64.15, e: 65.70, w: ["KEPADA", "BANYAK", "PENONTON", "SEKALIGUS."] },
+        // Islands 23-26 (66.55 - 74.55): Pattern 4
+        { s: 66.55, e: 67.80, w: ["SEBALIKNYA,"] },
+        { s: 68.35, e: 70.10, w: ["ADA", "PULA", "POLA", "BEBERAPA", "KE", "SATU,"] },
+        { s: 70.75, e: 72.60, w: ["SEPERTI", "BANYAK", "LAPORAN", "DIKIRIM"] },
+        { s: 72.95, e: 74.55, w: ["MENUJU", "SATU", "PUSAT", "DATA."] },
+        // Islands 27-28 (74.95 - 80.80): Pattern 5
+        { s: 74.95, e: 76.75, w: ["LALU", "BEBERAPA", "KE", "BEBERAPA,"] },
+        { s: 76.75, e: 78.25, w: ["MISALNYA", "DISKUSI", "ANTAR"] },
+        { s: 78.25, e: 79.95, w: ["BEBERAPA", "KELOMPOK"] },
+        { s: 80.35, e: 80.80, w: ["KERJA."] },
+        // Island 29 (81.30 - 89.55): Pattern 6
+        { s: 81.30, e: 82.10, w: ["TERAKHIR,"] },
+        { s: 82.10, e: 83.40, w: ["POLA", "SEMUA", "KE", "SEMUA"] },
+        { s: 83.40, e: 84.55, w: ["ATAU", "BANYAK", "KE", "BANYAK,"] },
+        { s: 84.55, e: 85.90, w: ["TERJADI", "KETIKA", "SETIAP", "PIHAK"] },
+        { s: 85.90, e: 87.30, w: ["DAPAT", "SALING", "MENGIRIM"] },
+        { s: 87.30, e: 89.55, w: ["DAN", "MENERIMA", "PESAN", "BERSAMAAN."] },
+        // Islands 30-34 (90.05 - 99.80): Examples
+        { s: 90.05, e: 91.50, w: ["CONTOH", "YANG", "PALING", "DEKAT"] },
+        { s: 91.50, e: 92.90, w: ["DENGAN", "KESEHARIAN", "KITA", "ADALAH"] },
+        { s: 93.50, e: 95.00, w: ["PERCAKAPAN", "DI", "DALAM", "GRUP"] },
+        { s: 95.45, e: 95.85, w: ["OBROLAN"] },
+        { s: 96.20, e: 97.30, w: ["DARING", "ATAU"] },
+        { s: 98.20, e: 99.80, w: ["SESI", "RAPAT", "INTERAKTIF."] }
+      ];
+
+      chunks.forEach(function (c, idx) {
+        var div = document.createElement("div");
+        div.className = "b3-sub-chunk" + (c.hook ? " hook" : "");
+        var wordEls = [];
+        c.w.forEach(function (word) {
+          var sp = document.createElement("span");
+          sp.className = "b3-word";
+          sp.textContent = word;
+          div.appendChild(sp);
+          wordEls.push(sp);
+        });
+        subZone.appendChild(div);
+        tl.set(div, { opacity: 1 }, c.s);
+        tl.set(div, { opacity: 0 }, c.e);
+        if (!c.hook) {
+          var step = (c.e - c.s) / wordEls.length;
+          wordEls.forEach(function (el, wi) {
+            var ws = c.s + wi * step;
+            tl.set(el, { color: "#facc15", scale: 1.04 }, ws);
+            tl.set(el, { color: "#ffffff", scale: 1.0 }, ws + step);
+          });
+        } else {
+          tl.fromTo(div, { scale: 0.85 }, { scale: 1, duration: 0.16, ease: "back.out(2.2)" }, c.s);
+        }
+      });
+
+      // Timeline (synced to bagian_03_real_vo.wav, 0.00 - 100.39s)
+      setStage(0, "whiteboard"); showScene("#b3-s00", 0, 3.25); setHost(0, "explain_hands", { left: 90, bottom: 150, scale: 0.94 });
+      tl.to("#b3-s00-line", { strokeDashoffset: 0, duration: 0.70, ease: "power2.out" }, 0.35);
+
+      setStage(3.25, "whiteboard"); showScene("#b3-s01", 3.25, 7.35); setHost(3.25, "explain_hands");
+      setStage(7.35, "dark"); showScene("#b3-s02", 7.35, 11.20); setHost(7.35, "shock", { left: 1580, bottom: 155, scale: 0.72 });
+      tl.fromTo("#b3-s02-img", { scale: 0.94 }, { scale: 1.03, duration: 3.5, ease: "power1.out" }, 7.35);
+
+      setStage(11.20, "whiteboard"); showScene("#b3-s03", 11.20, 23.95); setHost(11.20, null);
+      tl.fromTo("#b3-q1", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 14.65);
+      tl.fromTo("#b3-q2", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 16.75);
+      tl.fromTo("#b3-q3", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 18.25);
+      tl.fromTo("#b3-q4", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 21.15);
+
+      setStage(23.95, "whiteboard"); showScene("#b3-s07", 23.95, 39.15); setHost(23.95, null);
+      tl.fromTo("#b3-p1", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: "back.out(2)" }, 28.85);
+      tl.fromTo("#b3-p2", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: "back.out(2)" }, 30.00);
+      tl.fromTo("#b3-p3", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: "back.out(2)" }, 31.45);
+      tl.fromTo("#b3-p4", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: "back.out(2)" }, 33.00);
+      tl.fromTo("#b3-p5", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: "back.out(2)" }, 34.05);
+      tl.fromTo("#b3-p6", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: "back.out(2)" }, 36.80);
+
+      setStage(39.15, "whiteboard"); showScene("#b3-s08", 39.15, 45.00); setHost(39.15, "point_up");
+      setStage(45.00, "whiteboard"); showScene("#b3-s09", 45.00, 50.65); setHost(45.00, "explain_hands");
+      setStage(50.65, "dark"); showScene("#b3-s11", 50.65, 59.40); setHost(50.65, "shock", { left: 1580, bottom: 155, scale: 0.7 });
+      tl.fromTo("#b3-s11-img", { scale: 0.94 }, { scale: 1.03, duration: 8.2, ease: "power1.out" }, 50.65);
+
+      setStage(59.40, "whiteboard"); showScene("#b3-s12", 59.40, 66.55); setHost(59.40, null);
+      setStage(66.55, "whiteboard"); showScene("#b3-s13", 66.55, 74.95); setHost(66.55, null);
+      setStage(74.95, "whiteboard"); showScene("#b3-s14", 74.95, 81.30); setHost(74.95, null);
+
+      setStage(81.30, "dark"); showScene("#b3-s17", 81.30, 90.05); setHost(81.30, "thumbs_up", { left: 1580, bottom: 155, scale: 0.7 });
+      tl.fromTo("#b3-s17-img", { scale: 0.95 }, { scale: 1.03, duration: 8.2, ease: "power1.out" }, 81.30);
+
+      setStage(90.05, "whiteboard"); showScene("#b3-s18", 90.05, 100.39); setHost(90.05, "thumbs_up");
+
+      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["bagian-03"] = tl;
+    })();
+  </script>
+</template>

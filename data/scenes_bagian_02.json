@@ -1,0 +1,587 @@
+{
+  "chapter_id": "bagian_02",
+  "title": "Sejarah Singkat & Lahirnya Teknik Telekomunikasi (Fadhil)",
+  "resolution": "1920x1080",
+  "subtitle_mode": "chunk_2_4_words_karaoke",
+  "audio_src": "assets/audio/bagian_02_vo.wav",
+  "transcript_src": "data/transcript_bagian_02.json",
+  "total_duration": null,
+  "estimated_total_sec": 88.5,
+  "beats": [
+    {
+      "beat_id": "B02-01",
+      "start": null,
+      "end": null,
+      "estimated_sec": 3.0,
+      "text": "Untuk menjangkau jarak yang jauh tersebut,",
+      "layout": "L2_HOST_POPUP",
+      "stage_variant": "whiteboard",
+      "pose_id": "pose_host_point_side",
+      "pose_placement": "bottom_left",
+      "asset_slots": [
+        {
+          "role": "person_pair",
+          "tag_query": ["person", "orang"],
+          "resolved_asset_id": "icon_person_minimal_right",
+          "required_bg_mode": "white-multiply"
+        }
+      ],
+      "svg_animation": "stretch_long_dashed_red_line_between_people",
+      "overlay_text": "JAUH BANGET!",
+      "sfx_cue": "whoosh_stretch"
+    },
+    {
+      "beat_id": "B02-02",
+      "start": null,
+      "end": null,
+      "estimated_sec": 3.5,
+      "text": "manusia sepanjang sejarah terus mengembangkan berbagai peralatan dan metode.",
+      "layout": "L4_PROCESS_FLOW",
+      "stage_variant": "whiteboard",
+      "pose_id": null,
+      "asset_slots": [
+        {
+          "role": "step_1",
+          "tag_query": ["smoke", "asap"],
+          "resolved_asset_id": "icon_smoke_signal",
+          "required_bg_mode": "white-multiply"
+        },
+        {
+          "role": "step_2",
+          "tag_query": ["surat", "letter"],
+          "resolved_asset_id": "prop_envelope_letter",
+          "required_bg_mode": "white-multiply"
+        },
+        {
+          "role": "step_3",
+          "tag_query": ["telecom", "tower"],
+          "resolved_asset_id": "icon_telecom_tower",
+          "required_bg_mode": "transparent"
+        }
+      ],
+      "svg_animation": "draw_horizontal_timeline_arrow",
+      "overlay_text": "EVOLUSI KOMUNIKASI",
+      "sfx_cue": "pop_multi"
+    },
+    {
+      "beat_id": "B02-03",
+      "start": null,
+      "end": null,
+      "estimated_sec": 3.5,
+      "text": "Salah satu contoh klasiknya adalah surat yang dikirimkan melalui jasa pengiriman pos.",
+      "layout": "L2_HOST_POPUP",
+      "stage_variant": "whiteboard",
+      "pose_id": "pose_host_palm_present",
+      "pose_placement": "bottom_left",
+      "asset_slots": [
+        {
+          "role": "letter",
+          "tag_query": ["surat", "letter"],
+          "resolved_asset_id": "prop_envelope_letter",
+          "required_bg_mode": "white-multiply"
+        },
+        {
+          "role": "mailbox",
+          "tag_query": ["mailbox", "pos"],
+          "resolved_asset_id": "prop_mail_box_red",
+          "required_bg_mode": "white-multiply"
+        }
+      ],
+      "svg_animation": "draw_red_arrow_letter_to_mailbox",
+      "overlay_text": "JASA POS",
+      "sfx_cue": "pop_soft"
+    },
+    {
+      "beat_id": "B02-04",
+      "start": null,
+      "end": null,
+      "estimated_sec": 3.0,
+      "text": "Jika kita amati, kelemahan utama cara ini adalah waktu tempuhnya yang lambat",
+      "layout": "L2_HOST_POPUP",
+      "stage_variant": "whiteboard",
+      "pose_id": "pose_host_think",
+      "pose_placement": "bottom_left",
+      "asset_slots": [
+        {
+          "role": "slow_metaphor",
+          "tag_query": ["snail", "siput"],
+          "resolved_asset_id": "prop_snail_slow",
+          "required_bg_mode": "white-multiply"
+        }
+      ],
+      "svg_animation": "slow_envelope_crawl + spinning_clock_svg",
+      "overlay_text": "LAMBAT!",
+      "subtitle_override": "single_word_hook",
+      "sfx_cue": "tick_tock"
+    },
+    {
+      "beat_id": "B02-05",
+      "start": null,
+      "end": null,
+      "estimated_sec": 3.0,
+      "text": "sehingga kurang sesuai untuk informasi yang mendesak.",
+      "layout": "L5_MEME_OVERLAY",
+      "stage_variant": "fullscreen",
+      "pose_id": "pose_host_shock",
+      "pose_placement": "bottom_right_small_max_32pct_no_overlap",
+      "asset_slots": [
+        {
+          "role": "meme_bg",
+          "tag_query": ["meme", "waiting"],
+          "resolved_asset_id": "meme_skeleton_waiting",
+          "required_bg_mode": "opaque"
+        }
+      ],
+      "svg_animation": "hard_cut + zoom_punch",
+      "overlay_text": "POV: Nunggu balesan surat darurat",
+      "sfx_cue": "vine_boom"
+    },
+    {
+      "beat_id": "B02-06",
+      "start": null,
+      "end": null,
+      "estimated_sec": 3.5,
+      "text": "Meski demikian, pada era sekarang surat melalui pos tetap diperlukan dalam kondisi tertentu—",
+      "layout": "L1_WHITEBOARD",
+      "stage_variant": "chalkboard",
+      "pose_id": "pose_host_point_up",
+      "pose_placement": "bottom_left",
+      "asset_slots": [],
+      "svg_animation": "draw_red_underline + morph_qmark_to_green_check",
+      "overlay_text": "TAPI MASIH PERLU?",
+      "sfx_cue": "pop_hi"
+    },
+    {
+      "beat_id": "B02-07",
+      "start": null,
+      "end": null,
+      "estimated_sec": 3.5,
+      "text": "misalnya untuk pengiriman dokumen fisik atau berkas resmi.",
+      "layout": "L3_COMPARE_SPLIT",
+      "stage_variant": "whiteboard",
+      "pose_id": null,
+      "asset_slots": [
+        {
+          "role": "left_panel",
+          "tag_query": ["document", "dokumen"],
+          "resolved_asset_id": "prop_official_document",
+          "required_bg_mode": "white-multiply"
+        },
+        {
+          "role": "right_panel",
+          "tag_query": ["parcel", "berkas"],
+          "resolved_asset_id": "prop_cardboard_parcel",
+          "required_bg_mode": "white-multiply"
+        }
+      ],
+      "svg_animation": "draw_center_dashed_line + stagger_left_right",
+      "overlay_text": "DOKUMEN FISIK | BERKAS RESMI",
+      "sfx_cue": "pop_soft"
+    },
+    {
+      "beat_id": "B02-08",
+      "start": null,
+      "end": null,
+      "estimated_sec": 3.5,
+      "text": "Perkembangan besar baru terjadi seiring kemajuan ilmu pengetahuan",
+      "layout": "L1_WHITEBOARD",
+      "stage_variant": "chalkboard",
+      "pose_id": "pose_host_palm_present",
+      "pose_placement": "bottom_left",
+      "asset_slots": [],
+      "svg_animation": "chapter_card_wipe + yellow_spark_svg",
+      "overlay_text": "TITIK BALIK SAINS",
+      "sfx_cue": "whoosh_chapter"
+    },
+    {
+      "beat_id": "B02-09",
+      "start": null,
+      "end": null,
+      "estimated_sec": 2.5,
+      "text": "berkat temuan para ilmuwan seperti Ampere,",
+      "layout": "L3_COMPARE_SPLIT",
+      "stage_variant": "whiteboard_4grid",
+      "pose_id": null,
+      "asset_slots": [
+        {
+          "role": "card_1",
+          "tag_query": ["scientist", "ampere"],
+          "resolved_asset_id": "prop_scientist_ampere",
+          "required_bg_mode": "opaque"
+        }
+      ],
+      "svg_animation": "pop_portrait_card_1",
+      "overlay_text": "AMPÈRE",
+      "sfx_cue": "pop_1"
+    },
+    {
+      "beat_id": "B02-10",
+      "start": null,
+      "end": null,
+      "estimated_sec": 2.0,
+      "text": "Faraday,",
+      "layout": "L3_COMPARE_SPLIT",
+      "stage_variant": "whiteboard_4grid",
+      "pose_id": null,
+      "asset_slots": [
+        {
+          "role": "card_2",
+          "tag_query": ["scientist", "faraday"],
+          "resolved_asset_id": "prop_scientist_faraday",
+          "required_bg_mode": "opaque"
+        }
+      ],
+      "svg_animation": "pop_portrait_card_2",
+      "overlay_text": "FARADAY",
+      "sfx_cue": "pop_2"
+    },
+    {
+      "beat_id": "B02-11",
+      "start": null,
+      "end": null,
+      "estimated_sec": 2.0,
+      "text": "Maxwell,",
+      "layout": "L3_COMPARE_SPLIT",
+      "stage_variant": "whiteboard_4grid",
+      "pose_id": null,
+      "asset_slots": [
+        {
+          "role": "card_3",
+          "tag_query": ["scientist", "maxwell"],
+          "resolved_asset_id": "prop_scientist_maxwell",
+          "required_bg_mode": "opaque"
+        }
+      ],
+      "svg_animation": "pop_portrait_card_3",
+      "overlay_text": "MAXWELL",
+      "sfx_cue": "pop_3"
+    },
+    {
+      "beat_id": "B02-12",
+      "start": null,
+      "end": null,
+      "estimated_sec": 2.5,
+      "text": "dan Heinrich Hertz.",
+      "layout": "L3_COMPARE_SPLIT",
+      "stage_variant": "whiteboard_4grid",
+      "pose_id": null,
+      "asset_slots": [
+        {
+          "role": "card_4",
+          "tag_query": ["scientist", "hertz"],
+          "resolved_asset_id": "prop_scientist_hertz",
+          "required_bg_mode": "opaque"
+        }
+      ],
+      "svg_animation": "pop_portrait_card_4_highlight_red",
+      "overlay_text": "HEINRICH HERTZ",
+      "sfx_cue": "ding_highlight"
+    },
+    {
+      "beat_id": "B02-13",
+      "start": null,
+      "end": null,
+      "estimated_sec": 4.0,
+      "text": "Dari penemuan tersebut, manusia melihat bahwa hukum-hukum pada listrik dan magnet—atau elektromagnetika—",
+      "layout": "L1_WHITEBOARD",
+      "stage_variant": "whiteboard",
+      "pose_id": "pose_host_explain_hands",
+      "pose_placement": "bottom_left",
+      "asset_slots": [
+        {
+          "role": "magnet_icon",
+          "tag_query": ["magnet", "elektromagnetika"],
+          "resolved_asset_id": "icon_magnet_horseshoe",
+          "required_bg_mode": "white-multiply"
+        }
+      ],
+      "svg_animation": "lightning_plus_magnet_arrow_to_badge",
+      "overlay_text": "LISTRIK + MAGNET = ELEKTROMAGNETIKA",
+      "sfx_cue": "zap_soft"
+    },
+    {
+      "beat_id": "B02-14",
+      "start": null,
+      "end": null,
+      "estimated_sec": 2.5,
+      "text": "dapat dimanfaatkan untuk keperluan telekomunikasi.",
+      "layout": "L5_MEME_OVERLAY",
+      "stage_variant": "ghost_in_diagram",
+      "pose_id": "pose_host_thumbs_up",
+      "pose_placement": "bottom_right_small_max_32pct_no_overlap",
+      "asset_slots": [
+        {
+          "role": "meme_bg",
+          "tag_query": ["meme", "big_brain"],
+          "resolved_asset_id": "meme_big_brain_mind",
+          "required_bg_mode": "opaque"
+        }
+      ],
+      "svg_animation": "ghost_fade_meme + caption_slam",
+      "overlay_text": "Sains + Magnet = Sinyal!",
+      "sfx_cue": "brain_expand"
+    },
+    {
+      "beat_id": "B02-15",
+      "start": null,
+      "end": null,
+      "estimated_sec": 4.5,
+      "text": "Melalui eksperimen Hertz, dapat terlihat bagaimana baterai dan kumparan induksi tegangan tinggi di sisi pemancar (transmitter)",
+      "layout": "L4_PROCESS_FLOW",
+      "stage_variant": "whiteboard_seq_hertz",
+      "pose_id": null,
+      "asset_slots": [
+        {
+          "role": "battery_node",
+          "tag_query": ["battery", "baterai"],
+          "resolved_asset_id": "icon_battery_simple",
+          "required_bg_mode": "white-multiply"
+        }
+      ],
+      "svg_animation": "draw_coil_spark_gap_tx_box",
+      "overlay_text": "PEMANCAR (TRANSMITTER)",
+      "sfx_cue": "electric_spark"
+    },
+    {
+      "beat_id": "B02-16",
+      "start": null,
+      "end": null,
+      "estimated_sec": 4.0,
+      "text": "menghasilkan gelombang yang merambat melintasi ruang",
+      "layout": "L4_PROCESS_FLOW",
+      "stage_variant": "whiteboard_seq_hertz",
+      "pose_id": null,
+      "asset_slots": [],
+      "svg_animation": "propagate_dual_em_sine_waves_across_free_space",
+      "overlay_text": "RUANG BEBAS",
+      "sfx_cue": "wave_hum"
+    },
+    {
+      "beat_id": "B02-17",
+      "start": null,
+      "end": null,
+      "estimated_sec": 4.5,
+      "text": "hingga diterima oleh cincin penerima (receiver) tanpa sambungan kabel.",
+      "layout": "L4_PROCESS_FLOW",
+      "stage_variant": "whiteboard_seq_hertz",
+      "pose_id": "pose_host_shock",
+      "pose_placement": "bottom_right_late_1_5s_small",
+      "asset_slots": [],
+      "svg_animation": "split_ring_receiver_glow_green + spark_pop + sticker_tanpa_kabel",
+      "overlay_text": "TANPA KABEL! ⚡",
+      "sfx_cue": "ding_zap"
+    },
+    {
+      "beat_id": "B02-18",
+      "start": null,
+      "end": null,
+      "estimated_sec": 3.5,
+      "text": "Dari prinsip elektromagnetika inilah berkembang berbagai perangkat telekomunikasi,",
+      "layout": "L2_HOST_POPUP",
+      "stage_variant": "whiteboard_seq_devices",
+      "pose_id": "pose_host_point_up",
+      "pose_placement": "bottom_left",
+      "asset_slots": [],
+      "svg_animation": "draw_5_red_branch_arrows",
+      "overlay_text": "PERANGKAT TELEKOMUNIKASI",
+      "sfx_cue": "whoosh_soft"
+    },
+    {
+      "beat_id": "B02-19",
+      "start": null,
+      "end": null,
+      "estimated_sec": 2.5,
+      "text": "seperti telepon analog atau PSTN,",
+      "layout": "L4_PROCESS_FLOW",
+      "stage_variant": "whiteboard_seq_devices",
+      "pose_id": null,
+      "asset_slots": [
+        {
+          "role": "device_1",
+          "tag_query": ["pstn", "landline"],
+          "resolved_asset_id": "prop_landline_phone",
+          "required_bg_mode": "white-multiply"
+        }
+      ],
+      "svg_animation": "pop_slot_1",
+      "overlay_text": "PSTN / ANALOG",
+      "sfx_cue": "pop_1"
+    },
+    {
+      "beat_id": "B02-20",
+      "start": null,
+      "end": null,
+      "estimated_sec": 2.5,
+      "text": "Handy Talkie (HT),",
+      "layout": "L4_PROCESS_FLOW",
+      "stage_variant": "whiteboard_seq_devices",
+      "pose_id": null,
+      "asset_slots": [
+        {
+          "role": "device_2",
+          "tag_query": ["ht", "walkie_talkie"],
+          "resolved_asset_id": "prop_walkie_talkie",
+          "required_bg_mode": "white-multiply"
+        }
+      ],
+      "svg_animation": "pop_slot_2",
+      "overlay_text": "HT",
+      "sfx_cue": "pop_2"
+    },
+    {
+      "beat_id": "B02-21",
+      "start": null,
+      "end": null,
+      "estimated_sec": 2.0,
+      "text": "radio FM,",
+      "layout": "L4_PROCESS_FLOW",
+      "stage_variant": "whiteboard_seq_devices",
+      "pose_id": null,
+      "asset_slots": [
+        {
+          "role": "device_3",
+          "tag_query": ["radio", "fm"],
+          "resolved_asset_id": "prop_radio_fm",
+          "required_bg_mode": "white-multiply"
+        }
+      ],
+      "svg_animation": "pop_slot_3",
+      "overlay_text": "RADIO FM",
+      "sfx_cue": "pop_3"
+    },
+    {
+      "beat_id": "B02-22",
+      "start": null,
+      "end": null,
+      "estimated_sec": 2.0,
+      "text": "televisi,",
+      "layout": "L4_PROCESS_FLOW",
+      "stage_variant": "whiteboard_seq_devices",
+      "pose_id": null,
+      "asset_slots": [
+        {
+          "role": "device_4",
+          "tag_query": ["tv", "televisi"],
+          "resolved_asset_id": "prop_television_set",
+          "required_bg_mode": "white-multiply"
+        }
+      ],
+      "svg_animation": "pop_slot_4",
+      "overlay_text": "TELEVISI",
+      "sfx_cue": "pop_4"
+    },
+    {
+      "beat_id": "B02-23",
+      "start": null,
+      "end": null,
+      "estimated_sec": 2.5,
+      "text": "hingga jaringan seluler.",
+      "layout": "L4_PROCESS_FLOW",
+      "stage_variant": "whiteboard_seq_devices",
+      "pose_id": null,
+      "asset_slots": [
+        {
+          "role": "device_5",
+          "tag_query": ["smartphone", "seluler"],
+          "resolved_asset_id": "prop_smartphone_front",
+          "required_bg_mode": "white-multiply"
+        },
+        {
+          "role": "device_5_tower",
+          "tag_query": ["telecom", "tower"],
+          "resolved_asset_id": "icon_telecom_tower",
+          "required_bg_mode": "transparent"
+        }
+      ],
+      "svg_animation": "pop_slot_5_with_signal_arcs",
+      "overlay_text": "SELULER",
+      "sfx_cue": "ding_success"
+    },
+    {
+      "beat_id": "B02-24",
+      "start": null,
+      "end": null,
+      "estimated_sec": 4.5,
+      "text": "Adapun cabang keteknikan yang mempelajari cara menyampaikan informasi dari satu titik—yakni sumber atau pemancar—ke titik lain sebagai penerima",
+      "layout": "L1_WHITEBOARD",
+      "stage_variant": "whiteboard",
+      "pose_id": null,
+      "asset_slots": [
+        {
+          "role": "moving_payload",
+          "tag_query": ["envelope", "pesan"],
+          "resolved_asset_id": "icon_envelope_message",
+          "required_bg_mode": "white-multiply"
+        }
+      ],
+      "svg_animation": "slide_payload_tx_to_rx_with_wave",
+      "overlay_text": "SUMBER / PEMANCAR → PENERIMA",
+      "sfx_cue": "slide_zip"
+    },
+    {
+      "beat_id": "B02-25",
+      "start": null,
+      "end": null,
+      "estimated_sec": 3.5,
+      "text": "dengan menggunakan prinsip elektromagnetika dikenal sebagai Teknik Telekomunikasi.",
+      "layout": "L1_WHITEBOARD",
+      "stage_variant": "chalkboard",
+      "pose_id": "pose_host_palm_present",
+      "pose_placement": "bottom_left",
+      "asset_slots": [],
+      "svg_animation": "draw_red_underline_title",
+      "overlay_text": "TEKNIK TELEKOMUNIKASI",
+      "sfx_cue": "whoosh_soft"
+    },
+    {
+      "beat_id": "B02-26",
+      "start": null,
+      "end": null,
+      "estimated_sec": 3.5,
+      "text": "Karena bertumpu pada listrik dan magnet, bidang ini berada satu rumpun dengan Teknik Elektro,",
+      "layout": "L2_HOST_POPUP",
+      "stage_variant": "whiteboard",
+      "pose_id": "pose_host_explain_hands",
+      "pose_placement": "bottom_left",
+      "asset_slots": [
+        {
+          "role": "magnet_icon",
+          "tag_query": ["magnet", "elektromagnetika"],
+          "resolved_asset_id": "icon_magnet_horseshoe",
+          "required_bg_mode": "white-multiply"
+        }
+      ],
+      "svg_animation": "draw_tree_branch_elektro_to_telkom + green_badge",
+      "overlay_text": "SATU RUMPUN ✓",
+      "sfx_cue": "pop_hi"
+    },
+    {
+      "beat_id": "B02-27",
+      "start": null,
+      "end": null,
+      "estimated_sec": 3.5,
+      "text": "baik untuk transmisi berkabel (wired) maupun nirkabel (wireless).",
+      "layout": "L3_COMPARE_SPLIT",
+      "stage_variant": "whiteboard",
+      "pose_id": "pose_host_point_side",
+      "pose_placement": "bottom_left",
+      "asset_slots": [
+        {
+          "role": "left_panel",
+          "tag_query": ["cable", "wired"],
+          "resolved_asset_id": "prop_network_cable_wired",
+          "required_bg_mode": "white-multiply"
+        },
+        {
+          "role": "right_panel",
+          "tag_query": ["telecom", "wireless"],
+          "resolved_asset_id": "icon_telecom_tower",
+          "required_bg_mode": "transparent"
+        }
+      ],
+      "svg_animation": "draw_center_dashed_line + wifi_arcs_right",
+      "overlay_text": "WIRED | WIRELESS",
+      "sfx_cue": "pop_multi"
+    }
+  ]
+}

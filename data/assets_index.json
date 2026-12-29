@@ -1,0 +1,586 @@
+{
+  "version": "1.0",
+  "project": "Model Telekomunikasi — Kelompok 7 PTT",
+  "resolution": "1920x1080",
+  "naming_rule": "descriptive_content_no_scene_number",
+  "bg_modes": {
+    "transparent": "Wajib PNG tanpa background (poses, aset di papan tulis navy #24304E, atau dark stage #000000)",
+    "white-multiply": "Foto/ikon berlatar putih bersih #FFFFFF di atas kanvas putih (CSS mix-blend-mode: multiply)",
+    "opaque": "Gambar berlatar penuh (meme reaksi atau potret ilmuwan berbingkai kartu)"
+  },
+  "assets": [
+    {
+      "id": "pose_host_wave",
+      "path": "assets/poses/pose_host_wave.png",
+      "category": "poses",
+      "tags": ["pose", "host", "wave", "halo", "intro", "sapa"],
+      "bg_mode": "transparent",
+      "used_in": ["B01-01"],
+      "status": "MISSING",
+      "search_hint": "3d white mannequin waving hello transparent png"
+    },
+    {
+      "id": "pose_host_palm_present",
+      "path": "assets/poses/pose_host_palm_present.png",
+      "category": "poses",
+      "tags": ["pose", "host", "present", "palm", "intro", "definisi"],
+      "bg_mode": "transparent",
+      "used_in": ["B01-02", "B01-17", "B02-03", "B02-08", "B02-25"],
+      "status": "MISSING",
+      "search_hint": "3d white mannequin presenting open palm transparent png"
+    },
+    {
+      "id": "pose_host_think",
+      "path": "assets/poses/pose_host_think.png",
+      "category": "poses",
+      "tags": ["pose", "host", "think", "mikir", "bingung", "tanya"],
+      "bg_mode": "transparent",
+      "used_in": ["B01-05", "B02-04"],
+      "status": "MISSING",
+      "search_hint": "3d white mannequin thinking hand on chin transparent png"
+    },
+    {
+      "id": "pose_host_explain_hands",
+      "path": "assets/poses/pose_host_explain_hands.png",
+      "category": "poses",
+      "tags": ["pose", "host", "explain", "jelaskan", "hands", "materi"],
+      "bg_mode": "transparent",
+      "used_in": ["B01-06", "B01-07", "B01-20", "B02-13", "B02-26"],
+      "status": "MISSING",
+      "search_hint": "3d white mannequin explaining both hands transparent png"
+    },
+    {
+      "id": "pose_host_point_side",
+      "path": "assets/poses/pose_host_point_side.png",
+      "category": "poses",
+      "tags": ["pose", "host", "point", "menunjuk", "diagram", "side"],
+      "bg_mode": "transparent",
+      "used_in": ["B01-08", "B01-09", "B01-10", "B02-01", "B02-27"],
+      "status": "MISSING",
+      "search_hint": "3d white mannequin pointing side transparent png"
+    },
+    {
+      "id": "pose_host_point_up",
+      "path": "assets/poses/pose_host_point_up.png",
+      "category": "poses",
+      "tags": ["pose", "host", "point_up", "poin", "ide", "daftar"],
+      "bg_mode": "transparent",
+      "used_in": ["B01-04", "B01-13", "B02-06", "B02-18"],
+      "status": "MISSING",
+      "search_hint": "3d white mannequin pointing finger up idea transparent png"
+    },
+    {
+      "id": "pose_host_thumbs_up",
+      "path": "assets/poses/pose_host_thumbs_up.png",
+      "category": "poses",
+      "tags": ["pose", "host", "thumbs_up", "setuju", "beres", "paham"],
+      "bg_mode": "transparent",
+      "used_in": ["B01-12", "B02-14"],
+      "status": "MISSING",
+      "search_hint": "3d white mannequin thumbs up transparent png"
+    },
+    {
+      "id": "pose_host_shock",
+      "path": "assets/poses/pose_host_shock.png",
+      "category": "poses",
+      "tags": ["pose", "host", "shock", "kaget", "mendesak", "twist"],
+      "bg_mode": "transparent",
+      "used_in": ["B02-05", "B02-17"],
+      "status": "MISSING",
+      "search_hint": "3d white mannequin shocked surprised hands up transparent png"
+    },
+
+    {
+      "id": "icon_telecom_tower",
+      "path": "assets/icons/icon_telecom_tower.png",
+      "category": "icons",
+      "tags": ["telecom", "tower", "menara", "sinyal", "seluler", "wireless"],
+      "bg_mode": "transparent",
+      "used_in": ["B01-02", "B02-02", "B02-23", "B02-27"],
+      "status": "MISSING",
+      "search_hint": "telecommunication tower signal icon transparent png"
+    },
+    {
+      "id": "icon_speech_bubbles_pair",
+      "path": "assets/icons/icon_speech_bubbles_pair.png",
+      "category": "icons",
+      "tags": ["speech", "bubble", "komunikasi", "chat", "obrolan"],
+      "bg_mode": "white-multiply",
+      "used_in": ["B01-04"],
+      "status": "MISSING",
+      "search_hint": "two speech bubbles chat icon simple white background"
+    },
+    {
+      "id": "icon_lightbulb_idea",
+      "path": "assets/icons/icon_lightbulb_idea.png",
+      "category": "icons",
+      "tags": ["lightbulb", "bohlam", "ide", "pikiran", "idea"],
+      "bg_mode": "white-multiply",
+      "used_in": ["B01-06"],
+      "status": "MISSING",
+      "search_hint": "yellow lightbulb idea icon flat white background"
+    },
+    {
+      "id": "icon_head_brain_side",
+      "path": "assets/icons/icon_head_brain_side.png",
+      "category": "icons",
+      "tags": ["head", "kepala", "brain", "otak", "pikiran", "sumber"],
+      "bg_mode": "white-multiply",
+      "used_in": ["B01-07"],
+      "status": "MISSING",
+      "search_hint": "human head silhouette brain side view icon white background"
+    },
+    {
+      "id": "icon_person_minimal_right",
+      "path": "assets/icons/icon_person_minimal_right.png",
+      "category": "icons",
+      "tags": ["person", "orang", "manusia", "sumber", "penerima", "jarak"],
+      "bg_mode": "white-multiply",
+      "used_in": ["B01-08", "B02-01"],
+      "status": "MISSING",
+      "search_hint": "simple person talking icon minimalist white background"
+    },
+    {
+      "id": "icon_envelope_message",
+      "path": "assets/icons/icon_envelope_message.png",
+      "category": "icons",
+      "tags": ["envelope", "amplop", "pesan", "message", "informasi"],
+      "bg_mode": "white-multiply",
+      "used_in": ["B01-11", "B02-24"],
+      "status": "MISSING",
+      "search_hint": "simple mail envelope icon red white background"
+    },
+    {
+      "id": "icon_brain_side",
+      "path": "assets/icons/icon_brain_side.png",
+      "category": "icons",
+      "tags": ["brain", "otak", "ide", "source", "sumber", "penerima"],
+      "bg_mode": "white-multiply",
+      "used_in": ["B01-18", "B01-20"],
+      "status": "MISSING",
+      "search_hint": "human brain icon simple vector white background"
+    },
+    {
+      "id": "icon_mouth_speaking",
+      "path": "assets/icons/icon_mouth_speaking.png",
+      "category": "icons",
+      "tags": ["mouth", "mulut", "bicara", "suara", "speaking"],
+      "bg_mode": "white-multiply",
+      "used_in": ["B01-18"],
+      "status": "MISSING",
+      "search_hint": "open mouth speaking icon vector white background"
+    },
+    {
+      "id": "icon_ear_side",
+      "path": "assets/icons/icon_ear_side.png",
+      "category": "icons",
+      "tags": ["ear", "telinga", "dengar", "listening", "penerima"],
+      "bg_mode": "white-multiply",
+      "used_in": ["B01-20"],
+      "status": "MISSING",
+      "search_hint": "human ear listening side icon vector white background"
+    },
+    {
+      "id": "icon_smoke_signal",
+      "path": "assets/icons/icon_smoke_signal.png",
+      "category": "icons",
+      "tags": ["smoke", "asap", "sejarah", "klasik", "api", "timeline"],
+      "bg_mode": "white-multiply",
+      "used_in": ["B02-02"],
+      "status": "MISSING",
+      "search_hint": "campfire smoke signal icon minimal white background"
+    },
+    {
+      "id": "icon_magnet_horseshoe",
+      "path": "assets/icons/icon_magnet_horseshoe.png",
+      "category": "icons",
+      "tags": ["magnet", "elektromagnetika", "elektro", "fisika"],
+      "bg_mode": "white-multiply",
+      "used_in": ["B02-13", "B02-26"],
+      "status": "MISSING",
+      "search_hint": "red horseshoe magnet icon flat white background"
+    },
+    {
+      "id": "icon_battery_simple",
+      "path": "assets/icons/icon_battery_simple.png",
+      "category": "icons",
+      "tags": ["battery", "baterai", "listrik", "daya", "hertz", "transmitter"],
+      "bg_mode": "white-multiply",
+      "used_in": ["B02-15"],
+      "status": "MISSING",
+      "search_hint": "simple battery power icon vector white background"
+    },
+
+    {
+      "id": "prop_hand_three_fingers",
+      "path": "assets/props/prop_hand_three_fingers.png",
+      "category": "props",
+      "tags": ["hand", "tangan", "three", "tiga", "daftar", "cara"],
+      "bg_mode": "transparent",
+      "used_in": ["B01-13"],
+      "status": "MISSING",
+      "search_hint": "human hand holding up three fingers cutout transparent png"
+    },
+    {
+      "id": "prop_person_speaking_megaphone",
+      "path": "assets/props/prop_person_speaking_megaphone.jpg",
+      "category": "props",
+      "tags": ["sumber", "source", "megaphone", "toa", "menyampaikan"],
+      "bg_mode": "white-multiply",
+      "used_in": ["B01-09"],
+      "status": "MISSING",
+      "search_hint": "person speaking megaphone stock photo white background"
+    },
+    {
+      "id": "prop_person_listening_ear",
+      "path": "assets/props/prop_person_listening_ear.jpg",
+      "category": "props",
+      "tags": ["penerima", "receiver", "dengar", "listening", "telinga"],
+      "bg_mode": "white-multiply",
+      "used_in": ["B01-10"],
+      "status": "MISSING",
+      "search_hint": "person listening hand on ear stock photo white background"
+    },
+    {
+      "id": "prop_two_people_talking",
+      "path": "assets/props/prop_two_people_talking.jpg",
+      "category": "props",
+      "tags": ["suara", "ngobrol", "talking", "percakapan", "voice"],
+      "bg_mode": "white-multiply",
+      "used_in": ["B01-14"],
+      "status": "MISSING",
+      "search_hint": "two friends talking face to face stock photo white background"
+    },
+    {
+      "id": "prop_sign_language_hands",
+      "path": "assets/props/prop_sign_language_hands.jpg",
+      "category": "props",
+      "tags": ["visual", "isyarat", "sign_language", "tangan"],
+      "bg_mode": "white-multiply",
+      "used_in": ["B01-15"],
+      "status": "MISSING",
+      "search_hint": "sign language hand gesture photo white background"
+    },
+    {
+      "id": "prop_envelope_letter",
+      "path": "assets/props/prop_envelope_letter.jpg",
+      "category": "props",
+      "tags": ["letter", "surat", "tulisan", "envelope", "pos", "pesan"],
+      "bg_mode": "white-multiply",
+      "used_in": ["B01-16", "B02-02", "B02-03"],
+      "status": "MISSING",
+      "search_hint": "sealed paper envelope letter stock photo white background"
+    },
+    {
+      "id": "prop_mail_box_red",
+      "path": "assets/props/prop_mail_box_red.jpg",
+      "category": "props",
+      "tags": ["mailbox", "kotak_pos", "pos", "kirim", "surat"],
+      "bg_mode": "white-multiply",
+      "used_in": ["B02-03"],
+      "status": "MISSING",
+      "search_hint": "red mailbox postbox stock photo white background"
+    },
+    {
+      "id": "prop_snail_slow",
+      "path": "assets/props/prop_snail_slow.jpg",
+      "category": "props",
+      "tags": ["snail", "siput", "lambat", "slow", "delay"],
+      "bg_mode": "white-multiply",
+      "used_in": ["B02-04"],
+      "status": "MISSING",
+      "search_hint": "garden snail side view stock photo white background"
+    },
+    {
+      "id": "prop_official_document",
+      "path": "assets/props/prop_official_document.jpg",
+      "category": "props",
+      "tags": ["document", "dokumen", "fisik", "resmi", "kontrak", "stempel"],
+      "bg_mode": "white-multiply",
+      "used_in": ["B02-07"],
+      "status": "MISSING",
+      "search_hint": "official document contract paper stamp white background"
+    },
+    {
+      "id": "prop_cardboard_parcel",
+      "path": "assets/props/prop_cardboard_parcel.jpg",
+      "category": "props",
+      "tags": ["parcel", "paket", "berkas", "kardus", "kurir", "pos"],
+      "bg_mode": "white-multiply",
+      "used_in": ["B02-07"],
+      "status": "MISSING",
+      "search_hint": "brown cardboard shipping parcel box white background"
+    },
+    {
+      "id": "prop_scientist_ampere",
+      "path": "assets/images/ampere.jpg",
+      "category": "images",
+      "tags": ["scientist", "ilmuwan", "ampere", "sejarah", "elektromagnetika"],
+      "bg_mode": "opaque",
+      "used_in": ["B02-09"],
+      "status": "READY",
+      "search_hint": "andre marie ampere portrait historical painting"
+    },
+    {
+      "id": "prop_scientist_faraday",
+      "path": "assets/images/faraday.png",
+      "category": "images",
+      "tags": ["scientist", "ilmuwan", "faraday", "sejarah", "elektromagnetika"],
+      "bg_mode": "opaque",
+      "used_in": ["B02-10"],
+      "status": "READY",
+      "search_hint": "michael faraday portrait historical photo"
+    },
+    {
+      "id": "prop_scientist_maxwell",
+      "path": "assets/images/maxwell.png",
+      "category": "images",
+      "tags": ["scientist", "ilmuwan", "maxwell", "sejarah", "elektromagnetika"],
+      "bg_mode": "opaque",
+      "used_in": ["B02-11"],
+      "status": "READY",
+      "search_hint": "james clerk maxwell portrait historical photo"
+    },
+    {
+      "id": "prop_scientist_hertz",
+      "path": "assets/images/heinrich.png",
+      "category": "images",
+      "tags": ["scientist", "ilmuwan", "hertz", "heinrich", "eksperimen", "gelombang"],
+      "bg_mode": "opaque",
+      "used_in": ["B02-12"],
+      "status": "READY",
+      "search_hint": "heinrich hertz portrait historical photo"
+    },
+    {
+      "id": "prop_landline_phone",
+      "path": "assets/props/prop_landline_phone.jpg",
+      "category": "props",
+      "tags": ["phone", "telepon", "pstn", "analog", "kabel"],
+      "bg_mode": "white-multiply",
+      "used_in": ["B02-19"],
+      "status": "MISSING",
+      "search_hint": "classic corded landline telephone stock photo white background"
+    },
+    {
+      "id": "prop_walkie_talkie",
+      "path": "assets/props/prop_walkie_talkie.jpg",
+      "category": "props",
+      "tags": ["ht", "handy_talkie", "walkie_talkie", "radio", "perangkat"],
+      "bg_mode": "white-multiply",
+      "used_in": ["B02-20"],
+      "status": "MISSING",
+      "search_hint": "two way radio walkie talkie stock photo white background"
+    },
+    {
+      "id": "prop_radio_fm",
+      "path": "assets/props/prop_radio_fm.jpg",
+      "category": "props",
+      "tags": ["radio", "fm", "broadcast", "perangkat"],
+      "bg_mode": "white-multiply",
+      "used_in": ["B02-21"],
+      "status": "MISSING",
+      "search_hint": "portable fm radio receiver stock photo white background"
+    },
+    {
+      "id": "prop_television_set",
+      "path": "assets/props/prop_television_set.jpg",
+      "category": "props",
+      "tags": ["tv", "televisi", "broadcast", "perangkat"],
+      "bg_mode": "white-multiply",
+      "used_in": ["B02-22"],
+      "status": "MISSING",
+      "search_hint": "modern flat screen television front view white background"
+    },
+    {
+      "id": "prop_smartphone_front",
+      "path": "assets/props/prop_smartphone_front.jpg",
+      "category": "props",
+      "tags": ["smartphone", "hp", "seluler", "4g", "5g", "perangkat"],
+      "bg_mode": "white-multiply",
+      "used_in": ["B02-23"],
+      "status": "MISSING",
+      "search_hint": "modern smartphone front view stock photo white background"
+    },
+    {
+      "id": "prop_network_cable_wired",
+      "path": "assets/props/prop_network_cable_wired.jpg",
+      "category": "props",
+      "tags": ["cable", "kabel", "wired", "berkabel", "ethernet", "transmisi"],
+      "bg_mode": "white-multiply",
+      "used_in": ["B02-27"],
+      "status": "MISSING",
+      "search_hint": "ethernet network cable coil stock photo white background"
+    },
+
+    {
+      "id": "meme_hold_up_wait",
+      "path": "assets/memes/meme_hold_up_wait.jpg",
+      "category": "memes",
+      "tags": ["meme", "hold_up", "tunggu", "wait", "stop", "transisi"],
+      "bg_mode": "opaque",
+      "used_in": ["B01-03"],
+      "status": "READY",
+      "search_hint": "wait a minute hold up meme template"
+    },
+    {
+      "id": "meme_think_about_it_logic",
+      "path": "assets/memes/meme_think_about_it_logic.jpg",
+      "category": "memes",
+      "tags": ["meme", "logic", "logika", "pintar", "sesimpel", "think_about_it"],
+      "bg_mode": "opaque",
+      "used_in": ["B01-12"],
+      "status": "READY",
+      "search_hint": "roll safe think about it guy pointing at head meme"
+    },
+    {
+      "id": "meme_imagination_spongebob",
+      "path": "assets/memes/meme_imagination_spongebob.jpg",
+      "category": "memes",
+      "tags": ["meme", "imagination", "bayangkan", "spongebob", "pov"],
+      "bg_mode": "opaque",
+      "used_in": ["B01-17"],
+      "status": "READY",
+      "search_hint": "spongebob imagination rainbow meme template"
+    },
+    {
+      "id": "meme_skeleton_waiting",
+      "path": "assets/memes/meme_skeleton_waiting.jpg",
+      "category": "memes",
+      "tags": ["meme", "waiting", "lambat", "nunggu", "lama", "skeleton"],
+      "bg_mode": "opaque",
+      "used_in": ["B02-05"],
+      "status": "READY",
+      "search_hint": "skeleton waiting on bench meme template"
+    },
+    {
+      "id": "meme_big_brain_mind",
+      "path": "assets/memes/meme_big_brain_mind.jpg",
+      "category": "memes",
+      "tags": ["meme", "big_brain", "jenius", "sains", "expanding_mind", "otak"],
+      "bg_mode": "opaque",
+      "used_in": ["B02-14"],
+      "status": "READY",
+      "search_hint": "expanding brain big brain meme template"
+    },
+    {
+      "id": "meme_charlie_day_conspiracy",
+      "path": "assets/memes/meme_charlie_day_conspiracy.jpg",
+      "category": "memes",
+      "tags": ["meme", "kompleks", "rumit", "conspiracy", "pusing"],
+      "bg_mode": "opaque",
+      "used_in": ["B03-02"],
+      "status": "READY",
+      "search_hint": "charlie day conspiracy board meme template"
+    },
+    {
+      "id": "meme_lecture_megaphone_sleep",
+      "path": "assets/memes/meme_lecture_megaphone_sleep.jpg",
+      "category": "memes",
+      "tags": ["meme", "dosen", "kelas", "megaphone", "satu_ke_semua"],
+      "bg_mode": "opaque",
+      "used_in": ["B03-11"],
+      "status": "READY",
+      "search_hint": "spongebob megaphone loud meme template"
+    },
+    {
+      "id": "meme_spiderman_pointing_group",
+      "path": "assets/memes/meme_spiderman_pointing_group.jpg",
+      "category": "memes",
+      "tags": ["meme", "spiderman", "grup", "banyak_ke_banyak", "semua_ke_semua"],
+      "bg_mode": "opaque",
+      "used_in": ["B03-17"],
+      "status": "READY",
+      "search_hint": "three spiderman pointing at each other meme"
+    },
+    {
+      "id": "meme_mr_worldwide",
+      "path": "assets/memes/meme_mr_worldwide.jpg",
+      "category": "memes",
+      "tags": ["meme", "jauh", "tele", "worldwide", "geografis", "jarak"],
+      "bg_mode": "opaque",
+      "used_in": ["B04-03"],
+      "status": "READY",
+      "search_hint": "pitbull mr worldwide meme template"
+    },
+    {
+      "id": "meme_robot_taking_over",
+      "path": "assets/memes/meme_robot_taking_over.jpg",
+      "category": "memes",
+      "tags": ["meme", "robot", "mesin", "m2m", "drone", "sensor"],
+      "bg_mode": "opaque",
+      "used_in": ["B04-10"],
+      "status": "READY",
+      "search_hint": "terminator robot handshake meme template"
+    },
+    {
+      "id": "meme_drake_narrow_vs_broad",
+      "path": "assets/memes/meme_drake_narrow_vs_broad.jpg",
+      "category": "memes",
+      "tags": ["meme", "drake", "sempit", "luas", "definisi", "perbandingan"],
+      "bg_mode": "opaque",
+      "used_in": ["B04-12"],
+      "status": "READY",
+      "search_hint": "drake hotline bling yes no meme template"
+    },
+    {
+      "id": "meme_confused_math_lady",
+      "path": "assets/memes/meme_confused_math_lady.jpg",
+      "category": "memes",
+      "tags": ["meme", "protokol", "bingung", "tidak_sadar", "penting"],
+      "bg_mode": "opaque",
+      "used_in": ["B05-07"],
+      "status": "READY",
+      "search_hint": "confused math lady meme template"
+    },
+    {
+      "id": "meme_lost_in_translation",
+      "path": "assets/memes/meme_lost_in_translation.jpg",
+      "category": "memes",
+      "tags": ["meme", "bahasa", "selamat_pagi", "confused", "huh"],
+      "bg_mode": "opaque",
+      "used_in": ["B05-10"],
+      "status": "READY",
+      "search_hint": "visible confusion obi wan meme template"
+    },
+    {
+      "id": "meme_its_all_coming_together",
+      "path": "assets/memes/meme_its_all_coming_together.jpg",
+      "category": "memes",
+      "tags": ["meme", "terhubung", "komponen", "utuh", "kronk"],
+      "bg_mode": "opaque",
+      "used_in": ["B05-12"],
+      "status": "READY",
+      "search_hint": "oh yeah its all coming together kronk meme template"
+    },
+    {
+      "id": "meme_boss_music_final",
+      "path": "assets/memes/meme_boss_music_final.jpg",
+      "category": "memes",
+      "tags": ["meme", "inti", "shannon_weaver", "final_boss"],
+      "bg_mode": "opaque",
+      "used_in": ["B06-01"],
+      "status": "MISSING",
+      "search_hint": "why do i hear boss music meme template"
+    },
+    {
+      "id": "meme_noise_this_is_fine",
+      "path": "assets/memes/meme_noise_this_is_fine.jpg",
+      "category": "memes",
+      "tags": ["meme", "noise", "gangguan", "lag", "petir"],
+      "bg_mode": "opaque",
+      "used_in": ["B06-09"],
+      "status": "MISSING",
+      "search_hint": "this is fine dog fire meme template"
+    },
+    {
+      "id": "meme_uno_reverse",
+      "path": "assets/memes/meme_uno_reverse.jpg",
+      "category": "memes",
+      "tags": ["meme", "uno", "reverse", "dua_arah", "feedback"],
+      "bg_mode": "opaque",
+      "used_in": ["B06-12"],
+      "status": "MISSING",
+      "search_hint": "uno reverse card red meme template"
+    }
+  ]
+}

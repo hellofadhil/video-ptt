@@ -183,8 +183,28 @@ async function appendSummary(lines) {
 }
 
 async function main() {
-  const rawKoraInput = requireEnv("KORA_FILE_ID");
-  const koraFileId = extractKoraFileId(rawKoraInput);
+  const localFilePath = process.env.LOCAL_FILE_PATH?.trim();
+  let tempFile;
+  let fileSize;
+  let sourceLabel;
+
+  if (localFilePath) {
+    tempFile = path.resolve(localFilePath);
+    const stats = await fsPromises.stat(tempFile);
+    if (!stats.isFile() || stats.size === 0) {
+      throw new Error(`Local video file not found or empty: ${tempFile}`);
+    }
+    fileSize = stats.size;
+    sourceLabel = `Local file \`${path.basename(tempFile)}\``;
+    console.log(`[YouTube] Using local rendered file (${(fileSize / 1024 / 1024).toFixed(2)} MB): ${tempFile}`);
+  } else {
+    const rawKoraInput = requireEnv("KORA_FILE_ID");
+    const koraFileId = extractKoraFileId(rawKoraInput);
+    tempFile = path.resolve("renders", `kora-${koraFileId}.mp4`);
+    fileSize = await downloadFromKora(koraFileId, tempFile);
+    sourceLabel = `Kora File ID \`${koraFileId}\``;
+  }
+
   const credentials = resolveCredentials();
 
   const title = requireEnv("YT_TITLE");
@@ -195,9 +215,6 @@ async function main() {
     .filter(Boolean);
   const privacyStatus = process.env.YT_PRIVACY_STATUS?.trim() || "unlisted";
   const categoryId = process.env.YT_CATEGORY_ID?.trim() || "27";
-
-  const tempFile = path.resolve("renders", `kora-${koraFileId}.mp4`);
-  const fileSize = await downloadFromKora(koraFileId, tempFile);
 
   const accessToken = await getAccessToken(credentials);
   const result = await uploadToYouTube({
@@ -217,7 +234,7 @@ async function main() {
     `- **Video ID:** \`${result.id}\``,
     `- **Title:** ${result.snippet?.title || title}`,
     `- **Privacy:** \`${result.status?.privacyStatus || privacyStatus}\``,
-    `- **Source Kora File ID:** \`${koraFileId}\``,
+    `- **Source:** ${sourceLabel}`,
   ]);
 }
 

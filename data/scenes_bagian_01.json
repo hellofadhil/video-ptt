@@ -1,0 +1,444 @@
+{
+  "chapter_id": "bagian_01",
+  "title": "Pembuka & Apa Itu Komunikasi?",
+  "resolution": "1920x1080",
+  "subtitle_mode": "chunk_2_4_words_karaoke",
+  "audio_src": "assets/audio/bagian_01_vo.wav",
+  "transcript_src": "data/transcript_bagian_01.json",
+  "total_duration": null,
+  "estimated_total_sec": 60.0,
+  "beats": [
+    {
+      "beat_id": "B01-01",
+      "start": null,
+      "end": null,
+      "estimated_sec": 2.0,
+      "text": "Halo semuanya!",
+      "layout": "L2_HOST_POPUP",
+      "stage_variant": "chalkboard",
+      "pose_id": "pose_host_wave",
+      "pose_placement": "bottom_left",
+      "asset_slots": [],
+      "svg_animation": "bounce_title_balloon",
+      "overlay_text": "HALO!",
+      "subtitle_override": "single_word_hook",
+      "sfx_cue": "pop_hi"
+    },
+    {
+      "beat_id": "B01-02",
+      "start": null,
+      "end": null,
+      "estimated_sec": 3.5,
+      "text": "Hari ini kami akan menjelaskan sebuah topik yang berjudul Model Telekomunikasi.",
+      "layout": "L1_WHITEBOARD",
+      "stage_variant": "chalkboard",
+      "pose_id": "pose_host_palm_present",
+      "pose_placement": "bottom_left",
+      "asset_slots": [
+        {
+          "role": "accent_icon",
+          "tag_query": ["telecom", "tower"],
+          "resolved_asset_id": "icon_telecom_tower",
+          "required_bg_mode": "transparent"
+        }
+      ],
+      "svg_animation": "draw_red_underline + bounce_icon",
+      "overlay_text": "MODEL TELEKOMUNIKASI",
+      "sfx_cue": "whoosh_soft"
+    },
+    {
+      "beat_id": "B01-03",
+      "start": null,
+      "end": null,
+      "estimated_sec": 3.0,
+      "text": "Nah, sebelum masuk ke pengenalan dan konsep telekomunikasi,",
+      "layout": "L5_MEME_OVERLAY",
+      "stage_variant": "fullscreen",
+      "pose_id": null,
+      "asset_slots": [
+        {
+          "role": "meme_bg",
+          "tag_query": ["meme", "hold_up"],
+          "resolved_asset_id": "meme_hold_up_wait",
+          "required_bg_mode": "opaque"
+        }
+      ],
+      "svg_animation": "wipe_left_to_right + zoom_punch",
+      "overlay_text": "Tunggu dulu...",
+      "sfx_cue": "record_scratch"
+    },
+    {
+      "beat_id": "B01-04",
+      "start": null,
+      "end": null,
+      "estimated_sec": 3.0,
+      "text": "kita perlu kenal dulu nih sama yang namanya komunikasi.",
+      "layout": "L2_HOST_POPUP",
+      "stage_variant": "whiteboard",
+      "pose_id": "pose_host_point_up",
+      "pose_placement": "bottom_left",
+      "asset_slots": [
+        {
+          "role": "hero_popup",
+          "tag_query": ["speech", "bubble"],
+          "resolved_asset_id": "icon_speech_bubbles_pair",
+          "required_bg_mode": "white-multiply"
+        }
+      ],
+      "svg_animation": "draw_dashed_red_connector",
+      "overlay_text": "KOMUNIKASI",
+      "sfx_cue": "pop_soft"
+    },
+    {
+      "beat_id": "B01-05",
+      "start": null,
+      "end": null,
+      "estimated_sec": 2.5,
+      "text": "Jadi, apa sih komunikasi itu?",
+      "layout": "L2_HOST_POPUP",
+      "stage_variant": "whiteboard",
+      "pose_id": "pose_host_think",
+      "pose_placement": "bottom_left",
+      "asset_slots": [],
+      "svg_animation": "wiggle_three_red_question_marks",
+      "overlay_text": "APA ITU KOMUNIKASI?",
+      "sfx_cue": "huh_pop"
+    },
+    {
+      "beat_id": "B01-06",
+      "start": null,
+      "end": null,
+      "estimated_sec": 3.5,
+      "text": "Sederhananya, komunikasi adalah cara untuk menyampaikan ide,",
+      "layout": "L2_HOST_POPUP",
+      "stage_variant": "whiteboard",
+      "pose_id": "pose_host_explain_hands",
+      "pose_placement": "bottom_left",
+      "asset_slots": [
+        {
+          "role": "hero_popup",
+          "tag_query": ["lightbulb", "ide"],
+          "resolved_asset_id": "icon_lightbulb_idea",
+          "required_bg_mode": "white-multiply"
+        }
+      ],
+      "svg_animation": "pulse_lightbulb_rays",
+      "overlay_text": "IDE",
+      "sfx_cue": "ding_idea"
+    },
+    {
+      "beat_id": "B01-07",
+      "start": null,
+      "end": null,
+      "estimated_sec": 3.0,
+      "text": "pesan, atau informasi yang ada di pikiran seseorang",
+      "layout": "L4_PROCESS_FLOW",
+      "stage_variant": "whiteboard",
+      "pose_id": "pose_host_explain_hands",
+      "pose_placement": "bottom_left",
+      "asset_slots": [
+        {
+          "role": "head_node",
+          "tag_query": ["head", "brain"],
+          "resolved_asset_id": "icon_head_brain_side",
+          "required_bg_mode": "white-multiply"
+        },
+        {
+          "role": "message_item",
+          "tag_query": ["envelope", "pesan"],
+          "resolved_asset_id": "icon_envelope_message",
+          "required_bg_mode": "white-multiply"
+        }
+      ],
+      "svg_animation": "icons_gather_into_head",
+      "overlay_text": "PESAN • INFORMASI",
+      "sfx_cue": "pop_multi"
+    },
+    {
+      "beat_id": "B01-08",
+      "start": null,
+      "end": null,
+      "estimated_sec": 2.5,
+      "text": "ke orang lain.",
+      "layout": "L4_PROCESS_FLOW",
+      "stage_variant": "whiteboard",
+      "pose_id": "pose_host_point_side",
+      "pose_placement": "bottom_left",
+      "asset_slots": [
+        {
+          "role": "person_right",
+          "tag_query": ["person", "orang"],
+          "resolved_asset_id": "icon_person_minimal_right",
+          "required_bg_mode": "white-multiply"
+        }
+      ],
+      "svg_animation": "draw_curved_red_arrow_with_dot",
+      "overlay_text": null,
+      "sfx_cue": "whoosh_soft"
+    },
+    {
+      "beat_id": "B01-09",
+      "start": null,
+      "end": null,
+      "estimated_sec": 2.5,
+      "text": "Pihak yang menyampaikan disebut sumber,",
+      "layout": "L3_COMPARE_SPLIT",
+      "stage_variant": "whiteboard",
+      "pose_id": "pose_host_point_side",
+      "pose_placement": "bottom_left",
+      "asset_slots": [
+        {
+          "role": "left_panel",
+          "tag_query": ["sumber", "megaphone"],
+          "resolved_asset_id": "prop_person_speaking_megaphone",
+          "required_bg_mode": "white-multiply"
+        }
+      ],
+      "svg_animation": "draw_center_dashed_line + highlight_left",
+      "overlay_text": "SUMBER",
+      "sfx_cue": "pop_hi"
+    },
+    {
+      "beat_id": "B01-10",
+      "start": null,
+      "end": null,
+      "estimated_sec": 2.5,
+      "text": "sedangkan pihak yang menerima disebut penerima.",
+      "layout": "L3_COMPARE_SPLIT",
+      "stage_variant": "whiteboard",
+      "pose_id": "pose_host_point_side",
+      "pose_placement": "bottom_right_mirrored",
+      "asset_slots": [
+        {
+          "role": "right_panel",
+          "tag_query": ["penerima", "listening"],
+          "resolved_asset_id": "prop_person_listening_ear",
+          "required_bg_mode": "white-multiply"
+        }
+      ],
+      "svg_animation": "dim_left_slight + highlight_right",
+      "overlay_text": "PENERIMA",
+      "sfx_cue": "pop_hi"
+    },
+    {
+      "beat_id": "B01-11",
+      "start": null,
+      "end": null,
+      "estimated_sec": 3.5,
+      "text": "Intinya, komunikasi adalah proses memindahkan ide atau pesan dari sumber ke penerima—",
+      "layout": "L1_WHITEBOARD",
+      "stage_variant": "whiteboard",
+      "pose_id": null,
+      "asset_slots": [
+        {
+          "role": "moving_payload",
+          "tag_query": ["envelope", "pesan"],
+          "resolved_asset_id": "icon_envelope_message",
+          "required_bg_mode": "white-multiply"
+        }
+      ],
+      "svg_animation": "slide_envelope_source_to_receiver_along_red_dashed_arrow",
+      "overlay_text": "SUMBER → PENERIMA",
+      "sfx_cue": "slide_zip"
+    },
+    {
+      "beat_id": "B01-12",
+      "start": null,
+      "end": null,
+      "estimated_sec": 2.5,
+      "text": "dan itulah tujuan utamanya.",
+      "layout": "L5_MEME_OVERLAY",
+      "stage_variant": "ghost_in_diagram",
+      "pose_id": "pose_host_thumbs_up",
+      "pose_placement": "bottom_right_small_max_32pct",
+      "asset_slots": [
+        {
+          "role": "meme_bg",
+          "tag_query": ["meme", "logic"],
+          "resolved_asset_id": "meme_think_about_it_logic",
+          "required_bg_mode": "opaque"
+        }
+      ],
+      "svg_animation": "ghost_fade_meme + pop_green_check",
+      "overlay_text": "SESIMPEL ITU!",
+      "subtitle_override": "single_word_hook",
+      "sfx_cue": "ding_success"
+    },
+    {
+      "beat_id": "B01-13",
+      "start": null,
+      "end": null,
+      "estimated_sec": 2.5,
+      "text": "Nah, manusia punya beberapa cara untuk melakukannya.",
+      "layout": "L2_HOST_POPUP",
+      "stage_variant": "chalkboard",
+      "pose_id": "pose_host_point_up",
+      "pose_placement": "bottom_left",
+      "asset_slots": [
+        {
+          "role": "hero_popup",
+          "tag_query": ["hand", "three"],
+          "resolved_asset_id": "prop_hand_three_fingers",
+          "required_bg_mode": "transparent"
+        }
+      ],
+      "svg_animation": "wipe_in + pop_boxes_1_2_3",
+      "overlay_text": "3 CARA KOMUNIKASI",
+      "sfx_cue": "whoosh_soft"
+    },
+    {
+      "beat_id": "B01-14",
+      "start": null,
+      "end": null,
+      "estimated_sec": 3.0,
+      "text": "Bisa lewat suara, contohnya saat kita bercakap-cakap;",
+      "layout": "L3_COMPARE_SPLIT",
+      "stage_variant": "whiteboard_3col",
+      "pose_id": null,
+      "asset_slots": [
+        {
+          "role": "col_1",
+          "tag_query": ["suara", "talking"],
+          "resolved_asset_id": "prop_two_people_talking",
+          "required_bg_mode": "white-multiply"
+        }
+      ],
+      "svg_animation": "reveal_col_1 + mini_sound_waves",
+      "overlay_text": "1. SUARA",
+      "sfx_cue": "pop_1"
+    },
+    {
+      "beat_id": "B01-15",
+      "start": null,
+      "end": null,
+      "estimated_sec": 3.0,
+      "text": "lewat visual, seperti bahasa isyarat;",
+      "layout": "L3_COMPARE_SPLIT",
+      "stage_variant": "whiteboard_3col",
+      "pose_id": null,
+      "asset_slots": [
+        {
+          "role": "col_2",
+          "tag_query": ["visual", "sign_language"],
+          "resolved_asset_id": "prop_sign_language_hands",
+          "required_bg_mode": "white-multiply"
+        }
+      ],
+      "svg_animation": "reveal_col_2 + red_focus_lines",
+      "overlay_text": "2. VISUAL",
+      "sfx_cue": "pop_2"
+    },
+    {
+      "beat_id": "B01-16",
+      "start": null,
+      "end": null,
+      "estimated_sec": 3.0,
+      "text": "atau lewat tulisan, misalnya surat.",
+      "layout": "L3_COMPARE_SPLIT",
+      "stage_variant": "whiteboard_3col",
+      "pose_id": null,
+      "asset_slots": [
+        {
+          "role": "col_3",
+          "tag_query": ["surat", "tulisan"],
+          "resolved_asset_id": "prop_envelope_letter",
+          "required_bg_mode": "white-multiply"
+        }
+      ],
+      "svg_animation": "reveal_col_3 + stamp_sent_badge",
+      "overlay_text": "3. TULISAN",
+      "sfx_cue": "stamp_thud"
+    },
+    {
+      "beat_id": "B01-17",
+      "start": null,
+      "end": null,
+      "estimated_sec": 3.5,
+      "text": "Biar kebayang, coba lihat waktu kita ngobrol langsung:",
+      "layout": "L5_MEME_OVERLAY",
+      "stage_variant": "fullscreen",
+      "pose_id": "pose_host_palm_present",
+      "pose_placement": "bottom_corner_small_max_35pct_no_overlap",
+      "asset_slots": [
+        {
+          "role": "meme_bg",
+          "tag_query": ["meme", "imagination"],
+          "resolved_asset_id": "meme_imagination_spongebob",
+          "required_bg_mode": "opaque"
+        }
+      ],
+      "svg_animation": "hard_cut + top_bar_caption_safe_zone",
+      "overlay_text": "POV: Ngobrol langsung",
+      "sfx_cue": "sparkle_harp"
+    },
+    {
+      "beat_id": "B01-18",
+      "start": null,
+      "end": null,
+      "estimated_sec": 3.0,
+      "text": "ide di otak sumber keluar lewat mulut,",
+      "layout": "L4_PROCESS_FLOW",
+      "stage_variant": "whiteboard_seq_speaking",
+      "pose_id": null,
+      "asset_slots": [
+        {
+          "role": "node_1",
+          "tag_query": ["brain", "otak"],
+          "resolved_asset_id": "icon_brain_side",
+          "required_bg_mode": "white-multiply"
+        },
+        {
+          "role": "node_2",
+          "tag_query": ["mouth", "mulut"],
+          "resolved_asset_id": "icon_mouth_speaking",
+          "required_bg_mode": "white-multiply"
+        }
+      ],
+      "svg_animation": "draw_red_arrow_node1_to_node2 + pulse_idea_spark",
+      "overlay_text": "OTAK → MULUT",
+      "sfx_cue": "whoosh_soft"
+    },
+    {
+      "beat_id": "B01-19",
+      "start": null,
+      "end": null,
+      "estimated_sec": 3.0,
+      "text": "berubah jadi getaran di udara,",
+      "layout": "L4_PROCESS_FLOW",
+      "stage_variant": "whiteboard_seq_speaking",
+      "pose_id": null,
+      "asset_slots": [],
+      "svg_animation": "propagate_3_sine_waves_across_dashed_air_zone",
+      "overlay_text": "GETARAN DI UDARA",
+      "sfx_cue": "wave_hum"
+    },
+    {
+      "beat_id": "B01-20",
+      "start": null,
+      "end": null,
+      "estimated_sec": 4.0,
+      "text": "lalu ditangkap telinga sampai akhirnya pesannya masuk ke otak penerima.",
+      "layout": "L4_PROCESS_FLOW",
+      "stage_variant": "whiteboard_seq_speaking",
+      "pose_id": "pose_host_explain_hands",
+      "pose_placement": "bottom_left_late_1_5s",
+      "asset_slots": [
+        {
+          "role": "node_4",
+          "tag_query": ["ear", "telinga"],
+          "resolved_asset_id": "icon_ear_side",
+          "required_bg_mode": "white-multiply"
+        },
+        {
+          "role": "node_5",
+          "tag_query": ["brain", "otak"],
+          "resolved_asset_id": "icon_brain_side",
+          "required_bg_mode": "white-multiply"
+        }
+      ],
+      "svg_animation": "ear_pulse + draw_red_arrow_to_receiver_brain + green_glow_nyampe",
+      "overlay_text": "NYAMPE! ✓",
+      "sfx_cue": "ding_success"
+    }
+  ]
+}

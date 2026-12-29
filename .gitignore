@@ -14,6 +14,15 @@ renders/
 agent/
 skills-lock.json
 
+# Local raw/intermediate audio & pose backups (keep only master tracks rendered by index.html)
+assets/audio/*
+!assets/audio/bagian_01_07_vo.wav
+!assets/audio/sfx_bed.wav
+!assets/audio/bgm_bed.wav
+assets/sfx/
+assets/images/pose/
+assets/video/referensi/
+
 # OS junk
 .DS_Store
 Thumbs.db

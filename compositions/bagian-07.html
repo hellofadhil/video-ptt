@@ -1,0 +1,851 @@
+<template>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #b7-root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #000000;
+      font-family: "Roboto", "Segoe UI", sans-serif;
+      color: #ffffff;
+    }
+
+    .b7-topbar {
+      position: absolute;
+      top: 14px;
+      left: 110px;
+      right: 110px;
+      height: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 40;
+      pointer-events: none;
+    }
+    .b7-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #e5e7eb;
+    }
+    .b7-chip-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #dc2626;
+      display: inline-block;
+    }
+    .b7-chip-right {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #9ca3af;
+      text-transform: uppercase;
+    }
+
+    .b7-stage {
+      position: absolute;
+      left: 110px;
+      top: 52px;
+      width: 1700px;
+      height: 786px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #24304e;
+      border: 18px solid #7c4d2b;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      z-index: 2;
+    }
+    .b7-scene {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .b7-display {
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      line-height: 1.06;
+    }
+    .b7-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 24px;
+      border-radius: 12px;
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #ffffff;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.18);
+      text-align: center;
+      white-space: nowrap;
+    }
+    .b7-badge.red { background: #dc2626; }
+    .b7-badge.blue { background: #2563eb; }
+    .b7-badge.green { background: #16a34a; }
+    .b7-badge.dark { background: #111827; }
+    .b7-badge.amber { background: #f59e0b; color: #111827; }
+    .b7-badge.purple { background: #7c3aed; }
+    .b7-badge.cyan { background: #0891b2; }
+
+    /* 4 Category Cards */
+    .b7-cat-card {
+      width: 690px;
+      height: 225px;
+      border-radius: 24px;
+      background: #f8fafc;
+      border: 6px solid #111827;
+      box-shadow: 0 11px 0 #111827;
+      display: flex;
+      align-items: center;
+      padding: 24px 36px;
+      gap: 28px;
+      opacity: 0;
+    }
+    .b7-cat-icon {
+      width: 112px;
+      height: 112px;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 58px;
+      flex-shrink: 0;
+    }
+
+    /* Career 2-column split card */
+    .b7-job-layout {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 64px;
+      padding: 112px 76px 56px;
+    }
+    .b7-photo-frame {
+      border-radius: 24px;
+      overflow: hidden;
+      border: 7px solid #111827;
+      box-shadow: 0 14px 0 #111827;
+      background: #0f172a;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .b7-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .b7-job-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 22px;
+    }
+    .b7-bullet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+    }
+    .b7-bullet {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: #f8fafc;
+      border: 4px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 16px 24px;
+      font-size: 28px;
+      font-weight: 800;
+      color: #0f172a;
+      box-shadow: 0 6px 0 #e2e8f0;
+      opacity: 0;
+    }
+    .b7-bullet-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Extra roles pills */
+    .b7-role-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 20px 32px;
+      border-radius: 18px;
+      background: #f8fafc;
+      border: 5px solid #111827;
+      box-shadow: 0 9px 0 #111827;
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: #111827;
+      opacity: 0;
+    }
+
+    /* Meme layout */
+    .b7-meme-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #09090b;
+      padding: 20px;
+      gap: 16px;
+    }
+    .b7-meme-caption {
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-size: 36px;
+      font-weight: 900;
+      color: #111827;
+      background: #ffffff;
+      padding: 10px 34px;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .b7-meme-caption.accent {
+      background: #dc2626;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+    .b7-meme-img {
+      height: 505px;
+      width: auto;
+      max-width: 1400px;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 5px solid #ffffff;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      display: block;
+    }
+    .b7-meme-crop {
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+      border: 5px solid #ffffff;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      background: #000000;
+    }
+
+    /* Host mannequin */
+    #b7-host-wrap {
+      position: absolute;
+      left: 70px;
+      bottom: 120px;
+      width: 360px;
+      height: 420px;
+      z-index: 25;
+      pointer-events: none;
+      opacity: 0;
+      transform-origin: center bottom;
+    }
+    .b7-pose {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      object-fit: contain;
+      object-position: center bottom;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
+    }
+
+    /* Subtitle zone */
+    #b7-subtitle-zone {
+      position: absolute;
+      left: 110px;
+      right: 110px;
+      top: 864px;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 35;
+      pointer-events: none;
+    }
+    .b7-sub-chunk {
+      position: absolute;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      opacity: 0;
+      text-align: center;
+    }
+    .b7-word {
+      font-family: "Montserrat", "Arial Black", sans-serif;
+      font-size: 56px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #ffffff;
+      -webkit-text-stroke: 3.5px #000000;
+      paint-order: stroke fill;
+      text-shadow: 0 6px 14px rgba(0, 0, 0, 0.9);
+      line-height: 1.08;
+      display: inline-block;
+      transform-origin: center bottom;
+    }
+
+    .b7-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 10px;
+      background: #1f2937;
+      z-index: 50;
+    }
+    #b7-progress-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 78.90%;
+      background: #dc2626;
+    }
+  </style>
+
+  <div id="b7-root" data-composition-id="bagian-07" data-start="0" data-duration="142.85" data-width="1920" data-height="1080">
+    <div class="b7-topbar" data-layout-ignore="true">
+      <div class="b7-chip" data-layout-ignore="true"><span class="b7-chip-dot"></span>BAGIAN 07 &middot; KATEGORI &amp; PELUANG KARIR TELEKOMUNIKASI</div>
+      <div class="b7-chip-right" data-layout-ignore="true">BRYAN BINTANG SAPUTRA</div>
+    </div>
+
+    <div id="b7-stage" class="b7-stage">
+
+      <!-- B07-01: Intro (0.00 - 7.09, chalkboard) -->
+      <div id="b7-s01" class="b7-scene clip" data-start="0" data-duration="7.07">
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-left:180px;gap:22px;">
+          <div style="font-size:28px;font-weight:800;color:#93c5fd;letter-spacing:0.16em;text-transform:uppercase;">BAGIAN 07 &middot; PENUTUP</div>
+          <div class="b7-display" style="font-size:80px;color:#ffffff;text-align:center;">
+            PELUANG KARIR<br /><span style="color:#facc15;">TELEKOMUNIKASI</span>
+          </div>
+          <svg width="760" height="30" viewBox="0 0 760 30">
+            <path id="b7-intro-line" d="M24 16 Q380 4 736 16" fill="none" stroke="#dc2626" stroke-width="11" stroke-linecap="round" stroke-dasharray="730" stroke-dashoffset="730" />
+          </svg>
+          <div id="b7-intro-q" style="font-size:30px;font-weight:700;color:#e2e8f0;background:rgba(15,23,42,0.7);border:3px solid #60a5fa;border-radius:16px;padding:14px 30px;opacity:0;">Siapa yang menjaga infrastruktur di dunia nyata?</div>
+        </div>
+      </div>
+
+      <!-- B07-02: 4 Kategori Pekerjaan (7.09 - 20.60, whiteboard) -->
+      <div id="b7-s02" class="b7-scene clip" data-start="7.07" data-duration="13.43">
+        <div style="position:absolute;top:44px;left:0;right:0;text-align:center;">
+          <div class="b7-display" style="font-size:50px;color:#111827;"><span style="color:#dc2626;">4 KATEGORI</span> PEKERJAAN UTAMA</div>
+        </div>
+        <div style="position:absolute;left:120px;right:120px;top:170px;display:flex;flex-wrap:wrap;justify-content:center;gap:44px;">
+          <div id="b7-c1" class="b7-cat-card" style="border-color:#2563eb;box-shadow:0 11px 0 #2563eb;">
+            <div class="b7-cat-icon" style="background:#dbeafe;">&#128225;</div>
+            <div>
+              <div class="b7-badge blue" style="font-size:20px;padding:6px 18px;margin-bottom:10px;">KATEGORI 01</div>
+              <div class="b7-display" style="font-size:32px;color:#1e3a8a;">INDUSTRI<br />TELEKOMUNIKASI</div>
+            </div>
+          </div>
+          <div id="b7-c2" class="b7-cat-card" style="border-color:#d97706;box-shadow:0 11px 0 #d97706;">
+            <div class="b7-cat-icon" style="background:#fef3c7;">&#128187;</div>
+            <div>
+              <div class="b7-badge amber" style="font-size:20px;padding:6px 18px;margin-bottom:10px;">KATEGORI 02</div>
+              <div class="b7-display" style="font-size:30px;color:#92400e;">ICT<br /><span style="font-size:22px;font-weight:800;">Info &amp; Comm Tech</span></div>
+            </div>
+          </div>
+          <div id="b7-c3" class="b7-cat-card" style="border-color:#dc2626;box-shadow:0 11px 0 #dc2626;">
+            <div class="b7-cat-icon" style="background:#fee2e2;">&#128737;&#65039;</div>
+            <div>
+              <div class="b7-badge red" style="font-size:20px;padding:6px 18px;margin-bottom:10px;">KATEGORI 03</div>
+              <div class="b7-display" style="font-size:32px;color:#7f1d1d;">KEAMANAN<br />SIBER</div>
+            </div>
+          </div>
+          <div id="b7-c4" class="b7-cat-card" style="border-color:#7c3aed;box-shadow:0 11px 0 #7c3aed;">
+            <div class="b7-cat-icon" style="background:#ede9fe;">&#129302;</div>
+            <div>
+              <div class="b7-badge purple" style="font-size:20px;padding:6px 18px;margin-bottom:10px;">KATEGORI 04</div>
+              <div class="b7-display" style="font-size:30px;color:#4c1d95;">ARTIFICIAL<br />INTELLIGENCE (AI)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B07-03: Meme 1 - Stonks (20.60 - 23.02, dark) -->
+      <div id="b7-s03" class="b7-scene clip" data-start="20.50" data-duration="3.28">
+        <div class="b7-meme-wrap">
+          <div class="b7-meme-caption accent" style="background:#16a34a;">PROSPEK LULUSAN TELKOM: 4 INDUSTRI SEKALIGUS!</div>
+          <img id="b7-s03-img" class="b7-meme-img" src="assets/memes/meme_stonks.jpg" alt="Stonks meme" />
+        </div>
+      </div>
+
+      <!-- B07-04: #1 System / Core Engineer (23.02 - 40.46, whiteboard) -->
+      <div id="b7-s04" class="b7-scene clip" data-start="23.78" data-duration="17.11">
+        <div style="position:absolute;top:36px;left:0;right:0;text-align:center;">
+          <div class="b7-display" style="font-size:46px;color:#111827;"><span style="color:#2563eb;">01. SYSTEM</span> / CORE ENGINEER</div>
+        </div>
+        <div class="b7-job-layout">
+          <div id="b7-j1-photo" class="b7-photo-frame" style="width:760px;height:480px;border-color:#2563eb;box-shadow:0 14px 0 #2563eb;opacity:0;">
+            <img src="assets/images/job_core_engineer.jpg" alt="System or Core Engineer control room" />
+          </div>
+          <div class="b7-job-info">
+            <div class="b7-badge blue" style="font-size:24px;">PERANCANG SISTEM INTI</div>
+            <div class="b7-bullet-list">
+              <div id="b7-j1-b1" class="b7-bullet"><span class="b7-bullet-dot" style="background:#2563eb;"></span>Perangkat keras &amp; lunak</div>
+              <div id="b7-j1-b2" class="b7-bullet"><span class="b7-bullet-dot" style="background:#2563eb;"></span>Komunikasi suara, data &amp; video</div>
+              <div id="b7-j1-b3" class="b7-bullet"><span class="b7-bullet-dot" style="background:#2563eb;"></span>Vendor &amp; penyedia layanan</div>
+              <div id="b7-j1-b4" class="b7-bullet"><span class="b7-bullet-dot" style="background:#dc2626;"></span>Hingga sektor militer</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B07-05: #2 Network Engineer (40.46 - 53.24, whiteboard) -->
+      <div id="b7-s05" class="b7-scene clip" data-start="40.89" data-duration="13.84">
+        <div style="position:absolute;top:36px;left:0;right:0;text-align:center;">
+          <div class="b7-display" style="font-size:46px;color:#111827;"><span style="color:#0891b2;">02. NETWORK</span> ENGINEER</div>
+        </div>
+        <div class="b7-job-layout">
+          <div id="b7-j2-photo" class="b7-photo-frame" style="width:560px;height:560px;border-color:#0891b2;box-shadow:0 14px 0 #0891b2;opacity:0;">
+            <img src="assets/images/job_network_engineer.jpg" alt="Network Engineer patching Cat6 rack" />
+          </div>
+          <div class="b7-job-info">
+            <div class="b7-badge cyan" style="font-size:24px;">PENJAGA JARINGAN DATA</div>
+            <div class="b7-bullet-list">
+              <div id="b7-j2-b1" class="b7-bullet"><span class="b7-bullet-dot" style="background:#0891b2;"></span>Merancang, kelola &amp; pelihara</div>
+              <div id="b7-j2-b2" class="b7-bullet"><span class="b7-bullet-dot" style="background:#0891b2;"></span>LAN, WAN &amp; Internet</div>
+              <div id="b7-j2-b3" class="b7-bullet"><span class="b7-bullet-dot" style="background:#0891b2;"></span>Keamanan &amp; optimalisasi performa</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B07-06: #3 RF Engineer (53.24 - 64.41, whiteboard) -->
+      <div id="b7-s06" class="b7-scene clip" data-start="54.73" data-duration="12.72">
+        <div style="position:absolute;top:36px;left:0;right:0;text-align:center;">
+          <div class="b7-display" style="font-size:46px;color:#111827;"><span style="color:#d97706;">03. RADIO FREQUENCY</span> (RF) ENGINEER</div>
+        </div>
+        <div class="b7-job-layout">
+          <div id="b7-j3-photo" class="b7-photo-frame" style="width:750px;height:500px;border-color:#d97706;box-shadow:0 14px 0 #d97706;opacity:0;">
+            <img src="assets/images/job_rf_engineer.jpg" alt="RF Engineer testing cellular signal" />
+          </div>
+          <div class="b7-job-info">
+            <div class="b7-badge amber" style="font-size:24px;">SPESIALIS SINYAL SELULER</div>
+            <div style="display:flex;gap:16px;">
+              <div id="b7-g3" class="b7-badge dark" style="font-size:32px;padding:12px 26px;opacity:0;">3G</div>
+              <div id="b7-g4" class="b7-badge blue" style="font-size:32px;padding:12px 26px;opacity:0;">4G</div>
+              <div id="b7-g5" class="b7-badge red" style="font-size:32px;padding:12px 26px;opacity:0;">5G</div>
+            </div>
+            <div class="b7-bullet-list">
+              <div id="b7-j3-b1" class="b7-bullet"><span class="b7-bullet-dot" style="background:#d97706;"></span>Jaga cakupan area sinyal</div>
+              <div id="b7-j3-b2" class="b7-bullet"><span class="b7-bullet-dot" style="background:#d97706;"></span>Pastikan kualitas koneksi optimal</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B07-07: #4 Field Engineer (64.41 - 73.77, whiteboard) -->
+      <div id="b7-s07" class="b7-scene clip" data-start="67.45" data-duration="13.05">
+        <div style="position:absolute;top:36px;left:0;right:0;text-align:center;">
+          <div class="b7-display" style="font-size:46px;color:#111827;"><span style="color:#16a34a;">04. FIELD</span> ENGINEER</div>
+        </div>
+        <div class="b7-job-layout">
+          <div id="b7-j4-photo" class="b7-photo-frame" style="width:435px;height:568px;border-color:#16a34a;box-shadow:0 14px 0 #16a34a;opacity:0;">
+            <img src="assets/images/job_field_engineer.jpg" alt="Field Engineer working on cell tower BTS" style="object-position:center 22%;" />
+          </div>
+          <div class="b7-job-info">
+            <div class="b7-badge green" style="font-size:24px;">TIM AKSI LAPANGAN</div>
+            <div class="b7-bullet-list">
+              <div id="b7-j4-b1" class="b7-bullet"><span class="b7-bullet-dot" style="background:#16a34a;"></span>Bertugas langsung di lapangan</div>
+              <div id="b7-j4-b2" class="b7-bullet"><span class="b7-bullet-dot" style="background:#16a34a;"></span>Instalasi, pengujian &amp; perawatan</div>
+              <div id="b7-j4-b3" class="b7-bullet"><span class="b7-bullet-dot" style="background:#16a34a;"></span>Perangkat BTS &amp; antena seluler</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B07-08: Meme 2 - Honest Work (73.77 - 76.50, dark) -->
+      <div id="b7-s08" class="b7-scene clip" data-start="80.50" data-duration="2.86">
+        <div class="b7-meme-wrap">
+          <div class="b7-meme-caption" style="font-size:34px;">RAWAT BTS DI ATAS TOWER BIAR SINYAL TETAP PENUH:</div>
+          <div class="b7-meme-crop" style="width:720px;height:426px;display:flex;flex-direction:column;">
+            <div style="position:relative;width:720px;height:350px;overflow:hidden;flex-shrink:0;">
+              <img id="b7-s08-img" src="assets/memes/meme_honest_work.jpg" alt="Honest work meme" style="position:absolute;left:0;top:-126px;width:720px;height:592px;object-fit:cover;display:block;transform-origin:center top;" />
+            </div>
+            <div style="width:720px;height:76px;background:#0f172a;display:flex;align-items:center;justify-content:center;border-top:4px solid #334155;">
+              <span style="font-family:'Montserrat','Arial Black',sans-serif;font-size:31px;font-weight:900;color:#fef08a;letter-spacing:0.01em;white-space:nowrap;">It ain't much, but it's honest work.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B07-09: #5 Satellite Engineer (76.50 - 85.55, whiteboard) -->
+      <div id="b7-s09" class="b7-scene clip" data-start="83.36" data-duration="12.25">
+        <div style="position:absolute;top:36px;left:0;right:0;text-align:center;">
+          <div class="b7-display" style="font-size:46px;color:#111827;"><span style="color:#7c3aed;">05. SATELLITE</span> ENGINEER</div>
+        </div>
+        <div class="b7-job-layout">
+          <div id="b7-j5-photo" class="b7-photo-frame" style="width:410px;height:568px;border-color:#7c3aed;box-shadow:0 14px 0 #7c3aed;opacity:0;">
+            <img src="assets/images/job_satellite_engineer.jpg" alt="Satellite Engineer with parabolic dish" style="object-position:center 46%;" />
+          </div>
+          <div class="b7-job-info">
+            <div class="b7-badge purple" style="font-size:24px;">PENJANGKAU AREA TERPENCIL</div>
+            <div class="b7-bullet-list">
+              <div id="b7-j5-b1" class="b7-bullet"><span class="b7-bullet-dot" style="background:#7c3aed;"></span>Sistem komunikasi berbasis satelit</div>
+              <div id="b7-j5-b2" class="b7-bullet"><span class="b7-bullet-dot" style="background:#7c3aed;"></span>Jangkau lokasi jauh &amp; terisolasi</div>
+              <div id="b7-j5-b3" class="b7-bullet"><span class="b7-bullet-dot" style="background:#7c3aed;"></span>Sulit dijangkau jaringan darat</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B07-10: #6 Server Administrator (85.55 - 96.10, whiteboard) -->
+      <div id="b7-s10" class="b7-scene clip" data-start="95.61" data-duration="17.71">
+        <div style="position:absolute;top:36px;left:0;right:0;text-align:center;">
+          <div class="b7-display" style="font-size:46px;color:#111827;"><span style="color:#111827;">06. SERVER</span> <span style="color:#2563eb;">ADMINISTRATOR</span></div>
+        </div>
+        <div class="b7-job-layout">
+          <div id="b7-j6-photo" class="b7-photo-frame" style="width:430px;height:568px;border-color:#111827;box-shadow:0 14px 0 #111827;opacity:0;">
+            <img src="assets/images/job_server_admin.jpg" alt="Server Administrators maintaining server rack" style="object-position:center 48%;" />
+          </div>
+          <div class="b7-job-info">
+            <div class="b7-badge dark" style="font-size:24px;">PENJAGA PUSAT DATA</div>
+            <div class="b7-bullet-list">
+              <div id="b7-j6-b1" class="b7-bullet"><span class="b7-bullet-dot" style="background:#2563eb;"></span>Kelola server fisik &amp; virtual</div>
+              <div id="b7-j6-b2" class="b7-bullet"><span class="b7-bullet-dot" style="background:#2563eb;"></span>Pencadangan data (backup)</div>
+              <div id="b7-j6-b3" class="b7-bullet"><span class="b7-bullet-dot" style="background:#2563eb;"></span>Pemecahan masalah &amp; pemantauan</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B07-11: #7 Cybersecurity Engineer (96.10 - 104.39, whiteboard) -->
+      <div id="b7-s11" class="b7-scene clip" data-start="113.32" data-duration="8.98">
+        <div style="position:absolute;top:36px;left:0;right:0;text-align:center;">
+          <div class="b7-display" style="font-size:46px;color:#111827;"><span style="color:#dc2626;">07. CYBERSECURITY</span> ENGINEER</div>
+        </div>
+        <div class="b7-job-layout">
+          <div id="b7-j7-photo" class="b7-photo-frame" style="width:770px;height:430px;border-color:#dc2626;box-shadow:0 14px 0 #dc2626;opacity:0;">
+            <img src="assets/images/job_cybersecurity.jpg" alt="Cybersecurity Operations Center team" />
+          </div>
+          <div class="b7-job-info">
+            <div class="b7-badge red" style="font-size:24px;">BENTENG KEAMANAN SIBER</div>
+            <div class="b7-bullet-list">
+              <div id="b7-j7-b1" class="b7-bullet"><span class="b7-bullet-dot" style="background:#dc2626;"></span>Amankan jaringan &amp; data</div>
+              <div id="b7-j7-b2" class="b7-bullet"><span class="b7-bullet-dot" style="background:#dc2626;"></span>Lindungi infrastruktur Telkom</div>
+              <div id="b7-j7-b3" class="b7-bullet"><span class="b7-bullet-dot" style="background:#dc2626;"></span>Tangkal ancaman siber &amp; peretasan</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B07-12: Meme 3 - Hackerman (104.39 - 107.82, dark) -->
+      <div id="b7-s12" class="b7-scene clip" data-start="122.30" data-duration="3.85">
+        <div class="b7-meme-wrap">
+          <div class="b7-meme-caption accent" style="background:#16a34a;">MODE SIAGA: TANGKAL PERETASAN &amp; KEBOCORAN DATA</div>
+          <img id="b7-s12-img" class="b7-meme-img" src="assets/memes/meme_hackerman.jpg" alt="Hackerman meme" />
+        </div>
+      </div>
+
+      <!-- B07-13: Peran Lainnya (107.82 - 117.86, whiteboard) -->
+      <div id="b7-s13" class="b7-scene clip" data-start="126.15" data-duration="12.77">
+        <div style="position:absolute;top:54px;left:0;right:0;text-align:center;">
+          <div class="b7-display" style="font-size:50px;color:#111827;">MASIH BANYAK <span style="color:#dc2626;">PERAN LAINNYA!</span></div>
+          <div style="font-size:26px;font-weight:700;color:#475569;margin-top:8px;">Lulusan Teknik Telekomunikasi punya peluang lintas bidang</div>
+        </div>
+
+        <div style="position:absolute;left:90px;right:90px;top:240px;display:flex;flex-wrap:wrap;justify-content:center;gap:28px;">
+          <div id="b7-ex1" class="b7-role-pill" style="border-color:#2563eb;box-shadow:0 9px 0 #2563eb;"><span>&#9881;&#65039;</span>DevOps Engineer</div>
+          <div id="b7-ex2" class="b7-role-pill" style="border-color:#0891b2;box-shadow:0 9px 0 #0891b2;"><span>&#9729;&#65039;</span>Cloud Engineer</div>
+          <div id="b7-ex3" class="b7-role-pill" style="border-color:#16a34a;box-shadow:0 9px 0 #16a34a;"><span>&#128225;</span>IoT Engineer</div>
+          <div id="b7-ex4" class="b7-role-pill" style="border-color:#7c3aed;box-shadow:0 9px 0 #7c3aed;"><span>&#128202;</span>System Analyst</div>
+          <div id="b7-ex5" class="b7-role-pill" style="border-color:#d97706;box-shadow:0 9px 0 #d97706;"><span>&#127970;</span>IT Infrastructure Specialist</div>
+          <div id="b7-ex6" class="b7-role-pill" style="border-color:#dc2626;box-shadow:0 9px 0 #dc2626;"><span>&#128188;</span>Konsultan Telekomunikasi</div>
+          <div id="b7-ex7" class="b7-role-pill" style="border-color:#111827;box-shadow:0 9px 0 #111827;"><span>&#128203;</span>Manajer Proyek Telkom</div>
+        </div>
+      </div>
+
+      <!-- B07-14: Meme 4 - Something of a Scientist Myself + Closing (117.86 - 121.10, dark) -->
+      <div id="b7-s14" class="b7-scene clip" data-start="138.92" data-duration="3.93">
+        <div class="b7-meme-wrap" style="background:#030712;gap:14px;">
+          <div class="b7-meme-caption" style="font-size:30px;">"KONSULTAN SAMPAI MANAJER PROYEK TELEKOMUNIKASI..."</div>
+          <div class="b7-meme-crop" style="width:700px;height:454px;">
+            <img id="b7-s14-img" src="assets/memes/meme_something_of_a_scientist.jpg" alt="Something of a scientist myself meme" style="position:absolute;left:0;bottom:0;width:700px;height:615px;object-fit:cover;display:block;transform-origin:center bottom;" />
+          </div>
+          <div id="b7-end-badge" class="b7-badge amber" style="font-size:28px;padding:10px 36px;opacity:0;">LANJUT KE KESIMPULAN &rarr;</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Mannequin Host -->
+    <div id="b7-host-wrap">
+      <img id="b7-pose-palm_present" class="b7-pose" src="assets/poses/pose-palm_present.png" alt="Host palm_present" />
+      <img id="b7-pose-shock" class="b7-pose" src="assets/poses/pose-shock.png" alt="Host shock" />
+      <img id="b7-pose-thumbs_up" class="b7-pose" src="assets/poses/pose-thumbs_up.png" alt="Host thumbs_up" />
+    </div>
+
+    <div id="b7-subtitle-zone"></div>
+    <div class="b7-progress-track"><div id="b7-progress-fill"></div></div>
+  </div>
+
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var stage = document.getElementById("b7-stage");
+      var hostWrap = document.getElementById("b7-host-wrap");
+      var subZone = document.getElementById("b7-subtitle-zone");
+
+      // Progress bar (76.86% -> 95.75% of total 756.09s VO)
+      tl.fromTo("#b7-progress-fill", { width: "76.86%" }, { width: "95.75%", duration: 142.85, ease: "none" }, 0);
+
+      var stageStyles = {
+        whiteboard: { backgroundColor: "#ffffff", borderWidth: "0px", borderStyle: "solid", borderColor: "transparent" },
+        chalkboard: { backgroundColor: "#24304e", borderWidth: "18px", borderStyle: "solid", borderColor: "#7c4d2b" },
+        dark: { backgroundColor: "#0a0a0c", borderWidth: "3px", borderStyle: "solid", borderColor: "#27272a" }
+      };
+      function setStage(t, mode) { tl.set(stage, stageStyles[mode], t); }
+      function showScene(id, s, e) { gsap.set(id, { opacity: 0 }); tl.set(id, { opacity: 1 }, s); tl.set(id, { opacity: 0 }, e); }
+
+      var poseIds = ["palm_present", "shock", "thumbs_up"];
+      function setHost(t, pose, opts) {
+        opts = opts || {};
+        if (!pose) { tl.set(hostWrap, { opacity: 0 }, t); return; }
+        tl.set(hostWrap, {
+          opacity: 1,
+          left: opts.left !== undefined ? opts.left : 85,
+          bottom: opts.bottom !== undefined ? opts.bottom : 140,
+          scale: opts.scale !== undefined ? opts.scale : 0.92
+        }, t);
+        poseIds.forEach(function (p) { tl.set("#b7-pose-" + p, { opacity: p === pose ? 1 : 0 }, t); });
+        tl.fromTo(hostWrap, { y: 16 }, { y: 0, duration: 0.16, ease: "back.out(2)" }, t);
+      }
+
+      // Verbatim monotonic chunks synced to assets/audio/vo/bagian7.mp3
+      var chunks = [
+        { s: 0.85, e: 2.18, w: ["SETELAH", "MEMAHAMI", "CARA"] },
+        { s: 2.18, e: 3.20, w: ["KERJA", "SISTEMNYA,"] },
+        { s: 3.20, e: 3.90, w: ["SIAPA", "SAJA", "YANG"] },
+        { s: 3.90, e: 4.86, w: ["MERANCANG", "DAN", "MENJAGA"] },
+        { s: 4.86, e: 6.00, w: ["INFRASTRUKTUR", "TERSEBUT", "DI"] },
+        { s: 6.00, e: 6.57, w: ["DUNIA", "NYATA?"] },
+        { s: 7.07, e: 8.10, w: ["SECARA", "GARIS", "BESAR,"] },
+        { s: 8.10, e: 9.64, w: ["LULUSAN", "TEKNIK", "TELEKOMUNIKASI"] },
+        { s: 9.64, e: 10.56, w: ["TERSEBAR", "DI", "EMPAT"] },
+        { s: 10.56, e: 11.59, w: ["KATEGORI", "PEKERJAAN,"] },
+        { s: 11.93, e: 13.48, w: ["YAITU", "INDUSTRI", "TELEKOMUNIKASI,"] },
+        { s: 13.90, e: 14.53, w: ["ICT,"] },
+        { s: 15.21, e: 17.62, w: ["KEAMANAN", "SIBER,", "CYBERSECURITY,"] },
+        { s: 17.93, e: 19.62, w: ["SERTA", "ARTIFICIAL", "INTELLIGENCE"] },
+        { s: 19.62, e: 20.13, w: ["ATAU", "AI."] },
+        { s: 20.79, e: 21.84, w: ["BEBERAPA", "CONTOH", "PERAN"] },
+        { s: 21.84, e: 23.07, w: ["UTAMANYA", "SEBAGAI", "BERIKUT."] },
+        { s: 23.78, e: 26.04, w: ["SYSTEM", "ATAU", "CORE", "ENGINEER,"] },
+        { s: 26.61, e: 27.54, w: ["YANG", "MERANCANG", "DAN"] },
+        { s: 27.54, e: 29.16, w: ["MENGELOLA", "SISTEM", "TELEKOMUNIKASI,"] },
+        { s: 29.85, e: 30.62, w: ["BAIK", "PERANGKAT", "KERAS"] },
+        { s: 30.62, e: 31.51, w: ["MAUPUN", "PERANGKAT", "LUNAK,"] },
+        { s: 32.07, e: 34.25, w: ["UNTUK", "MENDUKUNG", "KOMUNIKASI"] },
+        { s: 34.25, e: 36.10, w: ["SUARA,", "DATA,", "DAN", "VIDEO"] },
+        { s: 36.10, e: 37.13, w: ["DI", "PERUSAHAAN", "PERANGKAT,"] },
+        { s: 37.13, e: 38.32, w: ["PENYEDIA", "LAYANAN", "KOMUNIKASI,"] },
+        { s: 38.75, e: 39.77, w: ["HINGGA", "SEKTOR", "MILITER."] },
+        { s: 40.14, e: 40.42, w: ["DUA,"] },
+        { s: 40.89, e: 42.48, w: ["NETWORK", "ENGINEER,", "YANG"] },
+        { s: 42.48, e: 44.01, w: ["MERANCANG,", "MENGELOLA,"] },
+        { s: 44.84, e: 46.73, w: ["SERTA", "MEMELIHARA", "JARINGAN"] },
+        { s: 46.73, e: 48.48, w: ["KOMUNIKASI", "DATA", "SEPERTI"] },
+        { s: 48.48, e: 50.23, w: ["LAN,", "WAN,", "DAN", "INTERNET,"] },
+        { s: 50.77, e: 52.22, w: ["TERMASUK", "PENGATURAN", "KEAMANAN"] },
+        { s: 52.22, e: 53.83, w: ["SERTA", "OPTIMALISASI", "PERFORMANYA."] },
+        { s: 54.73, e: 56.04, w: ["RADIO", "FREQUENCY", "ATAU"] },
+        { s: 56.04, e: 56.85, w: ["RF", "ENGINEER,"] },
+        { s: 57.70, e: 58.99, w: ["YANG", "BERFOKUS", "PADA"] },
+        { s: 58.99, e: 60.69, w: ["JARINGAN", "SELULER", "SEPERTI"] },
+        { s: 60.69, e: 61.77, w: ["3G,", "4G,", "DAN", "5G,"] },
+        { s: 62.19, e: 63.55, w: ["DENGAN", "TANGGUNG", "JAWAB"] },
+        { s: 63.55, e: 64.85, w: ["MENJAGA", "CAKUPAN", "ATAU"] },
+        { s: 64.85, e: 66.71, w: ["COVERAGE", "DAN", "KUALITAS", "SINYAL."] },
+        { s: 67.45, e: 68.18, w: ["FIELD", "ENGINEER,"] },
+        { s: 68.95, e: 70.44, w: ["YANG", "BERTUGAS", "LANGSUNG"] },
+        { s: 70.44, e: 71.21, w: ["DI", "LAPANGAN"] },
+        { s: 71.82, e: 73.84, w: ["UNTUK", "INSTALASI,", "PENGUJIAN,"] },
+        { s: 73.84, e: 74.85, w: ["DAN", "PERAWATAN"] },
+        { s: 75.35, e: 76.35, w: ["PERANGKAT", "SEPERTI"] },
+        { s: 76.93, e: 78.50, w: ["BTS", "ATAU", "BASE"] },
+        { s: 78.50, e: 80.86, w: ["TRANSCEIVER", "STATION,"] },
+        { s: 81.37, e: 82.69, w: ["MAUPUN", "ANTENA", "SELULER."] },
+        { s: 83.36, e: 84.29, w: ["SATELLITE", "ENGINEER,"] },
+        { s: 85.32, e: 86.39, w: ["YANG", "MERANCANG", "DAN"] },
+        { s: 86.39, e: 87.96, w: ["MENGELOLA", "SISTEM", "KOMUNIKASI"] },
+        { s: 87.96, e: 88.97, w: ["BERBASIS", "SATELIT,"] },
+        { s: 89.44, e: 90.57, w: ["UNTUK", "MENJANGKAU", "AREA"] },
+        { s: 90.57, e: 91.34, w: ["YANG", "JAUH", "ATAU"] },
+        { s: 91.34, e: 92.99, w: ["SULIT", "DIJANGKAU", "JARINGAN", "DARAT."] },
+        { s: 95.61, e: 96.46, w: ["SERVER", "ADMINISTRATOR,"] },
+        { s: 97.96, e: 99.26, w: ["YANG", "MENGELOLA,"] },
+        { s: 99.67, e: 101.92, w: ["MEMELIHARA,", "DAN", "MENGAMANKAN"] },
+        { s: 101.92, e: 104.25, w: ["SERVER", "FISIK", "MAUPUN", "VIRTUAL,"] },
+        { s: 104.74, e: 106.09, w: ["MELALUI", "PENCADANGAN", "DATA"] },
+        { s: 106.09, e: 107.33, w: ["ATAU", "BACKUP,", "PEMECAHAN"] },
+        { s: 107.33, e: 108.94, w: ["MASALAH", "ATAU", "TROUBLESHOOTING,"] },
+        { s: 109.48, e: 112.38, w: ["DAN", "PEMANTAUAN", "ATAU", "MONITORING."] },
+        { s: 113.32, e: 114.13, w: ["CYBERSECURITY,"] },
+        { s: 114.69, e: 116.23, w: ["YANG", "MEMASTIKAN", "KEAMANAN"] },
+        { s: 116.23, e: 117.71, w: ["JARINGAN", "KOMUNIKASI", "DAN"] },
+        { s: 117.71, e: 119.07, w: ["DATA", "SERTA", "MELINDUNGI"] },
+        { s: 119.07, e: 120.85, w: ["INFRASTRUKTUR", "TELEKOMUNIKASI"] },
+        { s: 121.23, e: 122.49, w: ["DARI", "ANCAMAN", "SIBER,"] },
+        { s: 122.49, e: 124.62, w: ["PERETASAN,", "MAUPUN", "KEBOCORAN", "DATA."] },
+        { s: 126.15, e: 127.22, w: ["DI", "SAMPING", "PROFESI"] },
+        { s: 127.22, e: 128.86, w: ["TERSEBUT,", "MASIH", "TERBUKA", "PULA"] },
+        { s: 129.53, e: 130.73, w: ["PERAN", "LAINNYA", "SEPERTI"] },
+        { s: 130.73, e: 131.65, w: ["DEVOPS", "ENGINEER,"] },
+        { s: 131.93, e: 132.45, w: ["CLOUD", "ENGINEER,"] },
+        { s: 132.76, e: 135.77, w: ["IOT", "ENGINEER,", "SYSTEM", "ANALYST,"] },
+        { s: 136.25, e: 137.90, w: ["IT", "INFRASTRUCTURE", "SPECIALIST,"] },
+        { s: 138.30, e: 138.92, w: ["KONSULTAN,"] },
+        { s: 139.69, e: 142.38, w: ["HINGGA", "MANAJER", "PROYEK", "TELEKOMUNIKASI."] }
+      ];
+
+      chunks.forEach(function (c) {
+        var div = document.createElement("div");
+        div.className = "b7-sub-chunk";
+        var wordEls = [];
+        c.w.forEach(function (word) {
+          var sp = document.createElement("span");
+          sp.className = "b7-word";
+          sp.textContent = word;
+          div.appendChild(sp);
+          wordEls.push(sp);
+        });
+        subZone.appendChild(div);
+        tl.set(div, { opacity: 1 }, c.s);
+        tl.set(div, { opacity: 0 }, c.e);
+        var step = (c.e - c.s) / wordEls.length;
+        wordEls.forEach(function (el, wi) {
+          var ws = c.s + wi * step;
+          tl.set(el, { color: "#facc15", scale: 1.04 }, ws);
+          tl.set(el, { color: "#ffffff", scale: 1.0 }, ws + step);
+        });
+      });
+
+      // B07-01: Intro
+      setStage(0, "chalkboard"); showScene("#b7-s01", 0, 7.07);
+      setHost(0, "palm_present", { left: 95, bottom: 150, scale: 0.94 });
+      tl.fromTo("#b7-intro-line", { strokeDashoffset: 730 }, { strokeDashoffset: 0, duration: 0.65, ease: "power2.out" }, 1.1);
+      tl.fromTo("#b7-intro-q", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "back.out(2)" }, 3.20);
+
+      // B07-02: 4 Kategori Pekerjaan
+      setStage(7.07, "whiteboard"); showScene("#b7-s02", 7.07, 20.50); setHost(7.07, null);
+      tl.fromTo("#b7-c1", { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "back.out(2.2)" }, 11.93);
+      tl.fromTo("#b7-c2", { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "back.out(2.2)" }, 13.90);
+      tl.fromTo("#b7-c3", { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "back.out(2.2)" }, 15.21);
+      tl.fromTo("#b7-c4", { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "back.out(2.2)" }, 17.93);
+
+      // B07-03: Meme 1 - Stonks
+      setStage(20.50, "dark"); showScene("#b7-s03", 20.50, 23.78);
+      setHost(20.50, "thumbs_up", { left: 1580, bottom: 155, scale: 0.72 });
+      tl.fromTo("#b7-s03-img", { scale: 0.94 }, { scale: 1.05, duration: 3.0, ease: "power1.out" }, 20.50);
+
+      // B07-04: #1 Core Engineer
+      setStage(23.78, "whiteboard"); showScene("#b7-s04", 23.78, 40.89); setHost(23.78, null);
+      tl.fromTo("#b7-j1-photo", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "back.out(2)" }, 23.85);
+      tl.fromTo("#b7-j1-b1", { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3 }, 29.85);
+      tl.fromTo("#b7-j1-b2", { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3 }, 32.80);
+      tl.fromTo("#b7-j1-b3", { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3 }, 36.10);
+      tl.fromTo("#b7-j1-b4", { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3 }, 38.75);
+
+      // B07-05: #2 Network Engineer
+      setStage(40.89, "whiteboard"); showScene("#b7-s05", 40.89, 54.73); setHost(40.89, null);
+      tl.fromTo("#b7-j2-photo", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "back.out(2)" }, 40.98);
+      tl.fromTo("#b7-j2-b1", { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3 }, 42.20);
+      tl.fromTo("#b7-j2-b2", { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3 }, 47.50);
+      tl.fromTo("#b7-j2-b3", { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3 }, 50.77);
+
+      // B07-06: #3 RF Engineer
+      setStage(54.73, "whiteboard"); showScene("#b7-s06", 54.73, 67.45); setHost(54.73, null);
+      tl.fromTo("#b7-j3-photo", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "back.out(2)" }, 54.82);
+      tl.fromTo("#b7-g3", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2.4)" }, 59.50);
+      tl.fromTo("#b7-g4", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2.4)" }, 60.55);
+      tl.fromTo("#b7-g5", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2.4)" }, 61.15);
+      tl.fromTo("#b7-j3-b1", { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3 }, 63.50);
+      tl.fromTo("#b7-j3-b2", { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3 }, 65.40);
+
+      // B07-07: #4 Field Engineer
+      setStage(67.45, "whiteboard"); showScene("#b7-s07", 67.45, 80.50); setHost(67.45, null);
+      tl.fromTo("#b7-j4-photo", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "back.out(2)" }, 67.55);
+      tl.fromTo("#b7-j4-b1", { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3 }, 69.50);
+      tl.fromTo("#b7-j4-b2", { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3 }, 71.82);
+      tl.fromTo("#b7-j4-b3", { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3 }, 76.93);
+
+      // B07-08: Meme 2 - Honest Work
+      setStage(80.50, "dark"); showScene("#b7-s08", 80.50, 83.36);
+      setHost(80.50, "thumbs_up", { left: 1580, bottom: 155, scale: 0.72 });
+      tl.fromTo("#b7-s08-img", { scale: 1.0 }, { scale: 1.04, duration: 2.6, ease: "power1.out" }, 80.50);
+
+      // B07-09: #5 Satellite Engineer
+      setStage(83.36, "whiteboard"); showScene("#b7-s09", 83.36, 95.61); setHost(83.36, null);
+      tl.fromTo("#b7-j5-photo", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "back.out(2)" }, 83.46);
+      tl.fromTo("#b7-j5-b1", { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3 }, 86.80);
+      tl.fromTo("#b7-j5-b2", { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3 }, 89.44);
+      tl.fromTo("#b7-j5-b3", { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3 }, 91.20);
+
+      // B07-10: #6 Server Administrator
+      setStage(95.61, "whiteboard"); showScene("#b7-s10", 95.61, 113.32); setHost(95.61, null);
+      tl.fromTo("#b7-j6-photo", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "back.out(2)" }, 95.71);
+      tl.fromTo("#b7-j6-b1", { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3 }, 101.20);
+      tl.fromTo("#b7-j6-b2", { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3 }, 105.67);
+      tl.fromTo("#b7-j6-b3", { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3 }, 107.60);
+
+      // B07-11: #7 Cybersecurity Engineer
+      setStage(113.32, "whiteboard"); showScene("#b7-s11", 113.32, 122.30); setHost(113.32, null);
+      tl.fromTo("#b7-j7-photo", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "back.out(2)" }, 113.42);
+      tl.fromTo("#b7-j7-b1", { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3 }, 115.60);
+      tl.fromTo("#b7-j7-b2", { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3 }, 118.40);
+      tl.fromTo("#b7-j7-b3", { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3 }, 121.00);
+
+      // B07-12: Meme 3 - Hackerman
+      setStage(122.30, "dark"); showScene("#b7-s12", 122.30, 126.15);
+      setHost(122.30, "shock", { left: 1580, bottom: 155, scale: 0.72 });
+      tl.fromTo("#b7-s12-img", { scale: 0.94 }, { scale: 1.05, duration: 3.5, ease: "power1.out" }, 122.30);
+
+      // B07-13: Peran Lainnya
+      setStage(126.15, "whiteboard"); showScene("#b7-s13", 126.15, 138.92); setHost(126.15, null);
+      tl.fromTo("#b7-ex1", { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: "back.out(2.4)" }, 130.50);
+      tl.fromTo("#b7-ex2", { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: "back.out(2.4)" }, 131.93);
+      tl.fromTo("#b7-ex3", { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: "back.out(2.4)" }, 132.76);
+      tl.fromTo("#b7-ex4", { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: "back.out(2.4)" }, 134.20);
+      tl.fromTo("#b7-ex5", { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: "back.out(2.4)" }, 136.25);
+      tl.fromTo("#b7-ex6", { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: "back.out(2.4)" }, 138.00);
+      tl.fromTo("#b7-ex7", { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: "back.out(2.4)" }, 138.35);
+
+      // B07-14: Meme 4 - Something of a Scientist Myself + Closing
+      setStage(138.92, "dark"); showScene("#b7-s14", 138.92, 142.85);
+      setHost(138.92, "thumbs_up", { left: 1580, bottom: 155, scale: 0.72 });
+      tl.fromTo("#b7-s14-img", { scale: 1.0 }, { scale: 1.0, duration: 3.6, ease: "none" }, 138.92);
+      tl.fromTo("#b7-end-badge", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2.4)" }, 140.40);
+
+      tl.seek(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["bagian-07"] = tl;
+    })();
+  </script>
+</template>

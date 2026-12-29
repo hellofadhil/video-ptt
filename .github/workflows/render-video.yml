@@ -40,9 +40,9 @@ on:
         description: "Judul video YouTube (maks 100 karakter)"
         required: true
         type: string
-        default: "Model Telekomunikasi — Pengenalan Teknik Telekomunikasi | Kelompok 7 Telkom University Jakarta"
+        default: "Model Telekomunikasi & Shannon-Weaver: Pengenalan Teknik Telekomunikasi Telkom University Jakarta"
       youtube_description:
-        description: "Deskripsi video YouTube (kosongkan untuk memakai deskripsi + timestamp otomatis)"
+        description: "Deskripsi video YouTube (kosongkan untuk memakai deskripsi otomatis)"
         required: false
         type: string
         default: ""
@@ -50,7 +50,7 @@ on:
         description: "Tag YouTube dipisah koma"
         required: false
         type: string
-        default: "Model Telekomunikasi,Pengenalan Teknik Telekomunikasi,Teknik Telekomunikasi,Telkom University,Telkom University Jakarta,Model Shannon Weaver,Komunikasi Data,Kelompok 7,Peluang Karir Telekomunikasi"
+        default: "Model Telekomunikasi,Pengenalan Teknik Telekomunikasi,Teknik Telekomunikasi,Shannon Weaver,Model Komunikasi,Peluang Karir Telekomunikasi,Telkom University Jakarta,Telkom University,kampusberdampak"
       youtube_privacy:
         description: "Status privasi YouTube"
         required: true
@@ -192,30 +192,21 @@ jobs:
             export YT_DESCRIPTION="$YT_DESCRIPTION_OVERRIDE"
           else
             export YT_DESCRIPTION="$(cat <<'EOF'
-          Video penjelasan materi minggu pertama mata kuliah Pengenalan Teknik Telekomunikasi oleh Kelompok 7, Telkom University Jakarta.
+          Pernah penasaran bagaimana sebuah pesan suara bisa melesat dari ponsel kita ke teman yang jauh hanya dalam hitungan detik?
+          Ternyata semuanya bekerja lewat satu peta utama: Model Komunikasi Shannon-Weaver — mulai dari Source, Encoder, kanal transmisi, gangguan (noise), Decoder, hingga Sink yang saling terhubung dua arah!
 
-          Pembahasan mencakup konsep dasar komunikasi, sejarah & lahirnya Teknik Telekomunikasi, enam pola komunikasi, lima komponen dasar & protokol, Model Komunikasi Shannon-Weaver, peluang karir lulusan Teknik Telekomunikasi, hingga kesimpulan.
+          Video ini merangkum konsep dasar komunikasi, sejarah lahirnya Teknik Telekomunikasi dari eksperimen gelombang elektromagnetik, enam pola komunikasi, lima komponen & protokol, hingga beragam peluang karir lulusan Teknik Telekomunikasi.
 
-          ⏱️ Daftar Isi / Timestamps:
-          00:00 Intro Kelompok 7
-          00:34 Transisi ke Materi
-          00:37 Bagian 1 — Komunikasi Dasar
-          01:41 Bagian 2 — Sejarah & Lahirnya Teknik Telekomunikasi
-          03:38 Bagian 3 — Kompleksitas & Enam Pola Komunikasi
-          05:18 Bagian 4 — Dari Komunikasi Biasa Menuju Telekomunikasi
-          06:30 Bagian 5 — Lima Komponen Komunikasi & Protokol
-          07:35 Bagian 6 — Model Komunikasi Shannon-Weaver
-          10:18 Bagian 7 — Kategori & Peluang Karir Telekomunikasi
-          12:41 Kesimpulan & Penutup
-
-          👥 Anggota Kelompok 7:
+          Tim Penyusun — Kelompok 7 Telkom University Jakarta:
           • Bryan Bintang Saputra (110032600027)
           • Dhika Pration (110032600030)
           • Fadhil Rabbani (110032600006)
           • Yehezkiel Christian A. L. T. (110032630024)
           • Arthur Da Anggi Silalahi (110032600045)
 
-          #TeknikTelekomunikasi #TelkomUniversity #TelkomUniversityJakarta #ModelTelekomunikasi #ShannonWeaver #PengenalanTeknikTelekomunikasi
+          Materi: Pengenalan Teknik Telekomunikasi — Minggu Pertama (Model Telekomunikasi)
+
+          @dcs_telu @telkomuniversity #kampusberdampak #PengenalanTeknikTelekomunikasi #TeknikTelekomunikasi #ModelTelekomunikasi #ShannonWeaver #TelkomUniversityJakarta
           EOF
           )"
           fi

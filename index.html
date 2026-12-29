@@ -30,6 +30,28 @@
         overflow: hidden;
         background: #000000;
       }
+      #global-logo-wm {
+        position: absolute;
+        top: 14px;
+        right: 18px;
+        width: 76px;
+        height: 76px;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 14px;
+        padding: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+        pointer-events: none;
+        z-index: 99;
+      }
+      #global-logo-wm img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
     </style>
   </head>
   <body>
@@ -209,6 +231,19 @@
         data-height="1080"
         style="z-index: 9"
       ></div>
+
+      <!-- Persistent Top-Right Watermark Logo Telkom University (34.37 - 793.25s; intro already shows it at top-right) -->
+      <div
+        id="global-logo-wm"
+        class="clip"
+        data-start="34.37"
+        data-duration="758.88"
+        data-track-index="4"
+        data-track-kind="graphics"
+        data-layout-ignore="true"
+      >
+        <img src="assets/images/logo.png" alt="Watermark Telkom University" />
+      </div>
     </div>
 
     <script>
